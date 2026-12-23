@@ -136,7 +136,7 @@ public class MainActivity extends AppCompatActivity {
 
         new Thread(this::copyAssets).start();
         if (core.getBoolean("clean_after_update")) {
-            new Thread(() -> core.deleteFile("/data/data/com.sharat.ghatakoss/files/Stryker.apk")).start();
+            new Thread(() -> core.deleteFile("/data/data/com.sharat.ghatakoss/files/Ghatak.apk")).start();
             core.remove("clean_after_update");
         }
 
@@ -144,7 +144,7 @@ public class MainActivity extends AppCompatActivity {
 
         DrawerLayout drawer = findViewById(R.id.drawerLayout);
 
-        logo = findViewById(R.id.stryker_main_logo);
+        logo = findViewById(R.id.ghatak_main_logo);
         menu = findViewById(R.id.menu_img);
         menu.setOnClickListener(view -> {
             if (core != null) {
@@ -325,7 +325,7 @@ public class MainActivity extends AppCompatActivity {
             startUsbFlow();
             return;
         }
-        usbDialog = new BottomSheetDialog(this, R.style.ThemeOverlay_Stryker_BottomSheetDialog);
+        usbDialog = new BottomSheetDialog(this, R.style.ThemeOverlay_Ghatak_BottomSheetDialog);
         usbDialog.setDismissWithAnimation(true);
         usbDialog.setContentView(R.layout.usb_dialog);
 
@@ -741,7 +741,7 @@ public class MainActivity extends AppCompatActivity {
         @SuppressLint("SetTextI18n")
         @Override
         public void restoreTitle() {
-            logo.setText("StrykerOSS");
+            logo.setText("GhatakOSS");
         }
 
         @Override
@@ -779,7 +779,7 @@ public class MainActivity extends AppCompatActivity {
             DrawerSpec spec = DRAWER_SPECS.get(itemId);
             if (active) {
                 if (title != null) {
-                    title.setTextColor(ContextCompat.getColor(ctx, R.color.stryker_accent));
+                    title.setTextColor(ContextCompat.getColor(ctx, R.color.ghatak_accent));
                     title.setTypeface(null, android.graphics.Typeface.BOLD);
                 }
                 if (icon != null && spec != null) {
@@ -824,9 +824,9 @@ public class MainActivity extends AppCompatActivity {
             changeFragmentQuiet(itemId);
             if (itemId == R.id.terminal_item) {
                 Intent terminal = new Intent(settings.getContext(),
-                        com.stryker.terminal.ui.term.NeoTermActivity.class);
+                        com.ghatak.terminal.ui.term.NeoTermActivity.class);
                 terminal.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                terminal.putExtra(com.stryker.terminal.ui.term.NeoTermActivity.EXTRA_NEW_SESSION, true);
+                terminal.putExtra(com.ghatak.terminal.ui.term.NeoTermActivity.EXTRA_NEW_SESSION, true);
                 settings.getContext().startActivity(terminal);
                 return;
             }

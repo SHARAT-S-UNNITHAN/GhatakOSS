@@ -3,7 +3,7 @@ package com.sharat.ghatakoss.engine;
 import android.content.Context;
 
 import com.sharat.ghatakoss.utils.Core;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public final class Engines {
 
@@ -16,7 +16,7 @@ public final class Engines {
     public static GuestEngine active(Context context, EngineType type) {
         if (type != lastReported) {
             lastReported = type;
-            StrykerLog.i("Engines", "active engine: " + type);
+            GhatakLog.i("Engines", "active engine: " + type);
         }
         if (type == EngineType.UML) return uml(context);
         return RootlessEngine.get(context);

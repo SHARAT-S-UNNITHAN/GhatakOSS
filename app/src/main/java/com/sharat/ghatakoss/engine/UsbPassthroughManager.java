@@ -21,7 +21,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public final class UsbPassthroughManager implements GuestUsb {
 
@@ -155,7 +155,7 @@ public final class UsbPassthroughManager implements GuestUsb {
         if (attached.containsKey(device.getDeviceId())) return true;
         UsbDeviceConnection connection = usbManager.openDevice(device);
         if (connection == null) {
-            StrykerLog.w(TAG, "openDevice returned null for " + device.getDeviceName());
+            GhatakLog.w(TAG, "openDevice returned null for " + device.getDeviceName());
             return false;
         }
         claimInterfaces(device, connection);
@@ -176,7 +176,7 @@ public final class UsbPassthroughManager implements GuestUsb {
             connection.close();
             return false;
         }
-        String qemuId = "stryker_usb_" + device.getDeviceId();
+        String qemuId = "ghatak_usb_" + device.getDeviceId();
         try {
             JSONObject args = new JSONObject();
             args.put("driver", "usb-host");
@@ -194,7 +194,7 @@ public final class UsbPassthroughManager implements GuestUsb {
         }
         registerReceiver();
         attached.put(device.getDeviceId(), new Attached(connection, pfd, fdSetId, qemuId));
-        StrykerLog.i(TAG, "Attached USB device " + device.getDeviceName() + " as " + qemuId);
+        GhatakLog.i(TAG, "Attached USB device " + device.getDeviceName() + " as " + qemuId);
         return true;
     }
 
@@ -209,7 +209,7 @@ public final class UsbPassthroughManager implements GuestUsb {
                 ok = false;
             }
             if (ok) continue;
-            StrykerLog.w(TAG, "claimInterface " + iface.getId() + " failed on " + device.getDeviceName());
+            GhatakLog.w(TAG, "claimInterface " + iface.getId() + " failed on " + device.getDeviceName());
             GuestExec.logToStore("USB: could not claim interface " + iface.getId() + " of "
                     + device.getDeviceName() + " — an Android driver still holds it, the guest will "
                     + "only get endpoint 0");
@@ -276,7 +276,7 @@ public final class UsbPassthroughManager implements GuestUsb {
             if (isAttached(d)) { ok++; continue; }
             if (!usbManager.hasPermission(d)
                     && (!requestPermissionBlocking(d, waitMs) || !usbManager.hasPermission(d))) {
-                StrykerLog.w(TAG, "USB permission not granted for " + d.getDeviceName());
+                GhatakLog.w(TAG, "USB permission not granted for " + d.getDeviceName());
                 continue;
             }
             if (attach(d)) ok++;

@@ -19,7 +19,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public final class DeviceCapabilities {
 
@@ -371,7 +371,7 @@ public final class DeviceCapabilities {
         try {
             finding = probe.run();
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "probe " + check + " threw", t);
+            GhatakLog.w(TAG, "probe " + check + " threw", t);
             finding = new Finding(check, Outcome.FAIL, "check failed");
         }
         into.add(finding);

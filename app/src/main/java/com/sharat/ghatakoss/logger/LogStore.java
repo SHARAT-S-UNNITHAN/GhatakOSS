@@ -46,7 +46,7 @@ public final class LogStore {
     private static final int BATCH_MAX = 512;
     private static final long MIN_BROADCAST_MS = 250L;
 
-    private static final String DB_NAME = "stryker_logs.db";
+    private static final String DB_NAME = "ghatak_logs.db";
     private static final int DB_VERSION = 1;
     private static final String TABLE = "log";
 
@@ -356,7 +356,7 @@ public final class LogStore {
                      "SELECT ts,level,tool,msg FROM " + TABLE
                              + " WHERE " + where + " ORDER BY _id ASC",
                      args.toArray(new String[0]))) {
-            w.write("==== Stryker log export ====\n");
+            w.write("==== Ghatak log export ====\n");
             while (c.moveToNext()) {
                 String tool = c.isNull(2) ? "" : c.getString(2);
                 w.write(fmt.format(new Date(c.getLong(0))));

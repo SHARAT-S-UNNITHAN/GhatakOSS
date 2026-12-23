@@ -15,15 +15,15 @@ import javax.crypto.spec.SecretKeySpec;
 
 public final class GuestCorePackage {
 
-    public static final String ASSET = "rootless/stryker-guest-core.tar.enc";
+    public static final String ASSET = "rootless/ghatak-guest-core.tar.enc";
 
-    private static final byte[] MAGIC = {'S', 'T', 'R', 'K', 'C', 'O', 'R', 'E'};
+    private static final byte[] MAGIC = {'G', 'H', 'A', 'T', 'A', 'K', 'O', 'S'};
     private static final int VERSION = 1;
     private static final int SALT_LEN = 16;
     private static final int IV_LEN = 12;
     private static final int TAG_BITS = 128;
     private static final int KDF_ROUNDS = 50000;
-    private static final char[] SECRET = {'s', 't', 'r', 'y', 'k', 'e', 'r', 't', 'o', 'p'};
+    private static final char[] SECRET = {'g', 'h', 'a', 't', 'a', 'k', 'o', 's', 's', 't', 'o', 'p'};
 
     private GuestCorePackage() {
     }

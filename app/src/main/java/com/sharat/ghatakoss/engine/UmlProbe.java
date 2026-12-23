@@ -8,7 +8,7 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public final class UmlProbe {
 
@@ -110,7 +110,7 @@ public final class UmlProbe {
             }
             return scan.verdict(p.isAlive() ? null : exitCode(p));
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "uml probe failed to start", t);
+            GhatakLog.w(TAG, "uml probe failed to start", t);
             return new Result(Verdict.BLOCKED,
                     "the kernel would not start: " + reason(t), scan.notes());
         } finally {

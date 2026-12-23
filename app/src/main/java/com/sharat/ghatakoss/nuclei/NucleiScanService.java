@@ -46,7 +46,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public class NucleiScanService extends Service {
 
@@ -64,7 +64,7 @@ public class NucleiScanService extends Service {
     private PowerManager.WakeLock wakeLock;
     private ExecutorService executor;
 
-    private static final String TEMPLATES_MARKER = "__STRYKER_NUCLEI_TEMPLATES__";
+    private static final String TEMPLATES_MARKER = "__GHATAK_NUCLEI_TEMPLATES__";
 
     private static final Set<Integer> ACTIVE = ConcurrentHashMap.newKeySet();
 
@@ -98,7 +98,7 @@ public class NucleiScanService extends Service {
         });
 
         PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
-        wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "stryker:nuclei");
+        wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ghatak:nuclei");
         wakeLock.setReferenceCounted(false);
     }
 
@@ -137,7 +137,7 @@ public class NucleiScanService extends Service {
         queued.remove(siteId);
         Site site = loadSite(siteId);
         if (site == null) {
-            StrykerLog.w("NucleiScanService", "Site " + siteId + " gone from prefs — skipping");
+            GhatakLog.w("NucleiScanService", "Site " + siteId + " gone from prefs — skipping");
             stopIfIdle();
             return;
         }
@@ -248,7 +248,7 @@ public class NucleiScanService extends Service {
             broadcast(siteId);
             }
         } catch (IOException | InterruptedException e) {
-            StrykerLog.e("NucleiScanService", "Scan crashed", e);
+            GhatakLog.e("NucleiScanService", "Scan crashed", e);
             Site failed = loadSite(siteId);
             if (failed != null) {
                 failed.status = "Failed";
@@ -289,7 +289,7 @@ public class NucleiScanService extends Service {
             logWriters.put(siteId, pw);
             broadcast(siteId);
         } catch (IOException e) {
-            StrykerLog.w("NucleiScanService", "Could not open log for " + siteId + ": " + e.getMessage());
+            GhatakLog.w("NucleiScanService", "Could not open log for " + siteId + ": " + e.getMessage());
         }
     }
 
@@ -346,11 +346,11 @@ public class NucleiScanService extends Service {
                 if (line.startsWith("{")) {
                     parseStatsLine(line, siteId);
                 } else if (!line.isEmpty()) {
-                    StrykerLog.d("NucleiScanService", "[" + siteId + "] " + line);
+                    GhatakLog.d("NucleiScanService", "[" + siteId + "] " + line);
                 }
             }
         } catch (IOException e) {
-            StrykerLog.d("NucleiScanService", "stderr drained: " + e.getMessage());
+            GhatakLog.d("NucleiScanService", "stderr drained: " + e.getMessage());
         }
     }
 

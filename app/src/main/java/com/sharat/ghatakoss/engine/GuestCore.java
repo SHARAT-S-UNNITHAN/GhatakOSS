@@ -5,17 +5,17 @@ import android.content.Context;
 import com.sharat.ghatakoss.utils.Core;
 
 import java.io.File;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public final class GuestCore {
 
     public static final String ASSET = GuestCorePackage.ASSET;
     public static final String MARKER = "/CORE/PixieWps/pixie.py";
     public static final String VERSION_FILE = "/CORE/.version";
-    public static final String VERSION = "7";
+    public static final String VERSION = "8";
 
     private static final String TAG = "GuestCore";
-    private static final String STAGED_NAME = "stryker-core.tar";
+    private static final String STAGED_NAME = "ghatak-core.tar";
 
     private GuestCore() {
     }
@@ -55,7 +55,7 @@ public final class GuestCore {
         try {
             GuestCorePackage.extractTo(ctx, staged);
         } catch (Exception e) {
-            StrykerLog.w(TAG, "staging failed: " + e.getMessage());
+            GhatakLog.w(TAG, "staging failed: " + e.getMessage());
             staged.delete();
             return false;
         }

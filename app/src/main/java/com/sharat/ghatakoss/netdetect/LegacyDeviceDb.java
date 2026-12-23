@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public final class LegacyDeviceDb {
 
@@ -81,7 +81,7 @@ public final class LegacyDeviceDb {
                 out.put(key.toLowerCase(), entry.getString(key));
             }
         } catch (Exception e) {
-            StrykerLog.w(TAG, "Failed to load devices.txt", e);
+            GhatakLog.w(TAG, "Failed to load devices.txt", e);
         }
         return out;
     }

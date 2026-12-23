@@ -7,12 +7,12 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 final class GuestConsole {
 
     private static final String TAG = "GuestConsole";
-    private static final String MARK = "__STRYKER_CON__";
+    private static final String MARK = "__GHATAK_CON__";
     private static final int READ_TIMEOUT_MS = 20000;
 
     private GuestConsole() {
@@ -42,7 +42,7 @@ final class GuestConsole {
             }
             collect(buf.toString(), out);
         } catch (Exception e) {
-            StrykerLog.w(TAG, "console command failed: " + e.getMessage());
+            GhatakLog.w(TAG, "console command failed: " + e.getMessage());
         } finally {
             try { sock.close(); } catch (Exception ignored) {}
         }

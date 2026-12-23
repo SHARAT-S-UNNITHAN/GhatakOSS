@@ -3,7 +3,7 @@ package com.sharat.ghatakoss.engine;
 import android.content.Context;
 
 import com.sharat.ghatakoss.utils.Core;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 import java.io.File;
 
@@ -62,7 +62,7 @@ public final class EnginePayload {
         delete(Engines.uml(app).console());
 
         forgetGuestIdentity(app);
-        StrykerLog.i(TAG, "wiped the previous payload, freed " + freed + " bytes");
+        GhatakLog.i(TAG, "wiped the previous payload, freed " + freed + " bytes");
         return freed;
     }
 

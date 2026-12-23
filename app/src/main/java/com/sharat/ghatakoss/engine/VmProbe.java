@@ -12,7 +12,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public final class VmProbe {
 
@@ -97,7 +97,7 @@ public final class VmProbe {
             }
             return r;
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "probe failed", t);
+            GhatakLog.w(TAG, "probe failed", t);
             return new Result(false, t.getMessage() == null ? t.toString() : t.getMessage());
         } finally {
             if (probeFile != null) {
@@ -156,7 +156,7 @@ public final class VmProbe {
             }
             return new Result(true, firstProblem(text, okDetail));
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "probe failed", t);
+            GhatakLog.w(TAG, "probe failed", t);
             return new Result(false, t.getMessage() == null ? t.toString() : t.getMessage());
         } finally {
             if (process != null) {

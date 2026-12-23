@@ -77,12 +77,12 @@
     public static *** v(...);
 }
 
--keep class com.stryker.terminal.** { *; }
--keep class com.stryker.neolang.** { *; }
+-keep class com.ghatak.terminal.** { *; }
+-keep class com.ghatak.neolang.** { *; }
 -keep class com.github.wrdlbrnft.sortedlistadapter.** { *; }
 -keep class de.mrapp.android.** { *; }
--dontwarn com.stryker.terminal.**
--dontwarn com.stryker.neolang.**
+-dontwarn com.ghatak.terminal.**
+-dontwarn com.ghatak.neolang.**
 
 -keepclassmembers class * {
     @org.greenrobot.eventbus.Subscribe <methods>;

@@ -40,7 +40,7 @@ import java.util.ArrayList;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public class HandshakesAdapter extends RecyclerView.Adapter<HandshakesAdapter.ViewHolder> {
 
@@ -447,7 +447,7 @@ public class HandshakesAdapter extends RecyclerView.Adapter<HandshakesAdapter.Vi
 
     private void stopWithProblem(String key, String headline, String detail) {
         if (detail != null && !detail.isEmpty()) {
-            StrykerLog.w("Handshakes", headline + " — " + detail);
+            GhatakLog.w("Handshakes", headline + " — " + detail);
             core.logger.writeLine(headline + " — " + detail, 3);
         }
         if (activity == null) return;
@@ -583,7 +583,7 @@ public class HandshakesAdapter extends RecyclerView.Adapter<HandshakesAdapter.Vi
             chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             context.startActivity(chooser);
         } catch (Exception e) {
-            StrykerLog.w("HandshakesAdapter", "share failed", e);
+            GhatakLog.w("HandshakesAdapter", "share failed", e);
             toaster(context.getString(R.string.hs_share_failed));
         }
     }

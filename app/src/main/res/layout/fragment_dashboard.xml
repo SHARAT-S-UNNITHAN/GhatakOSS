@@ -622,7 +622,7 @@
                 <ImageView
                     style="@style/DashboardRowIcon"
                     android:src="@drawable/latest_wifi"
-                    app:tint="@color/stryker_accent" />
+                    app:tint="@color/ghatak_accent" />
 
                 <com.google.android.material.textview.MaterialTextView
                     style="@style/DashboardRowTitle"

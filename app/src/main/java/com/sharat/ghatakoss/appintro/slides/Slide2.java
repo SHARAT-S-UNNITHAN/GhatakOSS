@@ -29,7 +29,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public class Slide2 extends Fragment implements IntroPage {
 
@@ -174,7 +174,7 @@ public class Slide2 extends Fragment implements IntroPage {
                 asking = false;
                 if (rootGranted) {
                     boolean alreadyInstalled =
-                            core.checkFolder("/data/local/stryker/release/sdcard/Stryker")
+                            core.checkFolder("/data/local/ghatakoss/release/sdcard/GhatakOSS")
                                     && core.checkFile(Core.CHROOT_MARKER);
                     if (alreadyInstalled) {
                         ((AppIntroActivity) activity).jumpToLast();
@@ -194,7 +194,7 @@ public class Slide2 extends Fragment implements IntroPage {
             core.customCommand("dumpsys deviceidle whitelist +com.sharat.ghatakoss", true);
         }
 
-        core.putString("vnc_passwd", "stryker");
+        core.putString("vnc_passwd", "ghatak");
         String wlan = "wlan0";
         if (rooted) {
             ArrayList<String> interfaces = core.getInterfacesList();
@@ -270,7 +270,7 @@ public class Slide2 extends Fragment implements IntroPage {
         try {
             files = assetManager.list("");
         } catch (IOException e) {
-            StrykerLog.e("Slide2", "Failed to get asset file list.", e);
+            GhatakLog.e("Slide2", "Failed to get asset file list.", e);
         }
         if (files == null) return;
         for (String filename : files) {

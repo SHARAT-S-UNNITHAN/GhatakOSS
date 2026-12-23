@@ -1,7 +1,7 @@
 package com.sharat.ghatakoss.engine;
 
 import com.jcraft.jsch.ChannelShell;
-import com.stryker.terminal.backend.TerminalSession;
+import com.ghatak.terminal.backend.TerminalSession;
 
 import java.io.InputStream;
 import java.io.OutputStream;

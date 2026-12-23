@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 final class UmlUsb implements GuestUsb {
 
@@ -129,7 +129,7 @@ final class UmlUsb implements GuestUsb {
             stale = !attached.isEmpty();
         }
         if (!stale || engine.isRunning()) return;
-        StrykerLog.i(TAG, "the guest is gone; releasing the devices it had");
+        GhatakLog.i(TAG, "the guest is gone; releasing the devices it had");
         detachAll();
     }
 
@@ -234,7 +234,7 @@ final class UmlUsb implements GuestUsb {
             GuestExec.logToStore("USB: no free loopback port for the USB/IP server");
             return false;
         }
-        String sockName = "stryker-usb-" + port;
+        String sockName = "ghatak-usb-" + port;
 
         AutoCloseable fdSocket;
         try {
@@ -279,18 +279,18 @@ final class UmlUsb implements GuestUsb {
         drain(proc, startup.reader, UsbHostAccess.describe(device));
 
         String out = runAttachInGuest(port, startup.speed, startup.devid);
-        String busid = find(out, "STRYKER_USB_ATTACHED=(\\S+)");
-        String node = find(out, "STRYKER_USB_NODE=(\\S+)");
-        String netdev = find(out, "STRYKER_USB_NETDEV=(\\S+)");
-        String driver = find(out, "STRYKER_USB_DRIVER=(\\S+)");
-        String vhciPort = find(out, "STRYKER_USB_PORT=(\\d+)");
+        String busid = find(out, "GHATAK_USB_ATTACHED=(\\S+)");
+        String node = find(out, "GHATAK_USB_NODE=(\\S+)");
+        String netdev = find(out, "GHATAK_USB_NETDEV=(\\S+)");
+        String driver = find(out, "GHATAK_USB_DRIVER=(\\S+)");
+        String vhciPort = find(out, "GHATAK_USB_PORT=(\\d+)");
 
         if (busid.isEmpty()) {
             if (!vhciPort.isEmpty()) detachInGuest(vhciPort);
             proc.destroy();
             close(fdSocket);
             String why = attachError(out);
-            StrykerLog.w(TAG, "attach failed: " + out);
+            GhatakLog.w(TAG, "attach failed: " + out);
             GuestExec.logToStore("USB: " + UsbHostAccess.describe(device)
                     + " was not attached — " + why);
             return false;
@@ -309,7 +309,7 @@ final class UmlUsb implements GuestUsb {
         else if (driver.isEmpty()) said.append(", with no driver bound — the node is there for a "
                 + "userspace driver to open");
         GuestExec.logToStore(said.toString());
-        StrykerLog.i(TAG, said.toString());
+        GhatakLog.i(TAG, said.toString());
         return true;
     }
 
@@ -348,7 +348,7 @@ final class UmlUsb implements GuestUsb {
         try {
             GuestExec.run("bash /host/usb-attach.sh --detach " + vhciPort + " 2>&1");
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "guest detach of port " + vhciPort + " failed", t);
+            GhatakLog.w(TAG, "guest detach of port " + vhciPort + " failed", t);
         }
     }
 
@@ -385,7 +385,7 @@ final class UmlUsb implements GuestUsb {
                     s.problem = lastProblem.isEmpty() ? "its output ended" : lastProblem;
                     return s;
                 }
-                StrykerLog.i(TAG, line);
+                GhatakLog.i(TAG, line);
                 Matcher m = probeLine.matcher(line);
                 if (m.find()) s.busid = m.group(1);
                 m = attachLine.matcher(line);
@@ -417,11 +417,11 @@ final class UmlUsb implements GuestUsb {
         Thread t = new Thread(() -> {
             try {
                 String line;
-                while ((line = reader.readLine()) != null) StrykerLog.i(TAG, line);
+                while ((line = reader.readLine()) != null) GhatakLog.i(TAG, line);
             } catch (IOException ignored) {
             } finally {
                 try { reader.close(); } catch (IOException ignored) {}
-                StrykerLog.i(TAG, "the USB/IP server for " + label + " ended");
+                GhatakLog.i(TAG, "the USB/IP server for " + label + " ended");
             }
         }, "umusb-log");
         t.setDaemon(true);
@@ -449,7 +449,7 @@ final class UmlUsb implements GuestUsb {
             int n;
             while ((n = in.read(buf)) > 0) out.write(buf, 0, stripCr(buf, n));
         } catch (IOException e) {
-            StrykerLog.w(TAG, "staging usb-attach.sh", e);
+            GhatakLog.w(TAG, "staging usb-attach.sh", e);
             return false;
         }
         target.setReadable(true, false);

@@ -57,7 +57,7 @@ public final class InstallLogDialog {
             ClipboardManager cb =
                     (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
             if (cb == null) return;
-            cb.setPrimaryClip(ClipData.newPlainText("Stryker install log", adapter.asText()));
+            cb.setPrimaryClip(ClipData.newPlainText("Ghatak install log", adapter.asText()));
             Toast.makeText(context, R.string.hc_copied, Toast.LENGTH_SHORT).show();
         });
 

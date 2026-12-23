@@ -131,7 +131,7 @@ public class SlideQemuInstall extends Fragment implements IntroPage {
         failed = false;
         offline = false;
         refreshChrome();
-        log(LogLevel.INFO, "Stryker " + BuildConfig.VERSION_NAME + " · build " + BuildConfig.VERSION_CODE);
+        log(LogLevel.INFO, "Ghatak " + BuildConfig.VERSION_NAME + " · build " + BuildConfig.VERSION_CODE);
 
         runOnUi(() -> {
             progress.setVisibility(View.VISIBLE);
@@ -413,7 +413,7 @@ public class SlideQemuInstall extends Fragment implements IntroPage {
         return new GuestEngine.BootListener() {
             @Override public void onBootLine(String line) {
                 lastBootLine.set(System.currentTimeMillis());
-                if (line != null && (line.contains("stryker") || line.contains("login")
+                if (line != null && (line.contains("ghatak") || line.contains("login")
                         || line.contains("Kernel panic") || line.contains("error"))) {
                     log(LogLevel.INFO, line);
                 }

@@ -9,6 +9,6 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetPackage="com.sharat.ghatakoss"
-            android:targetClass="com.stryker.terminal.ui.term.NeoTermActivity" />
+            android:targetClass="com.ghatak.terminal.ui.term.NeoTermActivity" />
     </shortcut>
 </shortcuts>

@@ -11,7 +11,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.zip.GZIPInputStream;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public final class QemuInstaller {
 
@@ -134,7 +134,7 @@ public final class QemuInstaller {
             ensureMinimumDisk(context, p);
             return verify(context, p, target);
         } catch (Exception e) {
-            StrykerLog.e(TAG, "install failed", e);
+            GhatakLog.e(TAG, "install failed", e);
             log(p, 3, "Install error: " + e.getMessage());
             return Outcome.FAILED;
         }
@@ -202,7 +202,7 @@ public final class QemuInstaller {
             ensureMinimumDisk(context, p);
             return verify(context, p, target);
         } catch (Exception e) {
-            StrykerLog.e(TAG, "network install failed", e);
+            GhatakLog.e(TAG, "network install failed", e);
             log(p, 3, "Install error: " + e.getMessage());
             return classify(context, e.getMessage());
         }

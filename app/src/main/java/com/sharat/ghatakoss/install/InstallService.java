@@ -37,7 +37,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicReference;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public class InstallService extends Service {
 
@@ -46,7 +46,7 @@ public class InstallService extends Service {
     public static final String TOOL_HYDRA = "hydra";
     public static final String TOOL_CAMERADAR = "cameradar";
 
-    public static final String NUCLEI_TEMPLATES_MARKER = "/root/.config/nuclei/.stryker-templates-ok";
+    public static final String NUCLEI_TEMPLATES_MARKER = "/root/.config/nuclei/.ghatak-templates-ok";
 
     public static final String NUCLEI_FETCH_TEMPLATES =
             "export HOME=/root; mkdir -p /root/.config/nuclei; "
@@ -68,7 +68,7 @@ public class InstallService extends Service {
     public static final String STATUS_DONE = "done";
     public static final String STATUS_FAILED = "failed";
 
-    private static final String CHANNEL_ID = "stryker_install_channel";
+    private static final String CHANNEL_ID = "ghatak_install_channel";
     private static final int FOREGROUND_NOTIFICATION_ID = 5100;
 
     private static final long MAX_LOG_FILE_BYTES = 256 * 1024;
@@ -154,7 +154,7 @@ public class InstallService extends Service {
                 if (tail.size() > MAX_REPLAY_LINES) tail.removeFirst();
             }
         } catch (Exception e) {
-            StrykerLog.w("InstallService", "readLog failed: " + e.getMessage());
+            GhatakLog.w("InstallService", "readLog failed: " + e.getMessage());
         }
         return new ArrayList<>(tail);
     }
@@ -170,12 +170,12 @@ public class InstallService extends Service {
         notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         createChannel();
         executor = Executors.newSingleThreadExecutor(r -> {
-            Thread t = new Thread(r, "stryker-install-worker");
+            Thread t = new Thread(r, "ghatak-install-worker");
             t.setPriority(Thread.NORM_PRIORITY - 1);
             return t;
         });
         PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
-        wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "stryker:install");
+        wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ghatak:install");
         wakeLock.setReferenceCounted(false);
     }
 
@@ -260,7 +260,7 @@ public class InstallService extends Service {
                 process.waitFor();
                 shellOk = true;
             } catch (Exception e) {
-                StrykerLog.e("InstallService", "install shell crashed", e);
+                GhatakLog.e("InstallService", "install shell crashed", e);
                 tee(tool, "[E] install shell crashed: " + e.getMessage());
             } finally {
                 if (process != null) {
@@ -297,7 +297,7 @@ public class InstallService extends Service {
             }
             return true;
         } catch (Exception e) {
-            StrykerLog.e("InstallService", "rootless install crashed", e);
+            GhatakLog.e("InstallService", "rootless install crashed", e);
             tee(tool, "[E] install shell crashed: " + e.getMessage());
             return false;
         } finally {
@@ -336,7 +336,7 @@ public class InstallService extends Service {
                 if (!t.isEmpty()) handleLine(tool, "[E] " + t);
             }
         } catch (Exception e) {
-            StrykerLog.d("InstallService", "stderr drained: " + e.getMessage());
+            GhatakLog.d("InstallService", "stderr drained: " + e.getMessage());
         }
     }
 
@@ -356,7 +356,7 @@ public class InstallService extends Service {
                             || core.guestFileExists("/opt/metasploit-framework/msfconsole");
             }
         } catch (Throwable t) {
-            StrykerLog.w("InstallService", "verify failed: " + t.getMessage());
+            GhatakLog.w("InstallService", "verify failed: " + t.getMessage());
             return false;
         }
     }
@@ -585,7 +585,7 @@ public class InstallService extends Service {
             try (PrintWriter pw = new PrintWriter(new FileWriter(f, true))) {
                 pw.println(line);
             } catch (Exception e) {
-                StrykerLog.w("InstallService", "tee failed: " + e.getMessage());
+                GhatakLog.w("InstallService", "tee failed: " + e.getMessage());
             }
         }
         broadcast(tool, line, statusOf(core, tool));

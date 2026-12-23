@@ -125,10 +125,10 @@ public final class LogAdapter extends RecyclerView.Adapter<LogAdapter.VH> {
                 res = R.color.red;
                 break;
             case CMD:
-                res = R.color.stryker_accent;
+                res = R.color.ghatak_accent;
                 break;
             case STEP:
-                res = R.color.stryker_accent_contrast;
+                res = R.color.ghatak_accent_contrast;
                 break;
             case INFO:
             default:
@@ -152,7 +152,7 @@ public final class LogAdapter extends RecyclerView.Adapter<LogAdapter.VH> {
 
     private static String stripPrefix(String text) {
         if (text == null) return "";
-        return text.replace("[STRYKER]", "").replace("[STRYKER:warn]", "").trim();
+        return text.replace("[GHATAK]", "").replace("[GHATAK:warn]", "").trim();
     }
 
     static final class VH extends RecyclerView.ViewHolder {

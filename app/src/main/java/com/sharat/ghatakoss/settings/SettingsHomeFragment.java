@@ -299,14 +299,14 @@ public class SettingsHomeFragment extends Fragment {
             }
             ui(() -> progress.setMessage(getString(R.string.settings_delete_step_wipe)));
 
-            if (!core.safeDeleteTree("/data/local/stryker")) {
+            if (!core.safeDeleteTree("/data/local/ghatakoss")) {
                 stopDelete(progress, R.string.settings_delete_wipe_failed);
                 return;
             }
             ui(() -> progress.setMessage(getString(R.string.settings_delete_step_uninstall)));
 
             core.customCommand("pm uninstall com.sharat.ghatakoss");
-        }, "stryker-delete").start();
+        }, "ghatak-delete").start();
     }
 
     private void stopDelete(androidx.appcompat.app.AlertDialog progress, int reason) {

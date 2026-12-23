@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public class ScanTarget extends AsyncTask<Void, String, Boolean> {
 
@@ -90,14 +90,14 @@ public class ScanTarget extends AsyncTask<Void, String, Boolean> {
             process.waitFor();
             process.destroy();
         } catch (IOException | InterruptedException e) {
-            StrykerLog.d("NmapScan", "exception: " + e.getMessage());
+            GhatakLog.d("NmapScan", "exception: " + e.getMessage());
         }
         return ok && !killed;
     }
 
     private Boolean runRootless() {
         if (needsRawOrL2(command)) {
-            publishProgress("[stryker] Raw-socket/L2 scan needs an adapter on the LAN (root engine)");
+            publishProgress("[ghatak] Raw-socket/L2 scan needs an adapter on the LAN (root engine)");
             return false;
         }
         boolean ok = false;
@@ -117,7 +117,7 @@ public class ScanTarget extends AsyncTask<Void, String, Boolean> {
                 publishProgress(line);
             }
         } catch (IOException e) {
-            StrykerLog.d("NmapScan", "rootless exception: " + e.getMessage());
+            GhatakLog.d("NmapScan", "rootless exception: " + e.getMessage());
         } finally {
             if (guestSession != null) {
                 try {

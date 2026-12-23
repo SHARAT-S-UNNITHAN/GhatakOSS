@@ -9,51 +9,57 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public final class GuestExec {
 
     private static final String TAG = "GuestExec";
-    private static final String EXIT_SENTINEL = "__STRYKER_EXIT__";
-    private static final String JOB_EOF = "__STRYKER_JOB_EOF__";
+    private static final String EXIT_SENTINEL = "__GHATAK_EXIT__";
+    private static final String JOB_EOF = "__GHATAK_JOB_EOF__";
     private static final String JOB_DIR = "/tmp";
     private static final java.util.concurrent.atomic.AtomicLong JOB_SEQ =
             new java.util.concurrent.atomic.AtomicLong();
     private static final int READ_TIMEOUT_MS = 90_000;
+    // Guest-side compat: the mirrored rootfs still mounts the shared folder at the legacy
+    // /sdcard/Stryker path. Expose the new GhatakOSS path as an alias inside the guest.
+    private static final String GUEST_COMPAT_SETUP =
+            "[ -e /sdcard/GhatakOSS ] || ln -sfn /sdcard/Stryker /sdcard/GhatakOSS 2>/dev/null; ";
 
     private GuestExec() {}
 
     private static String wrap(String command) {
         return "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin${PATH:+:$PATH}; "
                 + "export HOME=/root LANG=C.UTF-8; "
+                + GUEST_COMPAT_SETUP
                 + command
                 + "\nprintf '\\n" + EXIT_SENTINEL + "%s\\n' \"$?\"\n";
     }
 
     private static String wrapJob(String command, String jobId) {
-        String script = JOB_DIR + "/stryker-" + jobId + ".sh";
-        String pidFile = JOB_DIR + "/stryker-" + jobId + ".pid";
+        String script = JOB_DIR + "/ghatak-" + jobId + ".sh";
+        String pidFile = JOB_DIR + "/ghatak-" + jobId + ".pid";
         return "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin${PATH:+:$PATH}; "
                 + "export HOME=/root LANG=C.UTF-8; "
+                + GUEST_COMPAT_SETUP
                 + "cat > " + script + " <<'" + JOB_EOF + "'\n"
                 + "echo $$ > " + pidFile + "\n"
                 + command + "\n"
                 + JOB_EOF + "\n"
                 + "if command -v setsid >/dev/null 2>&1; then setsid sh " + script + " & "
                 + "else sh " + script + " & fi\n"
-                + "__stryker_job=$!\n"
-                + "wait $__stryker_job\n"
+                + "__ghatak_job=$!\n"
+                + "wait $__ghatak_job\n"
                 + "printf '\\n" + EXIT_SENTINEL + "%s\\n' \"$?\"\n"
                 + "rm -f " + script + " " + pidFile + "\n";
     }
 
     private static void killJob(String jobId) {
-        final String pidFile = JOB_DIR + "/stryker-" + jobId + ".pid";
+        final String pidFile = JOB_DIR + "/ghatak-" + jobId + ".pid";
         final String cmd =
                 "if [ -f " + pidFile + " ]; then __g=$(cat " + pidFile + " 2>/dev/null); "
                         + "if [ -n \"$__g\" ]; then kill -TERM -$__g 2>/dev/null || kill -TERM $__g 2>/dev/null; "
                         + "sleep 1; kill -KILL -$__g 2>/dev/null || kill -KILL $__g 2>/dev/null; fi; fi; "
-                        + "rm -f " + JOB_DIR + "/stryker-" + jobId + ".sh " + pidFile;
+                        + "rm -f " + JOB_DIR + "/ghatak-" + jobId + ".sh " + pidFile;
         new Thread(() -> run(cmd), "guest-killjob").start();
     }
 
@@ -73,18 +79,18 @@ public final class GuestExec {
                 out.add(line);
             }
         } catch (java.net.SocketTimeoutException te) {
-            StrykerLog.w(TAG, "run timed out: " + shortCmd(command));
+            GhatakLog.w(TAG, "run timed out: " + shortCmd(command));
             logToStore("guest command timed out after " + (READ_TIMEOUT_MS / 1000)
                     + "s with no output (hung?) · " + shortCmd(command));
         } catch (IOException e) {
-            StrykerLog.w(TAG, "run failed: " + e.getMessage());
+            GhatakLog.w(TAG, "run failed: " + e.getMessage());
             logToStore("guest exec failed — no ssh session to the guest on :"
                     + GuestSsh.port() + " (" + e.getMessage() + ") · " + shortCmd(command));
         } finally {
             if (s != null) s.close();
         }
         if (out.isEmpty() && (s == null || s.exitCode != 0)) {
-            StrykerLog.w(TAG, "guest command produced no output: " + shortCmd(command));
+            GhatakLog.w(TAG, "guest command produced no output: " + shortCmd(command));
         }
         return out;
     }

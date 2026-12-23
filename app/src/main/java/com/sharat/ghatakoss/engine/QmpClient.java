@@ -12,7 +12,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public final class QmpClient {
 
@@ -40,7 +40,7 @@ public final class QmpClient {
             readReturn();
             return true;
         } catch (Exception e) {
-            StrykerLog.w(TAG, "connect failed: " + e.getMessage());
+            GhatakLog.w(TAG, "connect failed: " + e.getMessage());
             close();
             return false;
         }
@@ -60,7 +60,7 @@ public final class QmpClient {
                 return ret.getJSONObject("return").optInt("fdset-id", -1);
             }
         } catch (Exception e) {
-            StrykerLog.w(TAG, "addFd failed: " + e.getMessage());
+            GhatakLog.w(TAG, "addFd failed: " + e.getMessage());
         }
         return -1;
     }
@@ -77,7 +77,7 @@ public final class QmpClient {
             writeRaw(cmd.toString(), null);
             return readReturn() != null;
         } catch (Exception e) {
-            StrykerLog.w(TAG, "deviceAdd failed: " + e.getMessage());
+            GhatakLog.w(TAG, "deviceAdd failed: " + e.getMessage());
             return false;
         }
     }
@@ -123,7 +123,7 @@ public final class QmpClient {
             writeRaw(cmd.toString(), null);
             return readReturn();
         } catch (Exception e) {
-            StrykerLog.w(TAG, command + " failed: " + e.getMessage());
+            GhatakLog.w(TAG, command + " failed: " + e.getMessage());
             return null;
         }
     }
@@ -147,12 +147,12 @@ public final class QmpClient {
                 try { o = new JSONObject(line); } catch (JSONException e) { continue; }
                 if (o.has("return")) return o;
                 if (o.has("error")) {
-                    StrykerLog.w(TAG, "QMP error: " + o.optJSONObject("error"));
+                    GhatakLog.w(TAG, "QMP error: " + o.optJSONObject("error"));
                     return null;
                 }
             }
         } catch (IOException e) {
-            StrykerLog.w(TAG, "readReturn: " + e.getMessage());
+            GhatakLog.w(TAG, "readReturn: " + e.getMessage());
         }
         return null;
     }

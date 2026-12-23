@@ -14,7 +14,7 @@ import com.sharat.ghatakoss.utils.Core;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public final class UsbFlow {
 
@@ -53,7 +53,7 @@ public final class UsbFlow {
         try {
             run();
         } catch (Throwable t) {
-            StrykerLog.e(TAG, "flow failed", t);
+            GhatakLog.e(TAG, "flow failed", t);
             try {
                 com.sharat.ghatakoss.logger.LogStore store =
                         com.sharat.ghatakoss.logger.LogStore.peek();

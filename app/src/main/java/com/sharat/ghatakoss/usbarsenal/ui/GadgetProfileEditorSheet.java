@@ -53,7 +53,7 @@ public final class GadgetProfileEditorSheet {
         this.editing = editing;
         this.listener = listener;
         Context ctx = host.requireContext();
-        dialog = new BottomSheetDialog(ctx, R.style.ThemeOverlay_Stryker_BottomSheetDialog);
+        dialog = new BottomSheetDialog(ctx, R.style.ThemeOverlay_Ghatak_BottomSheetDialog);
         dialog.setContentView(R.layout.bs_gadget_profile_editor);
         wire();
     }
@@ -67,7 +67,7 @@ public final class GadgetProfileEditorSheet {
         Context ctx = host.requireContext();
         String resolved = MassStorageImageStore.copyToWorkingDir(ctx, uri);
         if (resolved == null) {
-            new Core(ctx).toaster("Could not copy image into Stryker storage");
+            new Core(ctx).toaster("Could not copy image into Ghatak storage");
             return;
         }
         massImagePath = resolved;
@@ -135,7 +135,7 @@ public final class GadgetProfileEditorSheet {
             pid.setText("0xc31c");
             mfg.setText("Logitech");
             prod.setText("USB Keyboard");
-            serial.setText("STRYKER000");
+            serial.setText("GHATAK000");
             chipKbd.setChecked(true);
         }
 
@@ -181,10 +181,10 @@ public final class GadgetProfileEditorSheet {
                     os,
                     fns,
                     vidVal, pidVal,
-                    textOf(mfg).isEmpty() ? "Stryker" : textOf(mfg),
+                    textOf(mfg).isEmpty() ? "Ghatak" : textOf(mfg),
                     textOf(prod).isEmpty() ? "Composite" : textOf(prod),
-                    textOf(serial).isEmpty() ? "STRYKER" : textOf(serial),
-                    "Stryker Gadget",
+                    textOf(serial).isEmpty() ? "GHATAK" : textOf(serial),
+                    "Ghatak Gadget",
                     chipMass.isChecked() ? massImagePath : null,
                     ro.isChecked(),
                     cdrom.isChecked(),

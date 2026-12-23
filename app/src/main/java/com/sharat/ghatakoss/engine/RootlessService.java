@@ -17,7 +17,7 @@ import com.sharat.ghatakoss.R;
 
 public class RootlessService extends Service {
 
-    private static final String CHANNEL_ID = "stryker_rootless";
+    private static final String CHANNEL_ID = "ghatak_rootless";
     private static final int NOTIF_ID = 71;
 
     public static void start(Context context) {
@@ -53,7 +53,7 @@ public class RootlessService extends Service {
         try {
             com.sharat.ghatakoss.logger.LogStore.from(getApplicationContext());
         } catch (Throwable ignored) {}
-        updateNotification("VM stopped: 6h foreground limit reached, reopen Stryker to resume");
+        updateNotification("VM stopped: 6h foreground limit reached, reopen Ghatak to resume");
         stopSelf();
     }
 
@@ -91,7 +91,7 @@ public class RootlessService extends Service {
         if (engine != null) {
             new Thread(() -> {
                 try { engine.stop(); } catch (Throwable ignored) {}
-            }, "stryker-vm-service-stop").start();
+            }, "ghatak-vm-service-stop").start();
         }
         super.onDestroy();
     }
@@ -113,7 +113,7 @@ public class RootlessService extends Service {
 
     private Notification buildNotification(String text) {
         return new NotificationCompat.Builder(this, CHANNEL_ID)
-                .setContentTitle("Stryker rootless engine")
+                .setContentTitle("Ghatak rootless engine")
                 .setContentText(text)
                 .setSmallIcon(R.drawable.bolt)
                 .setOngoing(true)

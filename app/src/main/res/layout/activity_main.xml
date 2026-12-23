@@ -34,14 +34,14 @@
                     app:tint="@color/night_contrast" />
 
                 <TextView
-                    android:id="@+id/stryker_main_logo"
+                    android:id="@+id/ghatak_main_logo"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     android:fontFamily="@font/lato"
-                    android:text="StrykerOSS"
+                    android:text="GhatakOSS"
                     android:textSize="26dp"
                     android:textStyle="bold" />
 

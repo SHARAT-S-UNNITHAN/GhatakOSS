@@ -60,14 +60,14 @@
     </queries>
 
     <application
-        android:name=".StrykerApp"
+        android:name=".GhatakApp"
         android:enableOnBackInvokedCallback="false"
         android:icon="@mipmap/appicon"
         android:label="@string/app_name"
         android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/appicon_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Stryker"
+        android:theme="@style/Theme.Ghatak"
         android:usesCleartextTraffic="true">
 
         <property
@@ -78,7 +78,7 @@
             android:name=".geomac.GeoMacInline"
             android:exported="true"
             android:label="Find MAC cords"
-            android:theme="@style/Theme.StrykerFloatingDialog">
+            android:theme="@style/Theme.GhatakFloatingDialog">
             <meta-data
                 android:name="android.app.lib_name"
                 android:value="" />
@@ -95,7 +95,7 @@
             android:name=".macchanger.MACChangerInline"
             android:exported="true"
             android:label="Change device MAC"
-            android:theme="@style/Theme.StrykerFloatingDialog">
+            android:theme="@style/Theme.GhatakFloatingDialog">
             <meta-data
                 android:name="android.app.lib_name"
                 android:value="" />
@@ -127,7 +127,7 @@
             android:name=".about.ThanksActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false"
-            android:theme="@style/Theme.Stryker.Immersive" />
+            android:theme="@style/Theme.Ghatak.Immersive" />
 
         <activity
             android:name=".hid.ui.HidIdeActivity"
@@ -140,7 +140,7 @@
             android:exported="false"
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout"
             android:screenOrientation="sensorLandscape"
-            android:theme="@style/Theme.Stryker" />
+            android:theme="@style/Theme.Ghatak" />
 
         <service
             android:name=".nuclei.NucleiScanService"
@@ -175,7 +175,7 @@
             android:name=".appintro.AppIntroActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:theme="@style/Theme.Stryker.Immersive" />
+            android:theme="@style/Theme.Ghatak.Immersive" />
         <activity
             android:name=".searchsploit.ExploitWebview"
             android:exported="false"
@@ -203,7 +203,7 @@
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
             android:label="@string/terminal_launcher_label"
-            android:targetActivity="com.stryker.terminal.ui.term.NeoTermActivity">
+            android:targetActivity="com.ghatak.terminal.ui.term.NeoTermActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

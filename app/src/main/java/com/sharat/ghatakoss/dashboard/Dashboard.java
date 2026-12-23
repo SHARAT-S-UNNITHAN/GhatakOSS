@@ -679,7 +679,7 @@ public class Dashboard extends Fragment {
                 break;
             }
             case BOOTING:
-                badge = "Booting…"; color = R.color.stryker_accent;
+                badge = "Booting…"; color = R.color.ghatak_accent;
                 ring = VmRingView.STATE_BOOTING; break;
             case STOPPED:
             default:
@@ -887,7 +887,7 @@ public class Dashboard extends Fragment {
     }
 
     private List<Tool> tools() {
-        int accent = androidx.core.content.ContextCompat.getColor(context, R.color.stryker_accent);
+        int accent = androidx.core.content.ContextCompat.getColor(context, R.color.ghatak_accent);
         List<Tool> t = new ArrayList<>();
         t.add(new Tool("wifi", R.string.wifi_networks, R.drawable.wifi,
                 R.drawable.dashboard_tile_bg_blue, accent, true,
@@ -1137,9 +1137,9 @@ public class Dashboard extends Fragment {
     }
 
     private void launchTerminal() {
-        Intent terminal = new Intent(context, com.stryker.terminal.ui.term.NeoTermActivity.class);
+        Intent terminal = new Intent(context, com.ghatak.terminal.ui.term.NeoTermActivity.class);
         terminal.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        terminal.putExtra(com.stryker.terminal.ui.term.NeoTermActivity.EXTRA_NEW_SESSION, true);
+        terminal.putExtra(com.ghatak.terminal.ui.term.NeoTermActivity.EXTRA_NEW_SESSION, true);
         context.startActivity(terminal);
     }
 
@@ -1148,7 +1148,7 @@ public class Dashboard extends Fragment {
             TapTargetView.showFor(activity,
                     TapTarget.forView(target, "Tip: Networks with ⭐",
                                     "Networks with ⭐ are likely vulnerable to Pixie Dust")
-                            .outerCircleColor(R.color.stryker_accent)
+                            .outerCircleColor(R.color.ghatak_accent)
                             .outerCircleAlpha(0.96f)
                             .targetCircleColor(android.R.color.white)
                             .titleTextSize(20)

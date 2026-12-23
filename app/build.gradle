@@ -11,8 +11,8 @@ android {
         applicationId "com.sharat.ghatakoss"
         minSdk 24
         targetSdk 37
-        versionCode 6511
-        versionName "6.5.1-ghatak.1"
+        versionCode 6512
+        versionName "6.5.1-ghatak.2"
 
         ndk {
             abiFilters 'arm64-v8a'
@@ -23,12 +23,12 @@ android {
 
     signingConfigs {
         release {
-            def storeFilePath = project.findProperty('STRYKER_RELEASE_STORE_FILE') ?: System.getenv('STRYKER_RELEASE_STORE_FILE')
+            def storeFilePath = project.findProperty('GHATAK_RELEASE_STORE_FILE') ?: System.getenv('GHATAK_RELEASE_STORE_FILE')
             if (storeFilePath) {
                 storeFile file(storeFilePath)
-                storePassword project.findProperty('STRYKER_RELEASE_STORE_PASSWORD') ?: System.getenv('STRYKER_RELEASE_STORE_PASSWORD')
-                keyAlias project.findProperty('STRYKER_RELEASE_KEY_ALIAS') ?: System.getenv('STRYKER_RELEASE_KEY_ALIAS')
-                keyPassword project.findProperty('STRYKER_RELEASE_KEY_PASSWORD') ?: System.getenv('STRYKER_RELEASE_KEY_PASSWORD')
+                storePassword project.findProperty('GHATAK_RELEASE_STORE_PASSWORD') ?: System.getenv('GHATAK_RELEASE_STORE_PASSWORD')
+                keyAlias project.findProperty('GHATAK_RELEASE_KEY_ALIAS') ?: System.getenv('GHATAK_RELEASE_KEY_ALIAS')
+                keyPassword project.findProperty('GHATAK_RELEASE_KEY_PASSWORD') ?: System.getenv('GHATAK_RELEASE_KEY_PASSWORD')
             }
         }
     }
@@ -38,7 +38,7 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            if (project.findProperty('STRYKER_RELEASE_STORE_FILE') || System.getenv('STRYKER_RELEASE_STORE_FILE')) {
+            if (project.findProperty('GHATAK_RELEASE_STORE_FILE') || System.getenv('GHATAK_RELEASE_STORE_FILE')) {
                 signingConfig signingConfigs.release
             }
         }

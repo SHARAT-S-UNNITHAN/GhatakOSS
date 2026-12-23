@@ -88,7 +88,7 @@ import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 
 public class Core {
@@ -96,7 +96,7 @@ public class Core {
     public final static String EXECUTE = "/data/data/com.sharat.ghatakoss/files/chroot_exec ";
     public final static String BUSYBOX = "/data/data/com.sharat.ghatakoss/files/busybox ";
     public final static String SHELL = "bash";
-    public final static String CHROOT_ROOT = "/data/local/stryker/release";
+    public final static String CHROOT_ROOT = "/data/local/ghatakoss/release";
 
     public final static String CHROOT_MARKER_VERSION = "6.5";
     public final static String CHROOT_MARKER = CHROOT_ROOT + "/" + CHROOT_MARKER_VERSION;
@@ -155,6 +155,25 @@ public class Core {
         preferences = preferences1;
         logger = new Logger();
         monitorManager = new MonitorManager(this);
+        migrateLegacyChrootDir();
+    }
+
+    private static void migrateLegacyChrootDir() {
+        try {
+            final File oldRoot = new File("/data/local/stryker");
+            final File newRoot = new File("/data/local/ghatakoss");
+            if (!oldRoot.exists() || newRoot.exists()) return;
+            new Thread(() -> {
+                try {
+                    Process p = Runtime.getRuntime().exec(new String[]{"su", "-c",
+                            "if [ -d /data/local/stryker ] && [ ! -e /data/local/ghatakoss ]; then "
+                                    + "mv /data/local/stryker /data/local/ghatakoss; fi"});
+                    p.waitFor();
+                } catch (Throwable ignored) {
+                }
+            }, "ghatak-migrate-chroot").start();
+        } catch (Throwable ignored) {
+        }
     }
 
     public Context getContext() {
@@ -213,7 +232,7 @@ public class Core {
 
     public void copyToClipBoard(String s){
         ClipboardManager clipboard = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
-        ClipData clip = ClipData.newPlainText("Stryker", s);
+        ClipData clip = ClipData.newPlainText("Ghatak", s);
         clipboard.setPrimaryClip(clip);
     }
     public ArrayList<String> getNetwork(String bssid){
@@ -326,14 +345,14 @@ public class Core {
 
     public String guestShare() {
         if (isRootless()) return guest().guestSharePath();
-        return "/sdcard/Stryker";
+        return "/sdcard/GhatakOSS";
     }
 
     public String hostPath(String path) {
         if (path == null || path.isEmpty()) return null;
         String mapped = null;
         String guestRoot = null;
-        for (String candidate : new String[]{"/sdcard/Stryker", "/host"}) {
+        for (String candidate : new String[]{"/sdcard/GhatakOSS", "/sdcard/Stryker", "/host"}) {
             if (path.equals(candidate) || path.startsWith(candidate + "/")) {
                 guestRoot = candidate;
                 break;
@@ -342,10 +361,15 @@ public class Core {
         if (guestRoot != null) {
             mapped = getShareRoot() + path.substring(guestRoot.length());
         } else {
-            String legacyRoot = getStorage() + "Stryker";
-            if (path.startsWith(legacyRoot)) {
-                mapped = getShareRoot() + path.substring(legacyRoot.length());
-            } else if (path.startsWith(getStorage())) {
+            boolean legacyPath = false;
+            for (String legacyRoot : new String[]{getStorage() + "GhatakOSS", getStorage() + "Stryker"}) {
+                if (path.equals(legacyRoot) || path.startsWith(legacyRoot + "/")) {
+                    mapped = getShareRoot() + path.substring(legacyRoot.length());
+                    legacyPath = true;
+                    break;
+                }
+            }
+            if (!legacyPath && path.startsWith(getStorage())) {
                 mapped = path;
             }
         }
@@ -497,9 +521,13 @@ public class Core {
             File d = guest().shareDir();
             if (d != null) return d.getAbsolutePath();
             File ext = context.getExternalFilesDir(null);
-            if (ext != null) return new File(ext, "Stryker").getAbsolutePath();
+            if (ext != null) return new File(ext, "GhatakOSS").getAbsolutePath();
         }
-        return getStorage() + "Stryker";
+        File home = new File(getStorage());
+        File dir = new File(home, "GhatakOSS");
+        File legacy = new File(home, "Stryker");
+        if (!dir.exists() && legacy.isDirectory()) legacy.renameTo(dir);
+        return dir.getAbsolutePath();
     }
 
     public boolean hasAllFilesAccess() {
@@ -829,12 +857,12 @@ public class Core {
             if (s.contains(" " + root + "/proc ")) proc = true;
             if (s.contains(" " + root + "/sys ")) sys = true;
             if (s.contains(" " + root + "/dev ")) dev = true;
-            if (s.contains(" " + root + "/sdcard/Stryker ")) sdcard = true;
+            if (s.contains(" " + root + "/sdcard/GhatakOSS ")) sdcard = true;
         }
         return proc && sys && dev && sdcard;
     }
     public boolean isOldMounted(){
-        return checkFolder("/data/local/stryker/beta/sdcard/Stryker");
+        return checkFolder("/data/local/ghatakoss/beta/sdcard/GhatakOSS");
     }
     public boolean ping(String ip, int port,int timeout) {
         try {
@@ -922,7 +950,7 @@ public class Core {
 
     public enum Presence { YES, NO, UNKNOWN }
 
-    private static final String PROBE_MARK = "__STRYKER_PROBE__";
+    private static final String PROBE_MARK = "__GHATAK_PROBE__";
     private static final int PROBE_ATTEMPTS = 3;
     private static final long PROBE_RETRY_MS = 1200;
 
@@ -987,7 +1015,7 @@ public class Core {
     }
 
 
-    private static final String RC_MARK = "__STRYKER_RC__";
+    private static final String RC_MARK = "__GHATAK_RC__";
     private static final long IDLE_LIMIT_MS = 10 * 60 * 1000L;
 
     private ArrayList<String> pumpProcess(Process process, String script, boolean log, String tool,
@@ -1010,7 +1038,7 @@ public class Core {
                 }
             } catch (IOException ignored) {
             }
-        }, "stryker-su-stderr");
+        }, "ghatak-su-stderr");
         errReader.setDaemon(true);
         errReader.start();
         final long[] lastActivity = {android.os.SystemClock.elapsedRealtime()};
@@ -1026,7 +1054,7 @@ public class Core {
                     return;
                 }
             }
-        }, "stryker-su-watchdog");
+        }, "ghatak-su-watchdog");
         watchdog.setDaemon(true);
         if (idleLimitMs > 0) watchdog.start();
         boolean sawMark = false;
@@ -1196,7 +1224,7 @@ public class Core {
             while ((r = in.read(buf)) != -1) os.write(buf, 0, r);
             os.flush();
         } catch (IOException e) {
-            StrykerLog.e("Core", "Failed to extract " + BUSYBOX_ASSET, e);
+            GhatakLog.e("Core", "Failed to extract " + BUSYBOX_ASSET, e);
             tmp.delete();
             return out.length() > 0 && out.canExecute();
         }

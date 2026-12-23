@@ -12,7 +12,7 @@ import androidx.core.content.FileProvider;
 import com.sharat.ghatakoss.BuildConfig;
 import com.sharat.ghatakoss.logger.LogFilter;
 import com.sharat.ghatakoss.logger.LogStore;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -31,7 +31,7 @@ public final class Diagnostics {
 
     public static String deviceReport(Context app) {
         StringBuilder b = new StringBuilder();
-        b.append("Stryker diagnostics\n");
+        b.append("Ghatak diagnostics\n");
         b.append("app            ").append(BuildConfig.VERSION_NAME)
                 .append(" (build ").append(BuildConfig.VERSION_CODE).append(")\n");
         b.append("collected      ").append(System.currentTimeMillis()).append('\n');
@@ -73,7 +73,7 @@ public final class Diagnostics {
     public static File collect(Context app) {
         try {
             File out = com.sharat.ghatakoss.utils.Exports.fresh(
-                    app.getCacheDir(), "stryker-diagnostics", ".zip");
+                    app.getCacheDir(), "ghatak-diagnostics", ".zip");
             ZipOutputStream zip = new ZipOutputStream(new FileOutputStream(out));
             try {
                 write(zip, "device.txt", deviceReport(app).getBytes(StandardCharsets.UTF_8));
@@ -84,15 +84,15 @@ public final class Diagnostics {
                 File log = new File(app.getCacheDir(), out.getName() + ".log");
                 LogStore store = LogStore.from(app);
                 store.export(log, new LogFilter());
-                copy(zip, "stryker-log.txt", log);
+                copy(zip, "ghatak-log.txt", log);
                 log.delete();
             } finally {
                 zip.close();
             }
-            StrykerLog.i(TAG, "diagnostics bundle written, " + out.length() + " bytes");
+            GhatakLog.i(TAG, "diagnostics bundle written, " + out.length() + " bytes");
             return out;
         } catch (Throwable t) {
-            StrykerLog.e(TAG, "could not collect diagnostics", t);
+            GhatakLog.e(TAG, "could not collect diagnostics", t);
             return null;
         }
     }
@@ -102,7 +102,7 @@ public final class Diagnostics {
         Intent send = new Intent(Intent.ACTION_SEND);
         send.setType("application/zip");
         send.putExtra(Intent.EXTRA_STREAM, uri);
-        send.putExtra(Intent.EXTRA_SUBJECT, "Stryker diagnostics");
+        send.putExtra(Intent.EXTRA_SUBJECT, "Ghatak diagnostics");
         send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         Intent chooser = Intent.createChooser(send, "Send diagnostics");
         chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -139,7 +139,7 @@ public final class Diagnostics {
             }
             zip.closeEntry();
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "could not add " + name + ": " + t);
+            GhatakLog.w(TAG, "could not add " + name + ": " + t);
         }
     }
 

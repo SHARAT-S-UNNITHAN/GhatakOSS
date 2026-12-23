@@ -18,7 +18,7 @@ import android.graphics.drawable.Animatable;
 import android.graphics.drawable.Drawable;
 import android.view.Choreographer;
 import android.view.animation.DecelerateInterpolator;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public class WaveDrawable extends Drawable implements Animatable, ValueAnimator.AnimatorUpdateListener {
 
@@ -303,7 +303,7 @@ public class WaveDrawable extends Drawable implements Animatable, ValueAnimator.
 
     private void updateMask(int width, int length, int height) {
         if (width <= 0 || length <= 0 || height <= 0) {
-            StrykerLog.w(TAG, "updateMask: size must > 0");
+            GhatakLog.w(TAG, "updateMask: size must > 0");
             mMask = null;
             return;
         }

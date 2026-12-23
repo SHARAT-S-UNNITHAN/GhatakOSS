@@ -7,7 +7,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public final class UmlEngine implements GuestEngine {
 
@@ -25,7 +25,7 @@ public final class UmlEngine implements GuestEngine {
     private static final long GUEST_FRESH_MS = 15_000;
     private final java.util.concurrent.ExecutorService executor =
             java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
-                Thread t = new Thread(r, "stryker-uml");
+                Thread t = new Thread(r, "ghatak-uml");
                 t.setDaemon(true);
                 return t;
             });
@@ -79,7 +79,7 @@ public final class UmlEngine implements GuestEngine {
             if (!"tmpfs".equals(m[1])) continue;
             File d = new File(m[0]);
             if (!d.isDirectory() || !d.canWrite()) continue;
-            File probe = new File(d, "stryker-uml");
+            File probe = new File(d, "ghatak-uml");
             if (probe.isDirectory() || probe.mkdirs()) return probe.getAbsolutePath();
         }
         return null;
@@ -303,12 +303,13 @@ public final class UmlEngine implements GuestEngine {
         return true;
     }
 
-    private static final String SHIM_PATH = "/usr/local/lib/stryker/systemctl";
+    private static final String SHIM_PATH = "/usr/local/lib/ghatak/systemctl";
 
     private void ensureSystemctlShim() {
         try {
             java.util.List<String> have = GuestExec.run(
-                    "[ -x " + SHIM_PATH + " ] && [ -L /usr/local/sbin/systemctl ] "
+                    "[ -x " + SHIM_PATH + " ] && [ -L /usr/local/lib/stryker/systemctl ] "
+                            + "&& [ -L /usr/local/sbin/systemctl ] "
                             + "&& echo __HAVE__ || echo __NEED__");
             for (String l : have) {
                 if (l != null && l.trim().equals("__HAVE__")) return;
@@ -320,15 +321,16 @@ public final class UmlEngine implements GuestEngine {
                 int n;
                 while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
             }
-            GuestExec.run("mkdir -p /usr/local/lib/stryker && "
+            GuestExec.run("mkdir -p /usr/local/lib/ghatak /usr/local/lib/stryker && "
                     + "sed 's/\r$//' " + guestSharePath() + "/systemctl-shim > " + SHIM_PATH
                     + " && chmod 0755 " + SHIM_PATH
+                    + " && ln -sf " + SHIM_PATH + " /usr/local/lib/stryker/systemctl"
                     + " && ln -sf " + SHIM_PATH + " /usr/local/sbin/systemctl");
             staged.delete();
             GuestExec.logToStore("installed a systemctl that works without systemd "
                     + "(this guest's init is not systemd, so services start through it)");
         } catch (Exception e) {
-            StrykerLog.w(TAG, "could not install the systemctl shim: " + e.getMessage());
+            GhatakLog.w(TAG, "could not install the systemctl shim: " + e.getMessage());
         }
     }
 
@@ -498,7 +500,7 @@ public final class UmlEngine implements GuestEngine {
     @Override
     public boolean startBlocking(BootListener listener) {
         stopRequested = false;
-        StrykerLog.i(TAG, "startBlocking: installed=" + isInstalled() + " running=" + isRunning());
+        GhatakLog.i(TAG, "startBlocking: installed=" + isInstalled() + " running=" + isRunning());
         try {
             if (isRunning() && GuestExec.ping(BOOT_PING_TIMEOUT_MS)) {
                 ensureSystemctlShim();
@@ -553,7 +555,7 @@ public final class UmlEngine implements GuestEngine {
             return fail(listener, "the guest did not answer within " + watch.elapsedSeconds() + "s — "
                     + watch.reason(lastConsoleProblem()));
         } catch (Exception e) {
-            StrykerLog.w(TAG, "start failed", e);
+            GhatakLog.w(TAG, "start failed", e);
             return fail(listener, e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName());
         }
     }
@@ -572,7 +574,7 @@ public final class UmlEngine implements GuestEngine {
             if (hint != null) reason = reason + " — " + hint;
         }
         lastError = reason;
-        StrykerLog.w(TAG, "boot failed: " + reason);
+        GhatakLog.w(TAG, "boot failed: " + reason);
         GuestExec.logToStore("UML engine: " + reason);
         if (listener != null) listener.onFailed(reason);
         return false;
@@ -656,7 +658,7 @@ public final class UmlEngine implements GuestEngine {
         }
 
         List<String> cmd = buildCommand(shareDir, memoryMb, cpus, seccomp);
-        StrykerLog.i(TAG, "starting: " + String.join(" ", cmd));
+        GhatakLog.i(TAG, "starting: " + String.join(" ", cmd));
         GuestExec.logToStore("UML engine starting, share " + shareDir.getAbsolutePath());
 
         ProcessBuilder pb = new ProcessBuilder(cmd);
@@ -698,6 +700,7 @@ public final class UmlEngine implements GuestEngine {
         cmd.add("ubd0=" + rootfs().getAbsolutePath());
         cmd.add("root=/dev/ubda");
         cmd.add("rw");
+        // Compat: the mirrored guest rootfs/initrd expects these legacy cmdline names.
         cmd.add("init=/stryker-init");
         cmd.add("stryker.share=" + share.getAbsolutePath());
         cmd.add("firmware_class.path=/host/firmware");
@@ -714,8 +717,9 @@ public final class UmlEngine implements GuestEngine {
                 while ((line = in.readLine()) != null) {
                     out.println(line);
                     out.flush();
-                    if (line.startsWith("STRYKER_BOOT") || line.startsWith("STRYKER_INIT")) {
-                        StrykerLog.i(TAG, line);
+                    if (line.startsWith("STRYKER_BOOT") || line.startsWith("STRYKER_INIT")
+                            || line.startsWith("GHATAK_BOOT") || line.startsWith("GHATAK_INIT")) {
+                        GhatakLog.i(TAG, line);
                     }
                 }
             } catch (IOException ignored) {
@@ -730,7 +734,7 @@ public final class UmlEngine implements GuestEngine {
         java.util.List<Integer> pids = findGuestPids();
         if (pids.isEmpty()) return 0;
 
-        StrykerLog.i(TAG, "reaping " + pids.size() + " stray guest process(es): " + pids);
+        GhatakLog.i(TAG, "reaping " + pids.size() + " stray guest process(es): " + pids);
         for (int pid : pids) {
             android.os.Process.sendSignal(pid, 15);
         }
@@ -740,7 +744,7 @@ public final class UmlEngine implements GuestEngine {
         }
         java.util.List<Integer> left = findGuestPids();
         for (int pid : left) {
-            StrykerLog.w(TAG, "guest pid " + pid + " ignored SIGTERM, killing");
+            GhatakLog.w(TAG, "guest pid " + pid + " ignored SIGTERM, killing");
             android.os.Process.killProcess(pid);
         }
         deadline = System.currentTimeMillis() + 3000;

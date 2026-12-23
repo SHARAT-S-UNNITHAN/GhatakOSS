@@ -6,19 +6,19 @@ import java.util.Set;
 
 public final class GadgetState {
 
-    public final boolean strykerGadgetExists;
-    public final boolean strykerGadgetBound;
+    public final boolean ghatakGadgetExists;
+    public final boolean ghatakGadgetBound;
     public final String boundUdc;
     public final Set<GadgetFunction> linkedFunctions;
     public final String massStorageFile;
 
-    public GadgetState(boolean strykerGadgetExists,
-                       boolean strykerGadgetBound,
+    public GadgetState(boolean ghatakGadgetExists,
+                       boolean ghatakGadgetBound,
                        String boundUdc,
                        Set<GadgetFunction> linkedFunctions,
                        String massStorageFile) {
-        this.strykerGadgetExists = strykerGadgetExists;
-        this.strykerGadgetBound = strykerGadgetBound;
+        this.ghatakGadgetExists = ghatakGadgetExists;
+        this.ghatakGadgetBound = ghatakGadgetBound;
         this.boundUdc = boundUdc;
         this.linkedFunctions = linkedFunctions == null
                 ? Collections.unmodifiableSet(EnumSet.noneOf(GadgetFunction.class))

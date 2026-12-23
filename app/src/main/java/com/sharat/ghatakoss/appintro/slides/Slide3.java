@@ -140,9 +140,9 @@ public class Slide3 extends Fragment implements IntroPage {
         started = true;
         failed = false;
         refreshChrome();
-        setStatus(StatusKind.RUNNING, "Stryker chroot", "Starting...");
+        setStatus(StatusKind.RUNNING, "Ghatak chroot", "Starting...");
         log(LogLevel.INFO, "Architecture: arm64-v8a");
-        log(LogLevel.INFO, "Stryker " + BuildConfig.VERSION_NAME + " · build " + BuildConfig.VERSION_CODE);
+        log(LogLevel.INFO, "Ghatak " + BuildConfig.VERSION_NAME + " · build " + BuildConfig.VERSION_CODE);
         if (activity instanceof AppIntroActivity && ((AppIntroActivity) activity).isUpdate()) {
             log(LogLevel.STEP, getString(R.string.setup_update_body));
         }
@@ -175,7 +175,7 @@ public class Slide3 extends Fragment implements IntroPage {
                 runOnUi(() -> downloadText.setText(""));
 
                 markStage(InstallStage.UNPACKING, RowState.ACTIVE);
-                log(LogLevel.STEP, "Extracting archive into /data/local/stryker");
+                log(LogLevel.STEP, "Extracting archive into /data/local/ghatakoss");
                 log(LogLevel.INFO, "Full Debian rootfs — extraction can take several minutes");
                 runOnUi(() -> progress.setIndeterminate(true));
 
@@ -203,27 +203,27 @@ public class Slide3 extends Fragment implements IntroPage {
                     markStage(InstallStage.DEPLOYING_EXPLOITS, RowState.ACTIVE);
                     log(LogLevel.STEP, "Deploying built-in exploits");
                     if (GuestCore.ensure(core)) {
-                        log(LogLevel.SUCCESS, "Stryker payload unpacked — /CORE, /exploits");
+                        log(LogLevel.SUCCESS, "Ghatak payload unpacked — /CORE, /exploits");
                     } else {
-                        log(LogLevel.WARN, "Stryker payload did not verify — /CORE tools may be missing");
+                        log(LogLevel.WARN, "Ghatak payload did not verify — /CORE tools may be missing");
                     }
-                    core.deleteFile("/sdcard/Stryker/exploits/");
+                    core.deleteFile("/sdcard/GhatakOSS/exploits/");
                     core.copyFile("/data/data/com.sharat.ghatakoss/files/checker.py",
-                            "/data/local/stryker/release/exploits/checker.py");
-                    core.copyFile("/data/local/stryker/release/exploits/", "/sdcard/Stryker/exploits");
+                            "/data/local/ghatakoss/release/exploits/checker.py");
+                    core.copyFile("/data/local/ghatakoss/release/exploits/", "/sdcard/GhatakOSS/exploits");
                     core.chmodFolder("/data/data/com.sharat.ghatakoss/files");
                     markStage(InstallStage.DEPLOYING_EXPLOITS, RowState.DONE);
-                    log(LogLevel.SUCCESS, "Exploits deployed to /sdcard/Stryker/exploits");
+                    log(LogLevel.SUCCESS, "Exploits deployed to /sdcard/GhatakOSS/exploits");
 
                     markStage(InstallStage.FINALIZING, RowState.ACTIVE);
                     log(LogLevel.CMD, "echo update > " + Core.CHROOT_MARKER);
                     core.customCommand("echo update > " + Core.CHROOT_MARKER);
-                    core.deleteFile("/sdcard/Stryker/exploits/checker.py");
+                    core.deleteFile("/sdcard/GhatakOSS/exploits/checker.py");
                     markStage(InstallStage.FINALIZING, RowState.DONE);
                     log(LogLevel.SUCCESS, "Version marker written");
 
                     markStage(InstallStage.DONE, RowState.DONE);
-                    setStatus(StatusKind.SUCCESS, "Stryker chroot",
+                    setStatus(StatusKind.SUCCESS, "Ghatak chroot",
                             "Installation complete — moving on...");
                     log(LogLevel.SUCCESS, "All stages passed");
 
@@ -246,7 +246,7 @@ public class Slide3 extends Fragment implements IntroPage {
     }
 
     private void failWith(String reason) {
-        setStatus(StatusKind.FAILED, "Stryker chroot", reason);
+        setStatus(StatusKind.FAILED, "Ghatak chroot", reason);
         log(LogLevel.ERROR, reason);
         runOnUi(() -> {
             progress.setIndeterminate(false);
@@ -358,8 +358,8 @@ public class Slide3 extends Fragment implements IntroPage {
     @SuppressLint("SdCardPath")
     private boolean clear() {
         core.chmodFolder("/data/data/com.sharat.ghatakoss/files/");
-        core.createFolder(core.getStorage() + "/Stryker/");
-        core.createFolder("/data/local/stryker");
+        core.createFolder(core.getStorage() + "/Ghatak/");
+        core.createFolder("/data/local/ghatakoss");
         boolean anyMount = !core.mountsUnder(Core.CHROOT_ROOT).isEmpty();
         if (anyMount || core.isMounted() || core.checkFolder(Core.CHROOT_ROOT + "/bin")) {
             log(LogLevel.STEP, "Removing the previous Linux system");
@@ -369,19 +369,19 @@ public class Slide3 extends Fragment implements IntroPage {
                 return false;
             }
         }
-        core.deleteFile(core.getStorage() + "Stryker/release");
-        core.deleteFile(core.getStorage() + "Download/stryker.apk");
-        core.createFolder(core.getStorage() + "Stryker");
-        core.createFolder(core.getStorage() + "Stryker/hs");
-        core.createFolder(core.getStorage() + "Stryker/captured");
-        core.createFolder(core.getStorage() + "Stryker/exploits");
-        core.createFolder(core.getStorage() + "Stryker/wordlists");
-        core.createFolder(core.getStorage() + "Stryker/reports");
-        core.createFolder(core.getStorage() + "Stryker/rs");
+        core.deleteFile(core.getStorage() + "Ghatak/release");
+        core.deleteFile(core.getStorage() + "Download/ghatak.apk");
+        core.createFolder(core.getStorage() + "Ghatak");
+        core.createFolder(core.getStorage() + "Ghatak/hs");
+        core.createFolder(core.getStorage() + "Ghatak/captured");
+        core.createFolder(core.getStorage() + "Ghatak/exploits");
+        core.createFolder(core.getStorage() + "Ghatak/wordlists");
+        core.createFolder(core.getStorage() + "Ghatak/reports");
+        core.createFolder(core.getStorage() + "Ghatak/rs");
         return true;
     }
 
-    private static final String TAR_RC = "__STRYKER_TAR_RC__";
+    private static final String TAR_RC = "__GHATAK_TAR_RC__";
 
     private volatile String extractFailure;
 
@@ -396,9 +396,9 @@ public class Slide3 extends Fragment implements IntroPage {
             extractFailure = core.tarFailureReason();
             return false;
         }
-        log(LogLevel.CMD, tar + " -xzf " + DOWNLOADED_CHROOT_PATH + " -C /data/local/stryker/");
+        log(LogLevel.CMD, tar + " -xzf " + DOWNLOADED_CHROOT_PATH + " -C /data/local/ghatakoss/");
         ArrayList<String> out = core.customCommand(
-                tar + " -xzf " + DOWNLOADED_CHROOT_PATH + " -C /data/local/stryker/ 2>&1"
+                tar + " -xzf " + DOWNLOADED_CHROOT_PATH + " -C /data/local/ghatakoss/ 2>&1"
                         + "; echo " + TAR_RC + "$?", 0);
 
         Integer rc = null;

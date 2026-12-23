@@ -2,7 +2,7 @@ apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
 
 android {
-  namespace 'com.stryker.terminal'
+  namespace 'com.ghatak.terminal'
   compileSdk 36
   ndkVersion '25.1.8937393'
 

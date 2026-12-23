@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 public final class RootlessEngine implements GuestEngine {
 
@@ -27,13 +27,13 @@ public final class RootlessEngine implements GuestEngine {
     private static final int BOOT_PING_TIMEOUT_MS = 30_000;
     private static final int READY_PING_TIMEOUT_MS = 3_000;
     private static final int RECHECK_PING_TIMEOUT_MS = 5_000;
-    private static final String PROMPT_MARK = "__STRYKER_ID__";
+    private static final String PROMPT_MARK = "__GHATAK_ID__";
 
     private static volatile RootlessEngine instance;
 
     private final Context app;
     private final ExecutorService qemuExecutor = Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(r, "stryker-qemu");
+        Thread t = new Thread(r, "ghatak-qemu");
         t.setDaemon(true);
         return t;
     });
@@ -246,7 +246,7 @@ public final class RootlessEngine implements GuestEngine {
             autoGrowDisk();
             VmProbe.ensureCpuProfileVerified(app, prefs());
             List<String> cmd = buildCommand();
-            StrykerLog.i(TAG, "QEMU: " + join(cmd));
+            GhatakLog.i(TAG, "QEMU: " + join(cmd));
 
             ProcessBuilder pb = new ProcessBuilder(cmd);
             pb.directory(RootlessPaths.base(app));
@@ -260,7 +260,7 @@ public final class RootlessEngine implements GuestEngine {
             qemuProcess = proc;
             booted = false;
 
-            new Thread(() -> pumpBootLog(proc, listener), "stryker-qemu-log").start();
+            new Thread(() -> pumpBootLog(proc, listener), "ghatak-qemu-log").start();
 
             SshBootWatch watch = new SshBootWatch(hostSshPort, BOOT_TIMEOUT_MS, BOOT_HARD_LIMIT_MS);
             boolean consoleTried = false;
@@ -286,7 +286,7 @@ public final class RootlessEngine implements GuestEngine {
                     consoleTried = true;
                     watch.noteConsoleLogin();
                     note(listener, "Guest is up but the agent is not answering — starting it");
-                    new Thread(this::bootstrapAgentOverConsole, "stryker-agent-bootstrap").start();
+                    new Thread(this::bootstrapAgentOverConsole, "ghatak-agent-bootstrap").start();
                 }
                 String news = watch.takeNews();
                 if (news != null) note(listener, news);
@@ -297,14 +297,14 @@ public final class RootlessEngine implements GuestEngine {
             return "Boot timed out after " + watch.elapsedSeconds() + "s — "
                     + watch.reason(BootDiagnosis.reason(tail, stage));
         } catch (java.io.IOException e) {
-            StrykerLog.e(TAG, "start failed", e);
+            GhatakLog.e(TAG, "start failed", e);
             String msg = e.getMessage() == null ? "" : e.getMessage();
             return msg.startsWith("Android will not") || msg.contains("is not on disk")
                     || msg.contains("is empty")
                     ? msg
                     : NativeExec.explain(RootlessPaths.qemuBin(app), e);
         } catch (Exception e) {
-            StrykerLog.e(TAG, "start failed", e);
+            GhatakLog.e(TAG, "start failed", e);
             return e.getMessage() == null ? e.toString() : e.getMessage();
         }
     }
@@ -338,7 +338,7 @@ public final class RootlessEngine implements GuestEngine {
         }
         if (!java.util.Objects.equals(saw, lastReadinessMiss)) {
             lastReadinessMiss = saw;
-            StrykerLog.w(TAG, "guest answers but does not look like root yet: "
+            GhatakLog.w(TAG, "guest answers but does not look like root yet: "
                     + (saw == null ? "no marker in the reply" : "\"" + saw + "\""));
         }
         return false;
@@ -382,7 +382,7 @@ public final class RootlessEngine implements GuestEngine {
             GuestExec.logToStore("VM disk grew " + (before / VmSpecs.GB) + " GB -> "
                     + (target / VmSpecs.GB) + " GB to match free storage");
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "autoGrowDisk: " + t.getMessage());
+            GhatakLog.w(TAG, "autoGrowDisk: " + t.getMessage());
         }
     }
 
@@ -390,7 +390,7 @@ public final class RootlessEngine implements GuestEngine {
         try {
             GuestExec.run("command -v fstrim >/dev/null 2>&1 && fstrim / 2>&1 || true");
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "fstrim: " + t.getMessage());
+            GhatakLog.w(TAG, "fstrim: " + t.getMessage());
         }
     }
 
@@ -411,12 +411,12 @@ public final class RootlessEngine implements GuestEngine {
     private int reapStrayVms() {
         java.util.List<Integer> pids = findVmPids();
         if (pids.isEmpty()) return 0;
-        StrykerLog.w(TAG, "stopping VM process(es) left over from an earlier run: " + pids);
+        GhatakLog.w(TAG, "stopping VM process(es) left over from an earlier run: " + pids);
         for (int pid : pids) android.os.Process.sendSignal(pid, 15);
         long deadline = System.currentTimeMillis() + 4000;
         while (System.currentTimeMillis() < deadline && !findVmPids().isEmpty()) sleep(200);
         for (int pid : findVmPids()) {
-            StrykerLog.w(TAG, "VM pid " + pid + " ignored SIGTERM, killing");
+            GhatakLog.w(TAG, "VM pid " + pid + " ignored SIGTERM, killing");
             android.os.Process.killProcess(pid);
         }
         deadline = System.currentTimeMillis() + 3000;
@@ -569,7 +569,7 @@ public final class RootlessEngine implements GuestEngine {
             if (isAlive(p)) p.destroy();
             sleep(1500);
             if (isAlive(p)) destroyForcibly(p);
-        }, "stryker-qemu-stop").start();
+        }, "ghatak-qemu-stop").start();
     }
 
     public boolean stopAndWait(long timeoutMs) {
@@ -601,11 +601,11 @@ public final class RootlessEngine implements GuestEngine {
             raf.setLength(targetBytes);
             raf.getFD().sync();
         } catch (Exception e) {
-            StrykerLog.e(TAG, "resizeDisk failed", e);
+            GhatakLog.e(TAG, "resizeDisk failed", e);
             return ResizeResult.IO_ERROR;
         }
         if (img.length() != targetBytes) {
-            StrykerLog.e(TAG, "resizeDisk: image is " + img.length() + " after asking for " + targetBytes);
+            GhatakLog.e(TAG, "resizeDisk: image is " + img.length() + " after asking for " + targetBytes);
             return ResizeResult.IO_ERROR;
         }
         try {
@@ -673,7 +673,7 @@ public final class RootlessEngine implements GuestEngine {
             GuestExec.logToStore("resize2fs did not expand the filesystem"
                     + (done ? "" : " (command did not finish)") + " — retrying on the next boot");
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "maybeResizeFilesystem: " + t.getMessage());
+            GhatakLog.w(TAG, "maybeResizeFilesystem: " + t.getMessage());
         }
     }
 
@@ -709,7 +709,7 @@ public final class RootlessEngine implements GuestEngine {
         ensureWifiFirmware();
         try {
             GuestExec.run("mkdir -p /etc/modules-load.d; "
-                    + "{ echo loop; echo squashfs; echo overlay; } > /etc/modules-load.d/stryker.conf 2>/dev/null; true");
+                    + "{ echo loop; echo squashfs; echo overlay; } > /etc/modules-load.d/ghatak.conf 2>/dev/null; true");
             if (guestHasModules()) {
                 GuestExec.run("modprobe loop >/dev/null 2>&1; modprobe squashfs >/dev/null 2>&1; "
                         + "modprobe overlay >/dev/null 2>&1; true");
@@ -729,11 +729,11 @@ public final class RootlessEngine implements GuestEngine {
             }
             GuestExec.run("command -v cpio >/dev/null 2>&1 || "
                     + "(export DEBIAN_FRONTEND=noninteractive; apt-get install -y --no-install-recommends cpio >/dev/null 2>&1); "
-                    + "rm -rf /tmp/stryker-ird; mkdir -p /tmp/stryker-ird; cd /tmp/stryker-ird; "
-                    + "(cpio -idm < /sdcard/Stryker/.initrd.img || busybox cpio -idm < /sdcard/Stryker/.initrd.img) >/dev/null 2>&1; "
-                    + "if [ -d /tmp/stryker-ird/lib/modules ]; then mkdir -p /lib/modules; "
-                    + "cp -a /tmp/stryker-ird/lib/modules/. /lib/modules/; depmod -a >/dev/null 2>&1; "
-                    + "echo __MODULES_DEPLOYED__; fi; rm -rf /tmp/stryker-ird");
+                    + "rm -rf /tmp/ghatak-ird; mkdir -p /tmp/ghatak-ird; cd /tmp/ghatak-ird; "
+                    + "(cpio -idm < /sdcard/GhatakOSS/.initrd.img || busybox cpio -idm < /sdcard/GhatakOSS/.initrd.img) >/dev/null 2>&1; "
+                    + "if [ -d /tmp/ghatak-ird/lib/modules ]; then mkdir -p /lib/modules; "
+                    + "cp -a /tmp/ghatak-ird/lib/modules/. /lib/modules/; depmod -a >/dev/null 2>&1; "
+                    + "echo __MODULES_DEPLOYED__; fi; rm -rf /tmp/ghatak-ird");
             staged.delete();
             ArrayList<String> res = GuestExec.run(
                     "modprobe loop >/dev/null 2>&1; modprobe squashfs >/dev/null 2>&1; "
@@ -746,7 +746,7 @@ public final class RootlessEngine implements GuestEngine {
             }
             GuestExec.logToStore("loop still unavailable after loading modules");
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "ensureKernelModules: " + t.getMessage());
+            GhatakLog.w(TAG, "ensureKernelModules: " + t.getMessage());
         }
     }
 
@@ -793,7 +793,7 @@ public final class RootlessEngine implements GuestEngine {
 
 
     private static final String CORE_MARKER = "/CORE/PixieWps/pixie.py";
-    private static final String STAGED_CORE = ".stryker-guest-core.tar";
+    private static final String STAGED_CORE = ".ghatak-guest-core.tar";
 
     private GuestEngine guestInUse() {
         GuestEngine up = Engines.running(app);
@@ -813,9 +813,9 @@ public final class RootlessEngine implements GuestEngine {
 
     private static String unpackAndVerify(String tarPath) {
         return "tar xf " + tarPath + " -C / 2>&1; "
-                + "chmod 0755 /usr/local/sbin/stryker-ptyd /usr/local/sbin/stryker-agentd 2>/dev/null; "
-                + "echo __AGENT_BYTES__$(wc -c < /usr/local/sbin/stryker-agentd 2>/dev/null || echo 0); "
-                + "if [ -s /usr/local/sbin/stryker-agentd ] && [ -x /usr/local/sbin/stryker-agentd ] "
+                + "chmod 0755 /usr/local/sbin/ghatak-ptyd /usr/local/sbin/ghatak-agentd 2>/dev/null; "
+                + "echo __AGENT_BYTES__$(wc -c < /usr/local/sbin/ghatak-agentd 2>/dev/null || echo 0); "
+                + "if [ -s /usr/local/sbin/ghatak-agentd ] && [ -x /usr/local/sbin/ghatak-agentd ] "
                 + "&& [ -f " + CORE_MARKER + " ]; then echo __DEPLOYED__; else echo __FAIL__; fi";
     }
 
@@ -845,7 +845,7 @@ public final class RootlessEngine implements GuestEngine {
             if (ok) restartGuestAgent();
             return ok;
         } catch (Exception e) {
-            StrykerLog.w(TAG, "deployGuestCore failed: " + e.getMessage());
+            GhatakLog.w(TAG, "deployGuestCore failed: " + e.getMessage());
             return false;
         }
     }
@@ -860,20 +860,21 @@ public final class RootlessEngine implements GuestEngine {
             try {
                 staged = stageGuestCore(shareInUse);
             } catch (Exception e) {
-                StrykerLog.w(TAG, "staging guest core for console bootstrap failed: " + e.getMessage());
+                GhatakLog.w(TAG, "staging guest core for console bootstrap failed: " + e.getMessage());
                 staged = null;
             }
         }
 
         StringBuilder cmd = new StringBuilder();
         if (staged != null) {
-            cmd.append(unpackAndVerify("/sdcard/Stryker/" + STAGED_CORE)).append("; ");
+            cmd.append("ln -sfn /sdcard/Stryker /sdcard/GhatakOSS 2>/dev/null; ");
+            cmd.append(unpackAndVerify("/sdcard/GhatakOSS/" + STAGED_CORE)).append("; ");
         }
         cmd.append("command -v socat >/dev/null 2>&1 || (export DEBIAN_FRONTEND=noninteractive; ")
            .append("apt-get install -y --no-install-recommends socat >/dev/null 2>&1); ")
-           .append("(systemctl restart stryker-agent.service >/dev/null 2>&1 ")
-           .append("|| (pkill -f stryker-agentd >/dev/null 2>&1; ")
-           .append("setsid /usr/local/sbin/stryker-agentd >/dev/null 2>&1 &)); ")
+           .append("(systemctl restart ghatak-agent.service >/dev/null 2>&1 ")
+           .append("|| (pkill -f ghatak-agentd >/dev/null 2>&1; ")
+           .append("setsid /usr/local/sbin/ghatak-agentd >/dev/null 2>&1 &)); ")
            .append("sleep 3; ss -ltn 2>/dev/null | grep -q ':1050' && echo __AGENT_UP__ || echo __AGENT_DOWN__");
 
         boolean up = false;
@@ -889,7 +890,7 @@ public final class RootlessEngine implements GuestEngine {
         }
         for (String l : GuestConsole.run(
                 "printf 'agentd_bytes=%s socat=%s\\n' "
-                + "\"$(wc -c < /usr/local/sbin/stryker-agentd 2>/dev/null || echo missing)\" "
+                + "\"$(wc -c < /usr/local/sbin/ghatak-agentd 2>/dev/null || echo missing)\" "
                 + "\"$(command -v socat >/dev/null 2>&1 && echo yes || echo NO)\"", sock, 20_000)) {
             if (l != null && l.startsWith("agentd_bytes=")) {
                 GuestExec.logToStore("console bootstrap failed — guest reports " + l.trim());
@@ -904,7 +905,7 @@ public final class RootlessEngine implements GuestEngine {
             "{ ss -ltn 2>/dev/null || netstat -ltn 2>/dev/null; } | grep -q ':1052' "
             + "&& echo __UP__ || echo __NO__";
 
-    private static final String PTYD_STATUS = "/tmp/stryker-ptyd.status";
+    private static final String PTYD_STATUS = "/tmp/ghatak-ptyd.status";
 
     private String guestAgentPortReason() {
         for (String l : GuestExec.run("cat " + PTYD_STATUS + " 2>/dev/null")) {
@@ -914,10 +915,10 @@ public final class RootlessEngine implements GuestEngine {
     }
 
     private void restartGuestAgent() {
-        GuestExec.run("(systemctl restart stryker-agent.service >/dev/null 2>&1 "
-                + "|| (pkill -f stryker-agentd >/dev/null 2>&1; "
-                + "pkill -f stryker-ptyd >/dev/null 2>&1; "
-                + "setsid /usr/local/sbin/stryker-agentd >/dev/null 2>&1 &)) &");
+        GuestExec.run("(systemctl restart ghatak-agent.service >/dev/null 2>&1 "
+                + "|| (pkill -f ghatak-agentd >/dev/null 2>&1; "
+                + "pkill -f ghatak-ptyd >/dev/null 2>&1; "
+                + "setsid /usr/local/sbin/ghatak-agentd >/dev/null 2>&1 &)) &");
         for (int i = 0; i < AGENT_PORT_TRIES; i++) {
             for (String l : GuestExec.run(AGENT_PORT_PROBE)) {
                 if (l != null && l.trim().equals("__UP__")) return;
@@ -928,7 +929,7 @@ public final class RootlessEngine implements GuestEngine {
             }
         }
         String why = guestAgentPortReason();
-        StrykerLog.w(TAG, "guest agent restarted but port 1052 never came up: " + why);
+        GhatakLog.w(TAG, "guest agent restarted but port 1052 never came up: " + why);
         GuestExec.logToStore("guest agent: port 1052 never came up — " + why);
     }
 
@@ -1026,7 +1027,7 @@ public final class RootlessEngine implements GuestEngine {
 
     @Override
     public String guestSharePath() {
-        return "/sdcard/Stryker";
+        return "/sdcard/GhatakOSS";
     }
 
     @Override
@@ -1082,7 +1083,7 @@ public final class RootlessEngine implements GuestEngine {
                 reclaimFreedSpace();
                 ensureKernelModules();
             } catch (Throwable t) {
-                StrykerLog.w(TAG, "post-boot maintenance failed: " + t.getMessage());
+                GhatakLog.w(TAG, "post-boot maintenance failed: " + t.getMessage());
             }
         });
     }
@@ -1114,10 +1115,10 @@ public final class RootlessEngine implements GuestEngine {
             if (qmp.connect()) {
                 usb = new UsbPassthroughManager(app, qmp);
             } else {
-                StrykerLog.w(TAG, "QMP connect failed — USB passthrough unavailable");
+                GhatakLog.w(TAG, "QMP connect failed — USB passthrough unavailable");
             }
         } catch (Exception e) {
-            StrykerLog.w(TAG, "control connect failed: " + e.getMessage());
+            GhatakLog.w(TAG, "control connect failed: " + e.getMessage());
         }
     }
 
@@ -1197,9 +1198,10 @@ public final class RootlessEngine implements GuestEngine {
                 shareInUse = share;
                 shareActive = true;
                 a.add("-fsdev"); a.add("local,id=fsdev0,security_model=none,path=" + share.getAbsolutePath());
+                // Compat: the mirrored guest rootfs mounts the 9p share by this tag.
                 a.add("-device"); a.add("virtio-9p-pci,fsdev=fsdev0,mount_tag=strykershare");
             } else {
-                StrykerLog.w(TAG, "9p share dir unavailable — booting without /sdcard share");
+                GhatakLog.w(TAG, "9p share dir unavailable — booting without /sdcard share");
             }
         }
         if (!shareActive) {
@@ -1226,7 +1228,7 @@ public final class RootlessEngine implements GuestEngine {
         a.add("-device"); a.add("virtio-serial-pci");
         a.add("-chardev"); a.add("socket,id=term0,path=" + RootlessPaths.termSock(app).getAbsolutePath()
                 + ",server=on,wait=off");
-        a.add("-device"); a.add("virtconsole,chardev=term0,name=org.stryker.term");
+        a.add("-device"); a.add("virtconsole,chardev=term0,name=org.ghatak.term");
 
         a.add("-display"); a.add("none");
         a.add("-qmp"); a.add("unix:" + RootlessPaths.qmpSock(app).getAbsolutePath() + ",server,nowait");
@@ -1265,14 +1267,19 @@ public final class RootlessEngine implements GuestEngine {
 
     private File pickShareDir() {
         if (hasStorageAccess()) {
-            File pub = new File(android.os.Environment.getExternalStorageDirectory(), "Stryker");
+            File base = android.os.Environment.getExternalStorageDirectory();
+            File pub = new File(base, "GhatakOSS");
+            File old = new File(base, "Stryker");
+            if (!pub.exists() && old.isDirectory()) old.renameTo(pub);
             if ((pub.isDirectory() || pub.mkdirs()) && pub.canWrite()) {
                 return withSubdirs(pub);
             }
         }
         File ext = app.getExternalFilesDir(null);
         if (ext != null) {
-            File s = new File(ext, "Stryker");
+            File s = new File(ext, "GhatakOSS");
+            File old = new File(ext, "Stryker");
+            if (!s.exists() && old.isDirectory()) old.renameTo(s);
             if (s.isDirectory() || s.mkdirs()) return withSubdirs(s);
         }
         return null;

@@ -1,6 +1,6 @@
 package com.sharat.ghatakoss.engine;
 
-import com.stryker.terminal.bridge.StrykerLog;
+import com.ghatak.terminal.bridge.GhatakLog;
 
 final class SshBootWatch {
 
@@ -124,7 +124,7 @@ final class SshBootWatch {
             deadline = target;
             msg += ", boot window extended to " + ((deadline - started) / 1000L) + "s";
         }
-        StrykerLog.i(TAG, msg);
+        GhatakLog.i(TAG, msg);
         news = msg;
     }
 
