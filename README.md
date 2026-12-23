@@ -1,102 +1,100 @@
-# StrykerOSS
+# GhatakOSS
 
-> A free and open-source mobile pentest suite for Android. Authorized testing only.
+> A free and open-source mobile pentest suite for Android, based on **StrykerOSS**.
+> Authorized testing only.
 
-StrykerOSS bundles a curated set of network, wireless and web security tools into a single rooted-Android application, exposing them through a unified, modern UI. It runs a Debian trixie (arm64) `chroot` under `/data/local/stryker/release` so heavyweight tools (Nmap, Metasploit, Nuclei, Hydra, SearchSploit, etc.) execute natively on the device — the same rootfs the rootless QEMU VM boots when root is unavailable. A built-in terminal (drawer → **Terminal**, or the **Stryker Terminal** launcher icon) drops straight into that chroot — no external shell app required.
+GhatakOSS is a **fork of [StrykerOSS](https://github.com/zalexdev/strykerapp)** (GPL-3.0) by
+[zalexdev](https://github.com/zalexdev). It keeps the complete upstream feature set — a Debian
+trixie (arm64) chroot / rootless QEMU VM, Nmap, Metasploit, Nuclei, Hydra, SearchSploit, Hashcat
+cracking, WiFi attacks, BLE WhisperPair, HID / DuckyScript injection, USB Arsenal, GeoMac and more —
+and adds our own branding, UI changes and features on top.
 
-- **Package**: `com.zalexdev.stryker`
-- **Version**: 6.0
-- **Min SDK**: 24 (Android 7.0) · **Target SDK**: 28
-- **License**: [GNU GPL v3.0](LICENSE) (bundled third-party components keep their own licenses — see in-app *About → Open-source licenses*)
-- **Project site**: [stryker.zalexdev.com](https://stryker.zalexdev.com)
-- **Channel**: [t.me/strykerapp](https://t.me/strykerapp) · **Chat**: [t.me/strykerchat](https://t.me/strykerchat)
-- **Source**: [github.com/zalexdev/strykerapp](https://github.com/zalexdev/strykerapp)
+- **Package / applicationId**: `com.sharat.ghatakoss`
+- **Version**: 6.5.1 (fork of upstream `7590566`, upstream version 6.5.1)
+- **Min SDK**: 24 (Android 7.0) · **Target SDK**: 37 · **ABI**: arm64-v8a
+- **License**: [GNU GPL v3.0](LICENSE)
+- **Upstream**: [github.com/zalexdev/strykerapp](https://github.com/zalexdev/strykerapp)
+
+> ⚠️ **Fork status**: the rebrand scaffold is in place (package, app name, attribution, plan).
+> UI restyling and new features are tracked in [`docs/FORK_PLAN.md`](docs/FORK_PLAN.md).
 
 ---
 
-## Capabilities
+## Capabilities (inherited from StrykerOSS)
 
 | Module | Description |
-|---|---|
+| --- | --- |
 | **Dashboard** | Live overview of the chroot, USB adapters, mounted state and quick actions. |
 | **WiFi networks** | Scan, deauth, handshake capture, WPS attacks (Pixie Dust, common pins, custom pins) via external monitor-mode adapters. |
 | **Handshakes** | Local handshake storage with rename, share, export to OnlineHashCrack and on-device cracking via Hashcat. |
 | **MAC changer** | Inline + dedicated MAC randomizer with persistent profiles. |
-| **WhisperPair (BLE)** | Fast Pair device discovery, CVE-2025-36911 vulnerability check and full exploit chain (RAW/RETROACTIVE/EXTENDED_RESPONSE), post-pair account-key write and HFP audio capture/passthrough. |
+| **WhisperPair (BLE)** | Fast Pair device discovery, CVE-2025-36911 vulnerability check and exploit chain, post-pair account-key write and HFP audio capture/passthrough. |
 | **Local network** | Nmap host discovery, port scans, OS fingerprinting, per-device exploit dispatch with a live terminal. |
 | **Nmap** | Direct Nmap interface with custom scripts, NSE, and exported reports. |
 | **Web scanner (Nuclei)** | Multi-target Nuclei scans with severity-grouped findings and per-finding evidence. |
 | **Arsenal** | Custom exploit / scanner database with template arguments (`{IP}`, `{PORT}`, `{MAC}`, `{GW}`, `{MASK}`). |
-| **HID Attacks** | DuckyScript-compatible USB HID injection — pure-Java parser (Hak5 v1 + v3 superset), 7 bundled keyboard layouts (US/GB/DE/FR/ES/IT/RU), live execution log and bundled sample payloads. |
-| **USB Arsenal** | USB-gadget profile manager — toggle HID keyboard/mouse, mass-storage, RNDIS/ECM/ACM functions on the fly, customise VID/PID/serial, mount `.img`/`.iso` images as removable disks. |
+| **HID Attacks** | DuckyScript-compatible USB HID injection, 7 keyboard layouts, live execution log and sample payloads. |
+| **USB Arsenal** | USB-gadget profile manager — HID keyboard/mouse, mass storage, RNDIS/ECM/ACM functions, custom VID/PID, `.img`/`.iso` mounting. |
 | **Metasploit** | Native MSF console inside the chroot with sessions, payload generation and module browser. |
-| **GeoMac** | OSM-based map of captured BSSIDs / handshakes with WiGLE-style export (KML/CSV). |
-| **VNC desktop** | Stand-up an in-chroot XFCE/Xfce-VNC session and view it locally. |
-| **Core manager** | Mount / unmount / repair the chroot, manage installed components. |
+| **GeoMac** | OSM-based map of captured BSSIDs / handshakes with KML/CSV export. |
+| **VNC desktop** | In-chroot XFCE/Xfce-VNC session viewed locally. |
+| **Core manager** | Mount / unmount / repair the chroot and manage installed components. |
+
+See the upstream [README](https://github.com/zalexdev/strykerapp#readme) and
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for full details.
 
 ---
 
 ## Requirements
 
-- **Rooted Android device** (Magisk or KernelSU recommended).
+- **Rooted Android device** (Magisk or KernelSU recommended) — or the rootless QEMU mode.
 - **~1 GB free internal storage** for the chroot, bundled tools and signatures.
-- **External monitor-mode USB Wi-Fi adapter** for handshake capture and deauthentication (Atheros AR9271 / Realtek 88XXAU recommended).
-- **Gadget-capable kernel (optional)** for HID Attacks and USB Arsenal. Required kernel options:
-  - `CONFIG_USB_CONFIGFS=y`
-  - `CONFIG_USB_CONFIGFS_F_HID=y`
-  - `CONFIG_USB_CONFIGFS_MASS_STORAGE=y` (for mass-storage profiles)
-  - `CONFIG_USB_CONFIGFS_RNDIS=y` / `CONFIG_USB_CONFIGFS_ECM=y` (for network profiles)
-  - kernel ≥ 3.19, `/sys/class/udc/` populated
-  - NetHunter / KernelSU-Next kernels and most modern OEM kernels meet these requirements out of the box.
+- **External monitor-mode USB Wi-Fi adapter** for handshake capture and deauthentication
+  (Atheros AR9271 / Realtek 88XXAU recommended).
+- **Gadget-capable kernel (optional)** for HID Attacks and USB Arsenal.
 
 ---
 
 ## Build
 
-Standard Android Gradle build. Java 8 sources, ndk-build for native code, R8 minification for release.
+Standard Android Gradle build (JDK 17, Android SDK 37, NDK 25.1.8937393, arm64-v8a).
 
 ```bash
-# Debug APK
-./gradlew assembleDebug
-
-# Release APK (minified + R8)
-./gradlew assembleRelease
-
-# Install on a connected device
-./gradlew installDebug
-
-# Lint
-./gradlew lint
+./gradlew assembleDebug      # Debug APK
+./gradlew assembleRelease    # Release APK (minified + R8)
+./gradlew installDebug       # Install on a connected device
 ```
 
-Output APKs land in `app/build/outputs/apk/`.
+Output APKs land in `app/build/outputs/apk/`. CI builds on every push via
+[`.github/workflows/android.yml`](.github/workflows/android.yml).
 
 ### Release signing
 
-Configure these in `~/.gradle/gradle.properties` (or pass via `-P` / environment):
+Set these in `~/.gradle/gradle.properties` or the environment:
 
-```properties
+```
 STRYKER_RELEASE_STORE_FILE=/path/to/keystore.jks
 STRYKER_RELEASE_STORE_PASSWORD=...
 STRYKER_RELEASE_KEY_ALIAS=...
 STRYKER_RELEASE_KEY_PASSWORD=...
 ```
 
-If the variables are not set, the release build is left unsigned so CI / contributors can still produce an APK.
+The `STRYKER_RELEASE_*` property names are kept from upstream for compatibility. If unset, the
+release build is left unsigned.
 
 ---
 
 ## Installation (end users)
 
-1. Install the APK on a **rooted** device (`adb install StrykerOSS-6.0.apk` or sideload).
-2. On first launch the in-app installer (`AppIntroActivity`) will:
-   - Request root (`su`).
-   - Request runtime permissions (storage, location, notifications, Bluetooth, audio).
-   - Download and unpack the Debian trixie arm64 `chroot` core (`chroot64-debian.tar.gz`).
-   - Mount the chroot at `/data/local/stryker/release`.
-   - Install optional components (Metasploit, Nuclei, Hydra, SearchSploit).
+1. Install the APK on a rooted device (`adb install GhatakOSS.apk` or sideload).
+2. On first launch the in-app installer requests root, runtime permissions, downloads the Debian
+   trixie arm64 chroot and mounts it at `/data/local/stryker/release`.
 3. Open the built-in terminal (drawer → **Terminal**) for a shell straight into the chroot.
 4. Plug in a supported USB Wi-Fi adapter for monitor-mode features.
+
+> Runtime storage paths (`/data/local/stryker`, `/sdcard/Stryker`) intentionally keep their
+> upstream names so the upstream chroot rootfs and scripts stay compatible. They will be renamed
+> only after we mirror the rootfs ourselves — see the fork plan.
 
 ---
 
@@ -104,61 +102,53 @@ If the variables are not set, the release build is left unsigned so CI / contrib
 
 ```
 app/
-├── src/main/java/com/zalexdev/stryker/
-│   ├── MainActivity.java            # Single-Activity host, drawer navigation
-│   ├── about/                       # About / info page
-│   ├── appintro/                    # First-launch installer & slides
-│   ├── arsenal/                     # Custom exploit/scanner database
-│   ├── coremanger/                  # Chroot manage / repair UI
-│   ├── custom/                      # POJO domain models
-│   ├── dashboard/                   # Home dashboard
-│   ├── geomac/                      # OSM map for captured BSSIDs
-│   ├── handshakes/                  # Handshake browser + cracking
-│   ├── hid/                         # HID Attacks: DuckyScript engine, keymaps, executor, UI
-│   ├── hydra/                       # Hydra integration
-│   ├── localnetwork/                # LAN scan + exploit dispatch
-│   ├── macchanger/                  # MAC randomizer
-│   ├── metasploit/                  # MSF integration
-│   ├── nmap/                        # Nmap UI
-│   ├── nuclei/                      # Web vuln scanner
-│   ├── searchsploit/                # ExploitDB browser
-│   ├── settings/                    # User settings
-│   ├── usbarsenal/                  # USB Arsenal: gadget profiles, configfs orchestration
-│   ├── utils/                       # Core helpers, process wrappers
-│   ├── vnc/                         # In-chroot VNC desktop
-│   ├── wifi/                        # WiFi scan / attack
-│   └── wpair/                       # WhisperPair (BLE Fast Pair) module
-├── src/main/jni/                    # Native code (ndk-build)
-├── src/main/assets/                 # Chroot scripts, wordlists, busybox
-└── src/main/res/                    # Layouts, drawables, strings, themes
+├── src/main/java/com/sharat/ghatakoss/   # Single-Activity host, feature modules
+│   ├── MainActivity.java                 # Drawer navigation host
+│   ├── about/ appintro/ arsenal/ coremanger/ custom/
+│   ├── dashboard/ geomac/ handshakes/ hid/ hydra/
+│   ├── localnetwork/ macchanger/ metasploit/ nmap/ nuclei/
+│   ├── ota/ install/ engine/ searchsploit/ settings/
+│   ├── usbarsenal/ utils/ vnc/ wifi/ wpair/ ...
+├── src/main/jni/                         # Native code (ndk-build)
+├── src/main/assets/                      # Chroot scripts, wordlists, busybox
+└── src/main/res/                         # Layouts, drawables, strings, themes
+terminal/  chrome-tabs/  NeoLang/  Xorg/  NeoTermBridge/   # Gradle subprojects
+docs/FORK_PLAN.md                         # Fork roadmap and rebrand checklist
 ```
+
+### Where things are wired
+
+- `app/build.gradle` — `namespace` / `applicationId` = `com.sharat.ghatakoss`
+- `app/src/main/java/com/sharat/ghatakoss/ota/StrykerEndpoints.java` — upstream GitHub repo,
+  update manifest and chroot download URLs. **Still points at upstream** until we mirror assets
+  into our own releases.
+- `app/src/main/assets/{stryker,stryker-ch,bootroot_env,android-su}` and
+  `utils/Core.java` — hard-coded `/data/data/com.sharat.ghatakoss/files/...` paths (updated).
+- `app/src/main/jni/neigh.c` — JNI symbol `Java_com_sharat_ghatakoss_...` (updated).
 
 ---
 
-## Contributing
+## Contributing to the fork
 
-PRs and issues are welcome at [github.com/zalexdev/strykerapp](https://github.com/zalexdev/strykerapp).
-
-When adding a feature:
-
-- Keep modules self-contained under `com.zalexdev.stryker.<module>`.
-- Reuse `Core.java` helpers for SharedPreferences, SQLite, asset extraction and root process execution rather than re-rolling them.
-- Funnel root commands through `Core.generateSuProcess()` (direct `su` or chroot dispatch).
-- Match the existing Material 3 design language — `MaterialCardView`, `MaterialButton`, dashboard accent colors, monospace terminals.
-- Keep `targetSdk = 28` unless you are ready to migrate all storage / permission code paths.
+- Keep modules self-contained under `com.sharat.ghatakoss.<module>`.
+- Reuse `Core.java` helpers (SharedPreferences, SQLite, asset extraction, root process
+  execution) instead of re-rolling them.
+- Funnel root commands through `Core.generateSuProcess()`.
+- Match the existing Material 3 design language.
+- Never drop upstream attribution or the GPL-3.0 license.
 
 ---
 
 ## License
 
-StrykerOSS is free software: you can redistribute it and/or modify it under the
-terms of the **GNU General Public License v3.0** as published by the Free Software
-Foundation, either version 3 of the License, or (at your option) any later version.
-The full text is in [`LICENSE`](LICENSE).
+GhatakOSS is free software: you can redistribute it and/or modify it under the terms of the
+**GNU General Public License v3.0** as published by the Free Software Foundation. The full text
+is in [`LICENSE`](LICENSE).
 
 ```
-StrykerOSS — a mobile pentest suite for Android.
-Copyright (C) 2021-2026 zalexdev
+GhatakOSS — a mobile pentest suite for Android.
+Based on StrykerOSS, Copyright (C) 2021-2026 zalexdev.
+Modifications Copyright (C) 2026 GhatakOSS contributors.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -169,18 +159,14 @@ This program is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
 ```
 
-Bundled third-party components (terminal emulator, SDL/Xorg, custom-tabs, wordlists,
-PoCs, etc.) are distributed under their own GPLv3-compatible licenses — see
-[`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) and the in-app
-*About → Open-source licenses* screen for attributions.
-
----
+Bundled third-party components keep their own GPLv3-compatible licenses — see
+[`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) and the in-app *About → Open-source licenses*
+screen. See [`NOTICE.md`](NOTICE.md) for fork attribution.
 
 ## Disclaimer
 
-StrykerOSS is provided **for authorized security testing, education and research only**. You are responsible for complying with all applicable laws and obtaining explicit permission before testing any system or device you do not own. The authors accept no liability for misuse.
+GhatakOSS is provided **for authorized security testing, education and research only**. You are
+responsible for complying with all applicable laws and obtaining explicit permission before
+testing any system or device you do not own. The authors accept no liability for misuse.

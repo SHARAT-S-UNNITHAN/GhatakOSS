@@ -1,0 +1,238 @@
+# GhatakOSS — Fork Plan & Architecture
+
+_Last updated: 2026-12-23_
+
+GhatakOSS is a rebranded, independently maintained fork of
+[StrykerOSS](https://github.com/zalexdev/strykerapp) (GPL-3.0).
+
+- **Fork base**: upstream `main` @ `7590566` (95 commits of history preserved)
+- **Fork package**: `com.sharat.ghatakoss` (was `com.zalexdev.stryker`)
+- **Display name**: GhatakOSS
+- **Our repo (planned)**: `https://github.com/SHARAT-S-UNNITHAN/GhatakOSS` (public)
+- **Upstream remote**: `upstream` → `https://github.com/zalexdev/strykerapp.git`
+
+---
+
+## 1. What the app is (architecture at a glance)
+
+A single-Activity Android app (Java, minSdk 24, targetSdk/compileSdk 37, arm64-v8a only) that
+drives a Debian trixie arm64 environment on a rooted device.
+
+| Layer | Where | Notes |
+| --- | --- | --- |
+| UI host | `app/src/main/java/com/sharat/ghatakoss/MainActivity.java` | Drawer navigation, fragment per module |
+| Feature modules | `.../ghatakoss/{about,account,appintro,arsenal,cameradar,coremanger,custom,dashboard,engine,exploithub,geomac,handshakes,hashcrack,hid,hydra,install,license,localnetwork,logger,macchanger,metasploit,netdetect,nmap,nuclei,ota,searchsploit,settings,usbarsenal,utils,vnc,wifi,wordlists,wpair}` | Each is self-contained |
+| Core helpers | `.../utils/Core.java` | Preferences, SQLite, asset extraction, `generateSuProcess()`, chroot mount/repair |
+| Installer / onboarding | `.../appintro/slides/Slide3.java`, `.../install/InstallService.java` | Root check → download chroot → extract to `/data/local/stryker` → mount |
+| OTA / downloads | `.../ota/StrykerEndpoints.java`, `UpdateManager.java`, `ManifestService.java` | ⚠️ still points at upstream GitHub |
+| Native code | `app/src/main/jni/` (ndk-build) | JNI symbol renamed to `Java_com_sharat_ghatakoss_...` |
+| Shell assets | `app/src/main/assets/{stryker,stryker-ch,bootroot_env,android-su}` | App-data paths updated to `com.sharat.ghatakoss` |
+| Embedded terminal | `terminal/` (`com.stryker.terminal`), `NeoTermBridge/`, `NeoLang/`, `chrome-tabs/`, `Xorg/` | Git subprojects; own namespaces unchanged |
+| Rootless mode | `app/src/main/assets/rootless/` + `.../engine/` | QEMU VM boot of the same rootfs |
+| Runtime data | `/data/local/stryker/release` (chroot), `/sdcard/Stryker/` (shared user data) | Keep names for upstream rootfs compatibility |
+
+### Build setup
+
+- Gradle 8.13 wrapper, AGP 8.13.2, Kotlin 1.8.22, JDK 17
+- `compileSdk 37`, `ndkVersion 25.1.8937393`, `externalNativeBuild.ndkBuild` (`Android.mk`)
+- Release: R8 minify + shrinkResources; signing properties `STRYKER_RELEASE_STORE_*` (kept from
+  upstream on purpose)
+- CI: `.github/workflows/android.yml` (ubuntu-latest, JDK 17, `./gradlew build`)
+- **Local machine status**: `C:\Android` has platforms 33 & 36, build-tools 33/35, cmdline-tools;
+  **missing** platform 37, the NDK, and a JDK 17 (only Java 24 installed). Until those are
+  installed, use GitHub Actions to build. See §5.
+
+---
+
+## 2. Done — rebrand scaffold (this commit)
+
+- [x] Full-history clone of upstream; `origin` renamed to `upstream`
+- [x] Package rename `com.zalexdev.stryker` → `com.sharat.ghatakoss` across 355 files:
+  Java/Kotlin sources, resources & layouts, AndroidManifest, Gradle files, ProGuard rules,
+  shell assets, JNI symbol (`neigh.c`), directories moved under `com/sharat/ghatakoss`
+- [x] `applicationId` / `namespace` → `com.sharat.ghatakoss`
+- [x] `settings.gradle` rootProject → `GhatakOSS`
+- [x] Display strings: `app_name`, About/welcome/terminal launcher labels and in-app brand
+  mentions → GhatakOSS (default + `values-zh`)
+- [x] `README.md` rewritten for the fork; `NOTICE.md` added (attribution + GPL obligations)
+- [x] `docs/FORK_PLAN.md` (this file)
+
+### Deliberately NOT changed yet
+
+| Item | Why | When |
+| --- | --- | --- |
+| `/data/local/stryker/release` | Upstream rootfs tarball and scripts hard-code it | After we mirror/rebuild the rootfs (§7.3) |
+| `/sdcard/Stryker/*` | Shared data paths expected by chroot scripts & wordlists | Same as above |
+| OTA endpoints in `StrykerEndpoints.java` & `stryker_manifest.json` | Upstream URLs still serve the working chroot; we have no own release yet | Phase 1 (§7.2) |
+| `STRYKER_RELEASE_*` signing prop names | Compatibility with documented CI/keystore flow | Optional later |
+| `com.stryker.terminal` namespace and `@color/stryker_*` resource names | Internal identifiers, no user impact, rename is churn + risk | Optional cleanup |
+| Hard-coded brand text in layouts (`account_fragment.xml`, `activity_geomac_inline.xml`, …) | Part of the UI restyle pass | Phase 2 |
+| About-screen social links (`t.me/strykerapp`, `stryker.zalexdev.com`, upstream GitHub) | Must stay as attribution for upstream, but should be relabeled as *Upstream links* | Phase 2 |
+
+---
+
+## 3. Phase 1 — Make the fork stand on its own
+
+1. **Push to GitHub & get a green CI build**
+   - Create a public repo `GhatakOSS` (no README/license template), then:
+     ```powershell
+     git -C C:\Users\shara\GhatakOSS remote add origin https://github.com/<user>/GhatakOSS.git
+     git -C C:\Users\shara\GhatakOSS push -u origin main
+     ```
+   - Watch `.github/workflows/android.yml`. It installs platform 33 / build-tools 34 while
+     `compileSdk` is 37 — if AGP does not auto-fetch platform 37 on the runner, update the
+     `sdkmanager` line to include `platforms;android-37` and matching build-tools.
+   - Download the `app-debug.apk` artifact from the Actions run.
+2. **Mirror runtime assets into our own GitHub Release** (so the fork does not depend on
+   upstream's release bucket and stays within GitHub's 2 GB/file limit):
+   - `chroot-main/chroot64-debian.tar.gz` (~237 MB) — used by rootful install
+   - `chroot-650/chroot64-debian.tar.gz` (~297 MB) — current `debian_v2` (v650+)
+   - `rootless-main/*` (`qemu-system-aarch64`, `Image`, `libslirp.so`, `initrd.img`, `rootfs.imgz`)
+   - Copy checksums; **do not change sha256/size values** if bytes are identical.
+   - Repoint `StrykerEndpoints.java` (`GITHUB_REPO`, `MANIFEST_URL`, fallback URLs) and the URLs
+     inside our copy of `stryker_manifest.json` to our repo / release tag.
+   - Keep `FALLBACK_*` pointing to our release even if the manifest fetch fails.
+   - GPL note: redistributing the rootfs is fine (GPL-compatible components), but keep
+     `THIRD-PARTY-NOTICES.md` and offer the rootfs source / recipes (`images/rootfs/build.sh`).
+3. **Own app icon & launcher identity**
+   - Replace `mipmap*/appicon*`, `mipmap*/ic_launcher*`, adaptive icon XML, splash/onboarding
+     art. Keep an original icon (do not reuse upstream artwork).
+4. **Fresh-install check on a rooted arm64 device/emulator**
+   - First launch → install flow extracts chroot into `/data/local/stryker/release`, mounts it,
+     terminal opens in the chroot.
+   - Verify dashboard, local network scan, terminal, core manager, `chmod`/`dos2unix` of
+     `/data/data/com.sharat.ghatakoss/files`.
+   - ⚠️ Both apps share `/data/local/stryker`; installing GhatakOSS alongside original StrykerOSS
+     can conflict. Uninstall the original first (or use a clean device).
+   - ⚠️ Changing the package means existing StrykerOSS data under
+     `/data/data/com.zalexdev.stryker` is not migrated; users start fresh.
+
+---
+
+## 4. Phase 2 — UI restyle (our look, not upstream's)
+
+1. **Theme tokens**: `res/values/colors.xml`, `themes.xml`, `values-night/` — introduce a new
+   palette (keep `@color/stryker_*` names as aliases initially so no mass layout edits are needed,
+   then rename references if desired).
+2. **Dashboard & drawer**: `Dashboard`, `MainActivity` drawer header, quick-action cards, hero
+   background (`dash_hero_bg.xml`, `capability_scan_ring.xml`).
+3. **Onboarding / installer slides**: `appintro/slides/*` — replace upstream copy & art.
+4. **Hard-coded brand text in layouts** (grep `Stryker` in `res/layout` & `res/values*`):
+   `account_fragment.xml`, `activity_geomac_inline.xml`, `HideActivity`, etc. → GhatakOSS.
+5. **About screen**: `AboutFragment` + `about_*` strings — our title/footer, relabel upstream
+   GitHub/Telegram/site as *Upstream links*, keep GPL license screen intact.
+6. **Terminal launcher**: `terminal_launcher_label`, `shortcut_terminal_long`, launcher icon.
+7. **Motion/typography polish**: fonts in `res/font`, Lottie animations under `res/raw`.
+
+---
+
+## 5. Local build environment (if you want to build on this PC)
+
+Currently installed: Java 24, Gradle wrapper 8.13, `C:\Android` with platforms 33 & 36,
+build-tools 33/35, platform-tools, cmdline-tools.
+
+Install the missing pieces (admin shell):
+
+```powershell
+# 1) JDK 17 (Temurin) — required by AGP/Gradle 8.13
+winget install --id EclipseAdoptium.Temurin.17.JDK
+# set JAVA_HOME to the new JDK 17 before running gradlew
+
+# 2) SDK components via sdkmanager (path may be cmdline-tools\latest\bin)
+& C:\Android\cmdline-tools\latest\bin\sdkmanager.bat `
+    "platforms;android-37" "build-tools;37.0.0" "ndk;25.1.8937393" "cmake;3.22.1"
+
+# 3) Build
+cd C:\Users\shara\GhatakOSS
+.\gradlew.bat assembleDebug
+```
+
+If `android-37` / `build-tools;37.0.0` are not available in your SDK channel yet, rely on the
+GitHub Actions build (which auto-downloads via AGP) or pin `compileSdk` to an installed platform
+only as a last resort (upstream tracks 37, so prefer CI first).
+
+Estimated local download: NDK ~600 MB + platform/build-tools ~150 MB.
+
+---
+
+## 6. Phase 3 — Feature backlog (pick & prioritize)
+
+Inherited upstream modules already cover: WiFi scan/deauth/WPS, handshake capture + Hashcat
+cracking, BLE WhisperPair, Nmap, Nuclei, Metasploit, Hydra, SearchSploit, Arsenal hub, HID /
+DuckyScript, USB Arsenal, MAC changer, GeoMac, VNC desktop, cameradar, wordlists, rootless QEMU.
+
+Candidate fork features (nothing here is implemented yet):
+
+- **Engagement / session workspace** — name a project, attach hosts/findings/handshakes/payloads
+  to it, export a single client-ready report (Markdown/HTML/PDF) from the device.
+- **Scan history & diffing** — persist Nmap/Nuclei runs and show new/changed findings between
+  scans.
+- **Saved presets & templates** — reusable scan profiles, Nmap/Nuclei argument presets, arsenal
+  snippets.
+- **Custom themes & accent color picker**, compact dashboard widgets, fully reworked onboarding.
+- **Self-update from our repo** — point OTA at our own `ghatakoss_manifest.json` and releases.
+- **Wordlist manager** — in-app download/update (rockyou, seclists subsets) with checksums.
+- **Home-screen quick actions / shortcuts** (scan LAN, open terminal, start web scan).
+- **Multi-language strings** — complete non-English translations.
+
+Suggested first fork feature: **Scan history + engagement workspace** (high visible value, no
+new root tooling needed).
+
+---
+
+## 7. Runtime path & endpoint migration reference
+
+### 7.1 Paths
+
+| Path | Current | Plan |
+| --- | --- | --- |
+| App-private files | `/data/data/com.sharat.ghatakoss/files/...` | ✅ updated everywhere (Core, assets, JNI, rootless, Magisk policy lookup) |
+| Chroot root | `/data/local/stryker/release` | keep; rename only together with rootfs rebuild + `Core.CHROOT_ROOT` + installer + scripts + strings |
+| Shared storage | `/sdcard/Stryker/{exploits,captured,wordlists,payloads,...}` | keep for rootfs script compatibility |
+| Terminal module | `com.stryker.terminal` (JNI `Java_com_stryker_terminal_...`) | unchanged |
+
+### 7.2 Endpoints to change when our release exists
+
+| File | Constant | Change to |
+| --- | --- | --- |
+| `ota/StrykerEndpoints.java` | `GITHUB_REPO` | `https://github.com/<user>/GhatakOSS` |
+| same | `MANIFEST_URL` | `https://raw.githubusercontent.com/<user>/GhatakOSS/main/stryker_manifest.json` |
+| same | `FALLBACK_*` / rootless URLs | `https://github.com/<user>/GhatakOSS/releases/download/<tag>/...` |
+| `stryker_manifest.json` | every asset `url` | our release URLs, same sha256/size |
+
+### 7.3 If we rename `/data/local/stryker` later
+
+Touch points: `utils/Core.java` (`CHROOT_ROOT`, folder checks), `appintro/slides/Slide2.java` &
+`Slide3.java`, `settings/SettingsHomeFragment.java`, `res/values*/strings.xml`
+(`settings_delete_step_wipe`), `images/rootfs/build.sh` (and rebuilt rootfs), any scripts under
+`app/src/main/assets` that reference `/data/local/stryker` (grep first), and migration code for
+existing installs. Not worth doing until we host our own rootfs.
+
+---
+
+## 8. Publishing checklist (GitHub, public repo)
+
+- [ ] Create repo `GhatakOSS` on GitHub (public, no template)
+- [ ] `git remote add origin https://github.com/<user>/GhatakOSS.git && git push -u origin main`
+      (use a PAT with `repo` scope, or install GitHub CLI `gh` and `gh auth login`)
+- [ ] Confirm CI green and download APK artifact
+- [ ] Verify `LICENSE`, `NOTICE.md`, `THIRD-PARTY-NOTICES.md`, and upstream link are visible
+- [ ] Create Release (tag `v6.5.1-ghatak.1`) with signed (or clearly labeled unsigned) debug/release
+      APK and a short changelog crediting upstream
+- [ ] For every distributed APK: link the matching source tag/commit (GPL-3.0 §6)
+- [ ] Add `FORK_PLAN.md` progress updates to release notes
+
+---
+
+## 9. Risks & caveats
+
+- **Device-only verification**: most modules need root + external USB WiFi adapter (monitor mode)
+  or gadget-capable kernel; there is no meaningful emulator test for those.
+- **Huge downloads**: chroot tarballs are 237–297 MB; mirroring needs release assets under GitHub's
+  2 GB per-file limit and available bandwidth.
+- **Upstream drift**: periodically `git fetch upstream && git merge upstream/main` (expect conflicts
+  in renamed files/strings; resolve with `git`, keep `com.sharat.ghatakoss`).
+- **Legal / safety**: keep the authorized-testing-only disclaimer; do not ship changes that target
+  people without consent. GPL-3.0 requires source availability for binaries you distribute.
+- **Security**: the app runs as root and downloads code/assets over the network — keep the SHA-256
+  verification paths in the downloader intact when repointing endpoints.
