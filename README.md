@@ -1,5 +1,5 @@
 # GhatakOSS
-
+![GhatakOSS Logo](https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/blob/main/images/GhatakOSSlogo.png?raw=1)
 > A free and open-source mobile pentest suite for Android, based on **StrykerOSS**.
 > Authorized testing only.
 
