@@ -9,6 +9,8 @@ did what in the fork**, so our own work is clearly visible and verifiable next t
 - **Fork repo**: <https://github.com/SHARAT-S-UNNITHAN/GhatakOSS>
 - **Fork started**: 2026-12-23
 
+**Brand artwork**: the GhatakOSS logo/emblem artwork is the maintainer's own work — full poster used unchanged on Welcome + About; launcher icon derived from its helmet/visor crop (see `NOTICE.md` § Brand artwork).
+
 Every change made in this fork is a normal git commit in this repository — the commit history is
 the proof. User-facing changes are also listed in [`CHANGELOG.md`](../CHANGELOG.md).
 

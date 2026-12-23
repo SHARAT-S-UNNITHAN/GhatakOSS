@@ -19,7 +19,8 @@ the upstream version they are based on plus a fork suffix (`<upstream>-ghatak.<n
   Unnithan"): launcher icon derived from the helmet/visor crop — adaptive icon
   (`ic_ghatak_fg.png` + green `ic_ghatak_bg.xml`), legacy square/round mipmaps at all densities
   — full poster (`ghatak_logo.png`) on the Welcome slide and in the About hero card; white mark
-  (`ic_ghatak_mark.png`) in the drawer header.
+  (`ic_ghatak_mark.png`) in the drawer header. **Logo artwork by Sharat S Unnithan** (see
+  `NOTICE.md` § Brand artwork).
 - About screen: **"Upstream project" credit card** linking to StrykerOSS by zalexdev, plus
   GhatakOSS-specific link labels.
 

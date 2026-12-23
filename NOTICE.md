@@ -33,6 +33,19 @@ compatibility. Legacy manifest keys used only by old upstream app versions still
 upstream releases. Per-change credits and commit references are in
 [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md).
 
+## Brand artwork
+
+- The **GhatakOSS logo / emblem artwork** (soldier with green visor, Indian flag patch, and the
+  "GhatakOSS — Pentest • Exploit • Secure — by Sharat S Unnithan — Open Source • For a Safer
+  Tomorrow" text) was created by **Sharat S Unnithan** in 2026 and is the fork's own brand work.
+- The full artwork ships unchanged as
+  `app/src/main/res/drawable-nodpi/ghatak_logo.png` and is shown on the Welcome slide and the
+  About hero card. The launcher icon (adaptive foreground `ic_ghatak_fg.png`, background
+  `ic_ghatak_bg.xml`, legacy `mipmap-*/appicon*.png`) is derived from the helmet/visor portion
+  of the same artwork; `ic_ghatak_mark.png` is a monochrome mark for the drawer header.
+- Redistributors of modified builds must keep this attribution and may not present the artwork
+  or the GhatakOSS name as their own.
+
 ## Your obligations if you redistribute GhatakOSS
 
 The GPL-3.0 requires that you:
