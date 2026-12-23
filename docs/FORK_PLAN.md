@@ -8,7 +8,7 @@ GhatakOSS is a rebranded, independently maintained fork of
 - **Fork base**: upstream `main` @ `7590566` (95 commits of history preserved)
 - **Fork package**: `com.sharat.ghatakoss` (was `com.zalexdev.stryker`)
 - **Display name**: GhatakOSS
-- **Our repo (planned)**: `https://github.com/SHARAT-S-UNNITHAN/GhatakOSS` (public)
+- **Our repo**: `https://github.com/SHARAT-S-UNNITHAN/GhatakOSS` (public)
 - **Upstream remote**: `upstream` → `https://github.com/zalexdev/strykerapp.git`
 
 ---
@@ -55,7 +55,14 @@ drives a Debian trixie arm64 environment on a rooted device.
 - [x] Display strings: `app_name`, About/welcome/terminal launcher labels and in-app brand
   mentions → GhatakOSS (default + `values-zh`)
 - [x] `README.md` rewritten for the fork; `NOTICE.md` added (attribution + GPL obligations)
-- [x] `docs/FORK_PLAN.md` (this file)
+- [x] `docs/FORK_PLAN.md` (this file), `CHANGELOG.md`, `docs/CONTRIBUTIONS.md`,
+  `docs/FEATURE_IDEAS.md`
+- [x] Public repo pushed to `github.com/SHARAT-S-UNNITHAN/GhatakOSS`; CI build passes and uploads
+  the APK artifact
+- [x] Version bumped to `6.5.1-ghatak.1` (`versionCode 6511`)
+- [x] OTA manifest / runtime download endpoints repointed to our own repo (`StrykerEndpoints.java`,
+  `stryker_manifest.json`) and runtime assets mirrored into our own releases (`chroot-650`,
+  `rootless-650`, `rootless-main`) with identical SHA-256 checksums
 
 ### Deliberately NOT changed yet
 
@@ -63,7 +70,6 @@ drives a Debian trixie arm64 environment on a rooted device.
 | --- | --- | --- |
 | `/data/local/stryker/release` | Upstream rootfs tarball and scripts hard-code it | After we mirror/rebuild the rootfs (§7.3) |
 | `/sdcard/Stryker/*` | Shared data paths expected by chroot scripts & wordlists | Same as above |
-| OTA endpoints in `StrykerEndpoints.java` & `stryker_manifest.json` | Upstream URLs still serve the working chroot; we have no own release yet | Phase 1 (§7.2) |
 | `STRYKER_RELEASE_*` signing prop names | Compatibility with documented CI/keystore flow | Optional later |
 | `com.stryker.terminal` namespace and `@color/stryker_*` resource names | Internal identifiers, no user impact, rename is churn + risk | Optional cleanup |
 | Hard-coded brand text in layouts (`account_fragment.xml`, `activity_geomac_inline.xml`, …) | Part of the UI restyle pass | Phase 2 |
@@ -191,14 +197,21 @@ new root tooling needed).
 | Shared storage | `/sdcard/Stryker/{exploits,captured,wordlists,payloads,...}` | keep for rootfs script compatibility |
 | Terminal module | `com.stryker.terminal` (JNI `Java_com_stryker_terminal_...`) | unchanged |
 
-### 7.2 Endpoints to change when our release exists
+### 7.2 Endpoints (DONE — now pointing at GhatakOSS)
 
-| File | Constant | Change to |
+| File | Constant | Now points to |
 | --- | --- | --- |
-| `ota/StrykerEndpoints.java` | `GITHUB_REPO` | `https://github.com/<user>/GhatakOSS` |
-| same | `MANIFEST_URL` | `https://raw.githubusercontent.com/<user>/GhatakOSS/main/stryker_manifest.json` |
-| same | `FALLBACK_*` / rootless URLs | `https://github.com/<user>/GhatakOSS/releases/download/<tag>/...` |
-| `stryker_manifest.json` | every asset `url` | our release URLs, same sha256/size |
+| `ota/StrykerEndpoints.java` | `GITHUB_REPO` | `https://github.com/SHARAT-S-UNNITHAN/GhatakOSS` |
+| same | `MANIFEST_URL` | `https://raw.githubusercontent.com/SHARAT-S-UNNITHAN/GhatakOSS/main/stryker_manifest.json` |
+| same | `FALLBACK_CHROOT_64` | our `chroot-650/chroot64-debian.tar.gz` |
+| same | `FALLBACK_ROOTLESS_QEMU`, `_LIBSLIRP` | our `rootless-main/...` |
+| same | `FALLBACK_ROOTLESS_KERNEL`, `_INITRD`, `_ROOTFS` | our `rootless-650/...` |
+| `stryker_manifest.json` | `debian_v2`, `rootless_v2` | our release URLs, same sha256/size |
+| `stryker_manifest.json` | `app` (self-update) | our APK release (update on every release) |
+
+Legacy manifest keys (`core/chroot64`, `core/chroot32`, `core/debian`, `rootless`) are only read
+by old upstream app versions; our v6.5.1 build reads `debian_v2` / `rootless_v2`, so those legacy
+URLs can stay on upstream.
 
 ### 7.3 If we rename `/data/local/stryker` later
 

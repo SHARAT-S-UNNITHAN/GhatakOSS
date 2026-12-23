@@ -6,8 +6,8 @@
   Copyright (C) 2021-2026 zalexdev
   Licensed under the GNU General Public License v3.0 (see [`LICENSE`](LICENSE)).
 - **Fork**: GhatakOSS — <https://github.com/SHARAT-S-UNNITHAN/GhatakOSS>
-  Copyright (C) 2026 GhatakOSS contributors
-  Licensed under the GNU General Public License v3.0.
+  Copyright (C) 2026 Sharat S Unnithan (SHARAT-S-UNNITHAN) and GhatakOSS contributors
+  Licensed under the GNU General Public License v3.0 (GPL-3.0-only).
 
 ## What changed in this fork
 
@@ -17,12 +17,21 @@ Included as of the initial rebrand scaffold (2026-12-23), relative to upstream c
   `com.sharat.ghatakoss` (Java/Kotlin sources, resources, manifest, Gradle files, ProGuard rules,
   JNI symbol, and the shell assets that embed the app data path).
 - Changed the Gradle root project name and the app display name to **GhatakOSS**.
-- Rewrote `README.md` for the fork and added `NOTICE.md` and `docs/FORK_PLAN.md`.
+- Repointed the OTA manifest, app self-update URL and runtime downloads (`StrykerEndpoints.java`,
+  `stryker_manifest.json`) to this fork's own GitHub repo/releases, and **mirrored the runtime
+  assets** (Debian chroot, rootless QEMU/UML VM images) from the upstream releases into our own
+  releases (`chroot-650`, `rootless-650`, `rootless-main`) with identical filenames and SHA-256
+  checksums.
+- Bumped the fork version to `6.5.1-ghatak.1` (`versionCode 6511`) and added APK artifact upload
+  to the CI workflow.
+- Rewrote `README.md` for the fork and added `NOTICE.md`, `CHANGELOG.md`, `docs/FORK_PLAN.md`,
+  `docs/CONTRIBUTIONS.md` and `docs/FEATURE_IDEAS.md`.
 
-Upstream code, the GPL-3.0 `LICENSE`, and `THIRD-PARTY-NOTICES.md` are kept as-is. Runtime data
-paths (`/data/local/stryker`, `/sdcard/Stryker`) and the upstream OTA / chroot download endpoints
-are still shared with upstream at this stage; they will be changed as described in
-[`docs/FORK_PLAN.md`](docs/FORK_PLAN.md).
+Upstream code, the GPL-3.0 `LICENSE`, and `THIRD-PARTY-NOTICES.md` are kept. Runtime data paths
+(`/data/local/stryker`, `/sdcard/Stryker`) intentionally keep their upstream names for rootfs
+compatibility. Legacy manifest keys used only by old upstream app versions still reference
+upstream releases. Per-change credits and commit references are in
+[`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md).
 
 ## Your obligations if you redistribute GhatakOSS
 

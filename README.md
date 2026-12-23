@@ -10,13 +10,18 @@ cracking, WiFi attacks, BLE WhisperPair, HID / DuckyScript injection, USB Arsena
 and adds our own branding, UI changes and features on top.
 
 - **Package / applicationId**: `com.sharat.ghatakoss`
-- **Version**: 6.5.1 (fork of upstream `7590566`, upstream version 6.5.1)
+- **Version**: 6.5.1-ghatak.1 (`versionCode 6511`), fork of upstream StrykerOSS 6.5.1 (`7590566`)
 - **Min SDK**: 24 (Android 7.0) · **Target SDK**: 37 · **ABI**: arm64-v8a
 - **License**: [GNU GPL v3.0](LICENSE)
 - **Upstream**: [github.com/zalexdev/strykerapp](https://github.com/zalexdev/strykerapp)
+- **Maintainer**: Sharat S Unnithan ([@SHARAT-S-UNNITHAN](https://github.com/SHARAT-S-UNNITHAN))
 
-> ⚠️ **Fork status**: the rebrand scaffold is in place (package, app name, attribution, plan).
-> UI restyling and new features are tracked in [`docs/FORK_PLAN.md`](docs/FORK_PLAN.md).
+> **Fork status**: rebrand done (package, app name, attribution, own release channel), CI build
+> passing, runtime assets mirrored into our own releases. Works on **rooted and non-rooted**
+> arm64 devices (rootless QEMU / UML VM mode needs no root).
+> What the fork changed is tracked in [`CHANGELOG.md`](CHANGELOG.md) and
+> [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md); the roadmap and feature backlog live in
+> [`docs/FORK_PLAN.md`](docs/FORK_PLAN.md) and [`docs/FEATURE_IDEAS.md`](docs/FEATURE_IDEAS.md).
 
 ---
 
@@ -47,11 +52,14 @@ See the upstream [README](https://github.com/zalexdev/strykerapp#readme) and
 
 ## Requirements
 
-- **Rooted Android device** (Magisk or KernelSU recommended) — or the rootless QEMU mode.
-- **~1 GB free internal storage** for the chroot, bundled tools and signatures.
+- **Any arm64 Android 7.0+ device works without root** via the rootless QEMU / UML VM engine
+  (the VM and its Debian image are downloaded inside the app).
+- **Root (optional, Magisk or KernelSU recommended)** enables the native chroot engine and
+  hardware-level modules (e.g. USB gadget / HID Arsenal, monitor-mode Wi-Fi on some setups).
+- **~1 GB free internal storage** for the chroot / VM image, bundled tools and signatures.
 - **External monitor-mode USB Wi-Fi adapter** for handshake capture and deauthentication
   (Atheros AR9271 / Realtek 88XXAU recommended).
-- **Gadget-capable kernel (optional)** for HID Attacks and USB Arsenal.
+- **Gadget-capable kernel (optional, root)** for HID Attacks and USB Arsenal.
 
 ---
 
@@ -119,14 +127,30 @@ docs/FORK_PLAN.md                         # Fork roadmap and rebrand checklist
 ### Where things are wired
 
 - `app/build.gradle` — `namespace` / `applicationId` = `com.sharat.ghatakoss`
-- `app/src/main/java/com/sharat/ghatakoss/ota/StrykerEndpoints.java` — upstream GitHub repo,
-  update manifest and chroot download URLs. **Still points at upstream** until we mirror assets
-  into our own releases.
+- `app/src/main/java/com/sharat/ghatakoss/ota/StrykerEndpoints.java` — GhatakOSS GitHub repo,
+  update manifest and runtime download URLs. **Points at our own repo/releases**
+  (`SHARAT-S-UNNITHAN/GhatakOSS`, release tags `chroot-650`, `rootless-650`, `rootless-main`),
+  which mirror the upstream runtime assets with identical SHA-256 checksums.
+- `stryker_manifest.json` — hosted from this repo; `debian_v2`, `rootless_v2` and the app
+  self-update entry point at our releases. Legacy entries (old app versions) still reference
+  upstream.
 - `app/src/main/assets/{stryker,stryker-ch,bootroot_env,android-su}` and
   `utils/Core.java` — hard-coded `/data/data/com.sharat.ghatakoss/files/...` paths (updated).
 - `app/src/main/jni/neigh.c` — JNI symbol `Java_com_sharat_ghatakoss_...` (updated).
 
 ---
+
+## Fork changes & contribution tracking
+
+GhatakOSS is a fork of [StrykerOSS](https://github.com/zalexdev/strykerapp) (GPL-3.0). The base
+app and all inherited features are upstream's work.
+
+- [`CHANGELOG.md`](CHANGELOG.md) — user-facing changes per GhatakOSS release
+- [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md) — running log of fork contributions with
+  commit hashes (who changed what, where)
+- [`docs/FEATURE_IDEAS.md`](docs/FEATURE_IDEAS.md) — prioritized backlog of new features
+- [`docs/FORK_PLAN.md`](docs/FORK_PLAN.md) — architecture, rebrand checklist, roadmap
+- [`NOTICE.md`](NOTICE.md) — attribution and GPL-3.0 obligations
 
 ## Contributing to the fork
 
@@ -148,7 +172,7 @@ is in [`LICENSE`](LICENSE).
 ```
 GhatakOSS — a mobile pentest suite for Android.
 Based on StrykerOSS, Copyright (C) 2021-2026 zalexdev.
-Modifications Copyright (C) 2026 GhatakOSS contributors.
+Modifications Copyright (C) 2026 Sharat S Unnithan (SHARAT-S-UNNITHAN) and GhatakOSS contributors.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by

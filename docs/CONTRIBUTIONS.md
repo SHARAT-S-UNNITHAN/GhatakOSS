@@ -1,0 +1,61 @@
+# GhatakOSS — Contributions & Fork Changes Log
+
+GhatakOSS is a fork of [StrykerOSS](https://github.com/zalexdev/strykerapp) by
+[zalexdev](https://github.com/zalexdev) and contributors (GPL-3.0). This file records **who
+did what in the fork**, so our own work is clearly visible and verifiable next to upstream's.
+
+- **Upstream base**: StrykerOSS 6.5.1, commit `7590566` — all 95 commits before ours are upstream's.
+- **Fork maintainer**: Sharat S Unnithan ([@SHARAT-S-UNNITHAN](https://github.com/SHARAT-S-UNNITHAN))
+- **Fork repo**: <https://github.com/SHARAT-S-UNNITHAN/GhatakOSS>
+- **Fork started**: 2026-12-23
+
+Every change made in this fork is a normal git commit in this repository — the commit history is
+the proof. User-facing changes are also listed in [`CHANGELOG.md`](../CHANGELOG.md).
+
+---
+
+## Contribution log
+
+| # | Date | Area | What was done | Where | Commit |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-23 | Rebrand | Renamed package/app ID `com.zalexdev.stryker` → `com.sharat.ghatakoss` across 355 files (sources, resources, manifest, Gradle, ProGuard, JNI symbol, shell assets), moved source tree to `com/sharat/ghatakoss`; app/root project name → GhatakOSS; brand strings EN+ZH; rewrite README; add `NOTICE.md`, `docs/FORK_PLAN.md` | repository-wide | `f6177cf` |
+| 2 | 2026-12-23 | CI | Android workflow uploads built APK artifacts (`ghatakoss-apk-<run>`) | `.github/workflows/android.yml` | `743ce2d` |
+| 3 | 2026-12-23 | Own release channel | Repointed `StrykerEndpoints` + `stryker_manifest.json` to GhatakOSS releases; fork version `6.5.1-ghatak.1` (`versionCode 6511`); mirrored runtime assets into own releases (`rootless-650`, `rootless-main`, `chroot-650`) | `ota/StrykerEndpoints.java`, `stryker_manifest.json`, `app/build.gradle`, GitHub Releases | `ce54846` |
+| 4 | 2026-12-23 | Docs | Added `CHANGELOG.md`, `docs/CONTRIBUTIONS.md`, `docs/FEATURE_IDEAS.md`; linked them from README/NOTICE | docs | _this commit_ |
+
+### What is upstream's vs. ours
+
+| Category | Owner |
+| --- | --- |
+| Original app, feature modules, rootless QEMU/UML engine, chroot setup, UI design, all inherited features | **Upstream — zalexdev & StrykerOSS contributors** (GPL-3.0) |
+| Package/name rebrand, own update/release channel, CI artifacts, docs, versioning | **GhatakOSS fork** (this log) |
+| Any new feature, UI restyle, bug fix, translation added later | **Recorded per-entry in this log + `CHANGELOG.md`** |
+
+---
+
+## How to record new contributions
+
+When you (or I) add something to the fork, do three things in the **same** commit(s):
+
+1. **Commit message** says what and why, e.g. `feat(dashboard): add scan history card`.
+2. **`CHANGELOG.md`** → add a bullet under `## [Unreleased]` in the right category
+   (`Added` / `Changed` / `Fixed` / `Removed`).
+3. **This file** → add a row to the table above with the date, area, short description, files
+   touched and the commit hash (short SHA).
+
+That way anyone (including you, recruiters, collaborators) can see exactly what the fork added
+and click through to the commits.
+
+### Contribution log template
+
+| # | Date | Area | What was done | Where | Commit |
+| --- | --- | --- | --- | --- | --- |
+| — | YYYY-MM-DD | UI / feature / fix | Short description | files / modules | `abc1234` |
+
+### Recognition tips
+
+- Keep your commits authored with your GitHub identity (`SHARAT-S-UNNITHAN`) so GitHub attributes
+  them to your profile.
+- Release notes for every version should mention both: *"based on StrykerOSS by zalexdev"* and
+  *"new in this release: …"* (your changes).
+- Keep `LICENSE` and `NOTICE.md` intact — they protect both upstream's credit and yours.
