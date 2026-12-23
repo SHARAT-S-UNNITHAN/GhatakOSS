@@ -3,15 +3,18 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/IntroContent">
 
-    <com.airbnb.lottie.LottieAnimationView
+    <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/welcome_wave"
-        android:tag="intro_autoplay"
-        android:layout_width="84dp"
-        android:layout_height="84dp"
-        android:layout_marginBottom="4dp"
-        app:lottie_colorFilter="@color/intro_text"
-        app:lottie_loop="true"
-        app:lottie_rawRes="@raw/waving_hand" />
+        android:layout_width="132dp"
+        android:layout_height="132dp"
+        android:layout_marginBottom="10dp"
+        android:contentDescription="@string/about_title_label"
+        android:elevation="6dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ghatak_logo"
+        app:shapeAppearanceOverlay="@style/IntroLogoShape"
+        app:strokeColor="#66C24A"
+        app:strokeWidth="1.5dp" />
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/welcome_eyebrow"

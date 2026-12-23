@@ -14,10 +14,12 @@ the upstream version they are based on plus a fork suffix (`<upstream>-ghatak.<n
 ## [Unreleased]
 
 ### Added
-- **Original GhatakOSS brand icon** (generated in-house): teal→indigo→violet "G" with an
-  impact spark on a navy→violet gradient — adaptive icon (`ic_ghatak_fg.png` +
-  `ic_ghatak_bg.xml`), legacy square/round mipmaps, and a white mark (`ic_ghatak_mark.png`)
-  used in the drawer header and About hero card.
+- **Brand logo & app icon** from the maintainer's original "GhatakOSS" emblem artwork
+  (soldier with green visor, Indian flag patch, "Pentest • Exploit • Secure — by Sharat S
+  Unnithan"): launcher icon derived from the helmet/visor crop — adaptive icon
+  (`ic_ghatak_fg.png` + green `ic_ghatak_bg.xml`), legacy square/round mipmaps at all densities
+  — full poster (`ghatak_logo.png`) on the Welcome slide and in the About hero card; white mark
+  (`ic_ghatak_mark.png`) in the drawer header.
 - About screen: **"Upstream project" credit card** linking to StrykerOSS by zalexdev, plus
   GhatakOSS-specific link labels.
 

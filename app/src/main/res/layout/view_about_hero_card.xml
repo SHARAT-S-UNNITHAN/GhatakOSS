@@ -36,19 +36,22 @@
 
                 <View
                     android:id="@+id/about_logo_disc"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
                     android:layout_gravity="center"
                     android:background="@drawable/about_logo_disc" />
 
-                <ImageView
+                <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/about_logo_icon"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
+                    android:layout_width="88dp"
+                    android:layout_height="88dp"
                     android:layout_gravity="center"
                     android:importantForAccessibility="no"
-                    android:src="@drawable/ic_ghatak_mark"
-                    app:tint="#FFFFFF" />
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ghatak_logo"
+                    app:shapeAppearanceOverlay="@style/AboutLogoShape"
+                    app:strokeColor="#66C24A"
+                    app:strokeWidth="1.5dp" />
             </FrameLayout>
 
             <com.google.android.material.textview.MaterialTextView
