@@ -21,7 +21,8 @@ the proof. User-facing changes are also listed in [`CHANGELOG.md`](../CHANGELOG.
 | 1 | 2026-12-23 | Rebrand | Renamed package/app ID `com.zalexdev.stryker` → `com.sharat.ghatakoss` across 355 files (sources, resources, manifest, Gradle, ProGuard, JNI symbol, shell assets), moved source tree to `com/sharat/ghatakoss`; app/root project name → GhatakOSS; brand strings EN+ZH; rewrite README; add `NOTICE.md`, `docs/FORK_PLAN.md` | repository-wide | `f6177cf` |
 | 2 | 2026-12-23 | CI | Android workflow uploads built APK artifacts (`ghatakoss-apk-<run>`) | `.github/workflows/android.yml` | `743ce2d` |
 | 3 | 2026-12-23 | Own release channel | Repointed `StrykerEndpoints` + `stryker_manifest.json` to GhatakOSS releases; fork version `6.5.1-ghatak.1` (`versionCode 6511`); mirrored runtime assets into own releases (`rootless-650`, `rootless-main`, `chroot-650`) | `ota/StrykerEndpoints.java`, `stryker_manifest.json`, `app/build.gradle`, GitHub Releases | `ce54846` |
-| 4 | 2026-12-23 | Docs | Added `CHANGELOG.md`, `docs/CONTRIBUTIONS.md`, `docs/FEATURE_IDEAS.md`; linked them from README/NOTICE | docs | _this commit_ |
+| 4 | 2026-12-23 | Docs | Added `CHANGELOG.md`, `docs/CONTRIBUTIONS.md`, `docs/FEATURE_IDEAS.md`; linked them from README/NOTICE | docs | `022f617` |
+| 5 | 2026-12-23 | Brand identity | Original app icon set + adaptive icon + white brand mark (`ic_ghatak_fg.png`, `ic_ghatak_bg.xml`, `ic_ghatak_mark.png`, mipmaps, drawer/about usage); About "Upstream project" credit card; all user-facing links switched to the fork repo (About, `Links.java`, account, terminal module); EN+ZH strings; "Rooted + Rootless" pill | `res/mipmap-*`, `res/drawable*`, `layout/*about*`, `layout/drawer_content.xml`, `about/AboutFragment.java`, `utils/Links.java`, `account/Account.java`, `terminal/...` | 21a2999 |
 
 ### What is upstream's vs. ours
 

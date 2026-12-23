@@ -13,8 +13,22 @@ the upstream version they are based on plus a fork suffix (`<upstream>-ghatak.<n
 
 ## [Unreleased]
 
+### Added
+- **Original GhatakOSS brand icon** (generated in-house): teal→indigo→violet "G" with an
+  impact spark on a navy→violet gradient — adaptive icon (`ic_ghatak_fg.png` +
+  `ic_ghatak_bg.xml`), legacy square/round mipmaps, and a white mark (`ic_ghatak_mark.png`)
+  used in the drawer header and About hero card.
+- About screen: **"Upstream project" credit card** linking to StrykerOSS by zalexdev, plus
+  GhatakOSS-specific link labels.
+
+### Changed
+- All user-facing links now point to the fork: About links (docs, source, releases, issues),
+  account GitHub card, terminal "Project on GitHub" row and help link, terminal error hint.
+  Upstream is referenced only as attribution (`Links.UPSTREAM`, About credit card).
+- About pill "Root Powered" → **"Rooted + Rootless"**; footer credits upstream ("a fork of
+  StrykerOSS by zalexdev"); Chinese strings updated to match.
+
 ### Planned
-- UI restyle (new theme, dashboard, onboarding art, app icon) — see `docs/FORK_PLAN.md` Phase 2
 - First new fork features — candidates in `docs/FEATURE_IDEAS.md`
 
 ---

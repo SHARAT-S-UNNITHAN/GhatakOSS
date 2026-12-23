@@ -249,8 +249,8 @@ public class TerminalSession extends TerminalOutput {
     mShellPid = SOCK_ALIVE_PID;
     StrykerLog.e(EmulatorDebug.LOG_TAG, "libterminal.so failed to load: " + JNI.loadError());
     byte[] msg = ("\r\n[Terminal engine unavailable: " + JNI.loadError() + "]"
-        + "\r\n[Reinstall Stryker; if it persists report this at "
-        + "github.com/zalexdev/strykerapp/issues]\r\n")
+        + "\r\n[Reinstall GhatakOSS; if it persists report this at "
+        + "github.com/SHARAT-S-UNNITHAN/GhatakOSS/issues]\r\n")
         .getBytes(StandardCharsets.UTF_8);
     mProcessToTerminalIOQueue.write(msg, 0, msg.length);
     mMainThreadHandler.sendEmptyMessage(MSG_NEW_INPUT);

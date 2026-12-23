@@ -70,6 +70,10 @@ public class AboutFragment extends Fragment {
             if (getContext() == null) return;
             startActivity(new Intent(getContext(), ThanksActivity.class));
         });
+        View upstream = view.findViewById(R.id.about_upstream);
+        if (upstream != null) {
+            upstream.setOnClickListener(v -> openUrl(com.sharat.ghatakoss.utils.Links.UPSTREAM));
+        }
 
         playEntranceAnimation(view);
         startLogoAmbientAnimation(view);
@@ -117,6 +121,7 @@ public class AboutFragment extends Fragment {
                 R.id.about_label_legal,
                 R.id.about_oss_licenses,
                 R.id.about_thanks,
+                R.id.about_upstream,
                 R.id.about_footer
         };
 

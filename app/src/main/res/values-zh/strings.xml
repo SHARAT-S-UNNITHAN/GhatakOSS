@@ -931,7 +931,7 @@
     <string name="about_title_label" translatable="false">GhatakOSS</string>
     <string name="about_tagline">一个免费且开源的移动渗透测试套件，仅供授权测试。</string>
     <string name="about_pill_oss">开源</string>
-    <string name="about_pill_root">Root 驱动</string>
+    <string name="about_pill_root">Root + 免 Root</string>
     <string name="about_pill_pentest">渗透测试套件</string>
     <string name="about_feature_swipe_hint">滑动</string>
     <string name="feat_wifi_title">WiFi 工具包</string>
@@ -946,15 +946,21 @@
     <string name="feat_searchsploit_desc">搜索离线 Exploit-DB 存档并链接到即用型 PoC。</string>
     <string name="feat_hid_title">HID 攻击</string>
     <string name="feat_hid_desc">将设备变成键盘并使用本地化键映射触发 Ducky payload。</string>
-    <string name="about_section_links">官方链接</string>
+    <string name="about_section_links">GhatakOSS 链接</string>
     <string name="about_section_legal">法律信息</string>
-    <string name="about_link_site_label">项目网站</string>
-    <string name="about_link_site_url" translatable="false">stryker.zalexdev.com</string>
+    <string name="about_link_site_label">分支与文档</string>
+    <string name="about_link_site_url" translatable="false">github.com/SHARAT-S-UNNITHAN/GhatakOSS</string>
     <string name="about_link_github_label">源代码</string>
-    <string name="about_link_github_url" translatable="false">github.com/zalexdev/strykerapp</string>
+    <string name="about_link_github_url" translatable="false">github.com/SHARAT-S-UNNITHAN/GhatakOSS</string>
+    <string name="about_link_blog_label">版本发布</string>
+    <string name="about_link_blog_url" translatable="false">github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases</string>
+    <string name="about_link_chat_label">问题与反馈</string>
+    <string name="about_link_chat_url" translatable="false">github.com/SHARAT-S-UNNITHAN/GhatakOSS/issues</string>
     <string name="about_oss_licenses_label">开源许可证</string>
     <string name="license_subtitle">基于这些开源项目构建。点按任一条目查看其源码。</string>
-    <string name="about_footer">GhatakOSS — 自由软件 (GNU GPL v3.0) — 仅限授权测试</string>
+    <string name="about_footer">GhatakOSS — 基于 zalexdev 的 StrykerOSS — 自由软件 (GNU GPL v3.0) — 仅限授权测试</string>
+    <string name="about_upstream_label">上游项目</string>
+    <string name="about_upstream_desc">GhatakOSS 是 zalexdev 的 StrykerOSS 的分支（GPL-3.0）</string>
     <string name="shortcut_terminal_short">终端</string>
     <string name="shortcut_terminal_long">打开 GhatakOSS 终端</string>
     <string name="terminal_launcher_label" translatable="false">GhatakOSS 终端</string>

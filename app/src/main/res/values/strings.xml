@@ -1033,7 +1033,7 @@ manager</string>
     <string name="about_title_label" translatable="false">GhatakOSS</string>
     <string name="about_tagline">A free and open-source mobile pentest suite for authorized testing.</string>
     <string name="about_pill_oss">Open-Source</string>
-    <string name="about_pill_root">Root Powered</string>
+    <string name="about_pill_root">Rooted + Rootless</string>
     <string name="about_pill_pentest">Pentest Suite</string>
     <string name="about_feature_swipe_hint">Swipe</string>
 
@@ -1049,19 +1049,21 @@ manager</string>
     <string name="feat_searchsploit_desc">Search the offline Exploit-DB archive and pivot to ready-to-use PoCs.</string>
     <string name="feat_hid_title">HID Attacks</string>
     <string name="feat_hid_desc">Turn the device into a keyboard and fire Ducky payloads with localized keymaps.</string>
-    <string name="about_section_links">Official links</string>
+    <string name="about_section_links">GhatakOSS links</string>
     <string name="about_section_legal">Legal</string>
-    <string name="about_link_site_label">Project site</string>
-    <string name="about_link_site_url" translatable="false">stryker.zalexdev.com</string>
+    <string name="about_link_site_label">Fork &amp; docs</string>
+    <string name="about_link_site_url" translatable="false">github.com/SHARAT-S-UNNITHAN/GhatakOSS</string>
     <string name="about_link_github_label">Source code</string>
-    <string name="about_link_github_url" translatable="false">github.com/zalexdev/strykerapp</string>
-    <string name="about_link_blog_label">Channel</string>
-    <string name="about_link_blog_url" translatable="false">t.me/strykerapp</string>
-    <string name="about_link_chat_label">Chat</string>
-    <string name="about_link_chat_url" translatable="false">t.me/strykerchat</string>
+    <string name="about_link_github_url" translatable="false">github.com/SHARAT-S-UNNITHAN/GhatakOSS</string>
+    <string name="about_link_blog_label">Releases &amp; APK</string>
+    <string name="about_link_blog_url" translatable="false">github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases</string>
+    <string name="about_link_chat_label">Issues &amp; feedback</string>
+    <string name="about_link_chat_url" translatable="false">github.com/SHARAT-S-UNNITHAN/GhatakOSS/issues</string>
     <string name="about_oss_licenses_label">Open-source licenses</string>
     <string name="license_subtitle">Built on these open-source projects. Tap any entry for its source.</string>
-    <string name="about_footer">GhatakOSS — free software (GNU GPL v3.0) — authorized testing only</string>
+    <string name="about_footer">GhatakOSS — a fork of StrykerOSS by zalexdev — free software (GNU GPL v3.0) — authorized testing only</string>
+    <string name="about_upstream_label">Upstream project</string>
+    <string name="about_upstream_desc">GhatakOSS is a fork of StrykerOSS by zalexdev (GPL-3.0)</string>
 
     <string name="shortcut_terminal_short">Terminal</string>
     <string name="shortcut_terminal_long">Open GhatakOSS terminal</string>
