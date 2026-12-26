@@ -128,7 +128,7 @@ public class AppearanceFragment extends Fragment {
         MaterialCardView card = new MaterialCardView(ctx);
         card.setRadius(dp(ctx, 26));
         card.setCardElevation(0f);
-        card.setCardBackgroundColor(themeColor(ctx, androidx.appcompat.R.attr.colorPrimaryContainer));
+        card.setCardBackgroundColor(themeColor(ctx, com.google.android.material.R.attr.colorPrimaryContainer));
         card.setStrokeWidth(0);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
