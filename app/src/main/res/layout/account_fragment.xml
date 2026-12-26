@@ -82,7 +82,7 @@
                 android:autoLink="all"
                 android:gravity="end"
                 android:text="Device info\nOS"
-                android:textColorLink="?attr/colorPrimary_contrast"
+                android:textColorLink="?attr/colorPrimary"
                 android:textSize="15dp"
                 android:textStyle="bold" />
         </com.google.android.material.card.MaterialCardView>

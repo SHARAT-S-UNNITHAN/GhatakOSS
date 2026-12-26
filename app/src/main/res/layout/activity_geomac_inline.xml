@@ -16,7 +16,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/colorPrimary_contrast"
+            android:background="?attr/colorPrimary"
             android:orientation="horizontal">
 
             <ImageView
@@ -24,9 +24,9 @@
                 android:layout_height="30dp"
                 android:layout_gravity="center"
                 android:layout_marginStart="10dp"
-                android:background="?attr/colorPrimary_contrast"
+                android:background="?attr/colorPrimary"
                 android:src="@drawable/point"
-                app:tint="@android:color/white" />
+                app:tint="?attr/colorOnPrimary" />
 
             <TextView
                 android:layout_width="0dp"
@@ -34,7 +34,7 @@
                 android:layout_weight="1"
                 android:padding="10dp"
                 android:text="Ghatak Geomac"
-                android:textColor="@android:color/white"
+                android:textColor="?attr/colorOnPrimary"
                 android:textSize="18dp" />
 
             <ImageButton
@@ -43,9 +43,9 @@
                 android:layout_height="30dp"
                 android:layout_gravity="center"
                 android:layout_marginEnd="10dp"
-                android:background="?attr/colorPrimary_contrast"
+                android:background="?attr/colorPrimary"
                 android:src="@drawable/close"
-                app:tint="@android:color/white" />
+                app:tint="?attr/colorOnPrimary" />
         </LinearLayout>
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -53,7 +53,7 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:indeterminate="true"
-            app:indicatorColor="?attr/colorPrimary_contrast"
+            app:indicatorColor="?attr/colorPrimary"
             app:trackColor="#92A3FF" />
 
         <org.osmdroid.views.MapView
