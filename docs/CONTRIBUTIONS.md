@@ -27,6 +27,7 @@ the proof. User-facing changes are also listed in [`CHANGELOG.md`](../CHANGELOG.
 | 5 | 2026-12-23 | Brand identity | Maintainer's **GhatakOSS logo artwork** integrated: launcher icon crop + adaptive icon + green bg (`ic_ghatak_fg.png`, `ic_ghatak_bg.xml`, mipmaps), full poster on Welcome slide + About hero card (`ghatak_logo.png`), white mark in drawer; About "Upstream project" credit card; all user-facing links switched to the fork repo (About, `Links.java`, account, terminal module); EN+ZH strings; "Rooted + Rootless" pill | `res/mipmap-*`, `res/drawable*`, `res/layout/*about*`, `res/layout/new_slide_welcome.xml`, `about/AboutFragment.java`, `utils/Links.java`, `account/Account.java`, `terminal/...` | `84d9a71` |
 | 6 | 2026-12-23 | Full rename | Removed remaining Stryker branding from UI/code/resources: home header + launch title → GhatakOSS; packages `com.stryker.*` → `com.ghatak.*`; `StrykerLog`/`StrykerApp`/`StrykerEndpoints` → `Ghatak*`; themes/colors/styles/IDs → `ghatak_*`; `stryker-ch` → `ghatak-ch`; host paths → `/data/local/ghatakoss` + `/sdcard/GhatakOSS` with migration; guest-core repacked (`ghatak-agentd`/`ghatak-ptyd`/`ghatak_profile.sh`) with legacy guest aliases kept for mirrored rootfs/chroot; OTA manifest → `ghatak_manifest.json` (legacy `stryker_manifest.json` synced); version `6.5.1-ghatak.2` (`versionCode 6512`) | repository-wide; `images/rootfs` compatibility notes; `ghatak_manifest.json` | `cf5880d` |
 | 7 | 2026-12-26 | Auto-update | Added automatic self-update: 15-minute WorkManager checks + check on app start, automatic verified APK download (SHA-256), silent root install via `su` + `pm install -r`, system-installer fallback with high-priority "Update ready to install" notification for non-root, one-time unknown-sources permission flow, `Settings → System → Automatic updates` toggle (default on); manual dialog restored when off; version `6.5.1-ghatak.3` (`versionCode 6513`) | `ota/AutoUpdater.java`, `ota/UpdateManager.java`, `ota/UpdateWorker.java`, `ota/UpdateScheduler.java`, `ota/NotificationCenter.java`, `ota/NotificationPoller.java`, `GhatakApp.java`, `settings/SettingsHomeFragment.java`, `res/layout/settings_main.xml`, `res/values*/strings_ota.xml`, `app/build.gradle` | `4a4db4f` |
+| 8 | 2026-12-26 | Docs / history | Added `history/` folder: dated daily development logs (`2026-12-23.md`, `2026-12-24.md`, `2026-12-26.md`) with time (IST), features/changes and commits, styled index + release timeline (`history/README.md`), `TEMPLATE.md`; README badge row, "Development history" highlight table, updated version/layout/links; changelog + contribution instructions updated | `history/*`, `README.md`, `CHANGELOG.md`, `docs/CONTRIBUTIONS.md` | `cbfdfca` |
 
 ### What is upstream's vs. ours
 
@@ -40,13 +41,16 @@ the proof. User-facing changes are also listed in [`CHANGELOG.md`](../CHANGELOG.
 
 ## How to record new contributions
 
-When you (or I) add something to the fork, do three things in the **same** commit(s):
+When you (or I) add something to the fork, do four things in the **same** commit(s):
 
 1. **Commit message** says what and why, e.g. `feat(dashboard): add scan history card`.
 2. **`CHANGELOG.md`** → add a bullet under `## [Unreleased]` in the right category
    (`Added` / `Changed` / `Fixed` / `Removed`).
 3. **This file** → add a row to the table above with the date, area, short description, files
    touched and the commit hash (short SHA).
+4. **`history/YYYY-MM-DD.md`** → add a row with the time (IST), type, what was implemented or
+   changed, and the commit hash; link a new day from [`history/README.md`](history/README.md)
+   (template: [`history/TEMPLATE.md`](history/TEMPLATE.md)).
 
 That way anyone (including you, recruiters, collaborators) can see exactly what the fork added
 and click through to the commits.

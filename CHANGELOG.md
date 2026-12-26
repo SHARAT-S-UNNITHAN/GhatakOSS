@@ -14,6 +14,11 @@ the upstream version they are based on plus a fork suffix (`<upstream>-ghatak.<n
 ## [Unreleased]
 
 ### Added
+- **`history/` daily development log**: one dated file per day (`history/YYYY-MM-DD.md`)
+  recording the exact time (IST), type, feature/change description and commit hash for every
+  fork contribution, with a styled index (`history/README.md`), release timeline and
+  `TEMPLATE.md`; README now highlights the history via a badge row and a "Development history"
+  section.
 - **Brand logo & app icon** from the maintainer's original "GhatakOSS" emblem artwork
   (soldier with green visor, Indian flag patch, "Pentest • Exploit • Secure — by Sharat S
   Unnithan"): launcher icon derived from the helmet/visor crop — adaptive icon
