@@ -1,5 +1,13 @@
 # GhatakOSS
 ![GhatakOSS Logo](https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/blob/main/images/GhatakOSSlogo.png?raw=1)
+
+<p align="center">
+  <a href="https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/latest"><img alt="Latest release" src="https://img.shields.io/badge/release-v6.5.1--ghatak.3-22c55e?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="history/README.md"><img alt="Development history" src="https://img.shields.io/badge/development%20history-daily%20log-0f766e?style=for-the-badge&logo=gitbook&logoColor=white"></a>
+  <a href="CHANGELOG.md"><img alt="Changelog" src="https://img.shields.io/badge/changelog-releases-0ea5e9?style=for-the-badge&logo=markdown&logoColor=white"></a>
+  <a href="LICENSE"><img alt="License GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-8b5cf6?style=for-the-badge&logo=gnu&logoColor=white"></a>
+</p>
+
 > A free and open-source mobile pentest suite for Android, based on **StrykerOSS**.
 > Authorized testing only.
 
@@ -10,7 +18,7 @@ cracking, WiFi attacks, BLE WhisperPair, HID / DuckyScript injection, USB Arsena
 and adds our own branding, UI changes and features on top.
 
 - **Package / applicationId**: `com.sharat.ghatakoss`
-- **Version**: 6.5.1-ghatak.2 (`versionCode 6512`), fork of upstream StrykerOSS 6.5.1 (`7590566`)
+- **Version**: 6.5.1-ghatak.3 (`versionCode 6513`), fork of upstream StrykerOSS 6.5.1 (`7590566`)
 - **Min SDK**: 24 (Android 7.0) · **Target SDK**: 37 · **ABI**: arm64-v8a
 - **License**: [GNU GPL v3.0](LICENSE)
 - **Upstream**: [github.com/zalexdev/strykerapp](https://github.com/zalexdev/strykerapp)
@@ -20,9 +28,31 @@ and adds our own branding, UI changes and features on top.
 > shell and guest tools; legacy guest-side aliases kept for the mirrored rootfs. CI build
 > passing, runtime assets mirrored into our own releases. Works on **rooted and non-rooted**
 > arm64 devices (rootless QEMU / UML VM mode needs no root).
-> What the fork changed is tracked in [`CHANGELOG.md`](CHANGELOG.md) and
-> [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md); the roadmap and feature backlog live in
+> What the fork changed is tracked in [`CHANGELOG.md`](CHANGELOG.md),
+> [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md) and the dated
+> **[`history/`](history/README.md) daily log**; the roadmap and feature backlog live in
 > [`docs/FORK_PLAN.md`](docs/FORK_PLAN.md) and [`docs/FEATURE_IDEAS.md`](docs/FEATURE_IDEAS.md).
+
+---
+
+## 📜 Development history
+
+<p>
+  <a href="history/README.md"><img alt="Open daily log" src="https://img.shields.io/badge/OPEN%20DAILY%20LOG%20%E2%86%92-history%2F-0f766e?style=for-the-badge&logo=gitbook&logoColor=white"></a>
+</p>
+
+Every feature I implement and every change I make to the fork is logged with **date, time (IST)
+and commit** in the **[`history/`](history/README.md)** folder — one markdown file per day,
+plus a release timeline and an at-a-glance dashboard.
+
+| Date (IST) | Milestone | What was implemented / changed | Daily log |
+| --- | --- | --- | --- |
+| **26 Dec 2026** · 22:49 | **`v6.5.1-ghatak.3`** | **Automatic updates** — 15-minute background checks + check on launch, automatic APK download with SHA-256 verification, **silent install with root** (`su` + `pm install -r`), automatic system-installer fallback on non-root/rootless, "Update ready to install" notification, **Settings → System → Automatic updates** toggle (EN + ZH) | [`2026-12-26.md`](history/2026-12-26.md) |
+| **26 Dec 2026** · 20:37 | **`v6.5.1-ghatak.2`** | **Full GhatakOSS rebrand release** — every Stryker label replaced in UI/code/resources/guest tools, host paths migrated to `/data/local/ghatakoss` + `/sdcard/GhatakOSS`, new guest-core bundle, OTA manifest → `ghatak_manifest.json` with legacy sync | [`2026-12-26.md`](history/2026-12-26.md) |
+| **24 Dec 2026** · 00:08 | **Rename commit** | Full rename code change (`cf5880d`) + logo added to repo and README | [`2026-12-24.md`](history/2026-12-24.md) |
+| **23 Dec 2026** · 22:36 | **`v6.5.1-ghatak.1`** | **Fork launch** — own package `com.sharat.ghatakoss`, own CI APK artifacts, own release channel + OTA manifest, GhatakOSS icon/logo artwork, About upstream credit, docs | [`2026-12-23.md`](history/2026-12-23.md) |
+
+*Newest first · maintained with every change — see [`history/TEMPLATE.md`](history/TEMPLATE.md).*
 
 ---
 
@@ -127,6 +157,8 @@ app/
 └── src/main/res/                         # Layouts, drawables, strings, themes
 terminal/  chrome-tabs/  NeoLang/  Xorg/  NeoTermBridge/   # Gradle subprojects
 docs/FORK_PLAN.md                         # Fork roadmap and rebrand checklist
+history/README.md                         # Dated daily development log + release timeline
+history/YYYY-MM-DD.md                     # One file per day: time, features, changes, commits
 ```
 
 ### Where things are wired
@@ -152,6 +184,8 @@ GhatakOSS is a fork of [StrykerOSS](https://github.com/zalexdev/strykerapp) (GPL
 app and all inherited features are upstream's work.
 
 - [`CHANGELOG.md`](CHANGELOG.md) — user-facing changes per GhatakOSS release
+- [`history/README.md`](history/README.md) — **dated daily development log** with time,
+  features implemented, changes and commit references
 - [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md) — running log of fork contributions with
   commit hashes (who changed what, where)
 - [`docs/FEATURE_IDEAS.md`](docs/FEATURE_IDEAS.md) — prioritized backlog of new features
