@@ -64,15 +64,30 @@
     }
   },
   "app": {
-    "versionCode": 6512,
-    "versionName": "6.5.1-ghatak.2",
-    "url": "https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/download/v6.5.1-ghatak.2/GhatakOSS-6.5.1-ghatak.2.apk",
-    "sha256": "f946e1c8fe95a7f40e227f14ad9ecc29430862b84dabeca25fc163a792c43561",
-    "size": 98967185,
+    "versionCode": 6513,
+    "versionName": "6.5.1-ghatak.3",
+    "url": "https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/download/v6.5.1-ghatak.3/GhatakOSS-6.5.1-ghatak.3.apk",
+    "sha256": "d265c5c7ffd3800873387e150c10223d8f850e1037c9d95355835b34893dbfab",
+    "size": 98991761,
     "mandatory": false,
-    "changelog": "GhatakOSS 6.5.1-ghatak.2 — complete Ghatak brand rename (based on StrykerOSS 6.5.1 by zalexdev).\n\n- Home header and launch title now read GhatakOSS — no Stryker branding left in the UI\n- App packages, resources, themes, colors, terminal shell and bundled scripts renamed to GhatakOSS\n- New guest-core bundle with ghatak-agentd / ghatak-ptyd / ghatak-ch; legacy runtime aliases remain for the mirrored rootfs\n- OTA manifest moved to ghatak_manifest.json (stryker_manifest.json kept in sync for older installs)\n- Upstream StrykerOSS credit preserved in About, NOTICE and docs as required by GPL-3.0\n\nWorks rooted and rootless (arm64-v8a)."
+    "changelog": "GhatakOSS 6.5.1-ghatak.3 — automatic updates (based on StrykerOSS 6.5.1 by zalexdev).\n\n- Checks for a new release every 15 minutes and on every app start\n- Downloads the new APK automatically in the background and verifies its SHA-256\n- Rooted devices: installs silently via su + pm install -r, no dialog\n- Non-root / rootless: one-time \"Install unknown apps\" permission, then Android system installer opens automatically (or tap the \"Update ready to install\" notification)\n- Settings > System > Automatic updates toggle (on by default); off restores the manual update dialog\n\nWorks rooted and rootless (arm64-v8a)."
   },
   "news": [
+    {
+      "id": 5,
+      "title": "GhatakOSS 6.5.1-ghatak.3 — Automatic updates",
+      "description": "New: GhatakOSS updates itself. It checks for new releases every 15 minutes and on every launch, downloads the new APK automatically, verifies it and installs it. Silent on rooted devices; on rootless/non-root devices just allow \"Install unknown apps\" once and the system installer takes over. Toggle under Settings > System > Automatic updates. Based on StrykerOSS 6.5.1 by zalexdev. arm64-v8a only.",
+      "newsDate": "2026-12-26",
+      "newsUrl": "https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/tag/v6.5.1-ghatak.3",
+      "imageUrl": "",
+      "pinned": true,
+      "actionbutton1": true,
+      "actionbutton1text": "Open release",
+      "actionbutton1url": "https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/tag/v6.5.1-ghatak.3",
+      "actionbutton2": false,
+      "actionbutton2text": "",
+      "actionbutton2url": ""
+    },
     {
       "id": 4,
       "title": "GhatakOSS 6.5.1-ghatak.2 — Full Ghatak rebrand",

@@ -36,6 +36,35 @@ the upstream version they are based on plus a fork suffix (`<upstream>-ghatak.<n
 
 ---
 
+## [6.5.1-ghatak.3] — 2026-12-26
+
+Based on StrykerOSS 6.5.1 (`4a4db4f` release build).
+
+### Added
+- **Automatic self-update pipeline** (`ota/AutoUpdater.java`): GhatakOSS now checks the OTA
+  manifest on every app start and every **15 minutes** in the background (WorkManager,
+  network-connected), **downloads new releases automatically**, verifies them against the
+  manifest SHA-256 and installs them.
+  - Rooted devices: silent install via `su` + `pm install -r` (staged in `/data/local/tmp`) —
+    no prompt, the app is replaced in place.
+  - Non-root / rootless devices: after a one-time "Install unknown apps" permission, the
+    system installer is launched automatically when the download completes or when the app is
+    next in the foreground; a high-priority "Update ready to install" notification is also
+    posted. Android does not allow fully silent installs without root.
+  - Partial downloads resume via HTTP Range; failed downloads are discarded and retried.
+- **Settings → System → Automatic updates** switch (on by default, `ota_auto_update`) with
+  EN + ZH strings. Turning it off restores the original manual update dialog
+  (Update / Later / Skip this version).
+
+### Changed
+- `UpdateManager.checkAndPrompt` routes to `AutoUpdater` when automatic updates are enabled;
+  `NotificationPoller.poll` now returns the manifest so the worker reuses it.
+- `UpdateScheduler` uses the 15-minute minimum periodic interval and adds `runNow()` for an
+  immediate check on app start or when the toggle is switched back on.
+- Version `6.5.1-ghatak.3` (`versionCode 6513`).
+
+---
+
 ## [6.5.1-ghatak.2] — 2026-12-26
 
 Based on StrykerOSS 6.5.1 (`06a8d4d` release build).
