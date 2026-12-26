@@ -78,6 +78,8 @@ public class SettingsHomeFragment extends Fragment {
         LinearLayout maxPar = view.findViewById(R.id.max_par);
         LinearLayout changeInterfaces = view.findViewById(R.id.change_interfaces);
         LinearLayout changeCommands = view.findViewById(R.id.change_commands);
+        LinearLayout autoUpdateRow = view.findViewById(R.id.auto_update_row);
+        SwitchMaterial autoUpdate = view.findViewById(R.id.auto_update_switch);
         TextView maxParCount = view.findViewById(R.id.max_par_count);
 
         saveAps.setChecked(core.isStoreEnabled());
@@ -120,6 +122,11 @@ public class SettingsHomeFragment extends Fragment {
         geoBg.setOnCheckedChangeListener((btn, b) -> core.putBoolean("geomac_bg_scan", b));
         bindRowToSwitch(geoBgRow, geoBg);
         bindRowToSwitch(geoSatelliteRow, geoSatellite);
+
+        autoUpdate.setChecked(com.sharat.ghatakoss.ota.AutoUpdater.isEnabled(context));
+        autoUpdate.setOnCheckedChangeListener((btn, b) ->
+                com.sharat.ghatakoss.ota.AutoUpdater.setEnabled(context, b));
+        bindRowToSwitch(autoUpdateRow, autoUpdate);
 
         LinearLayout msfAutostartRow = view.findViewById(R.id.msf_autostart_row);
         LinearLayout msfStopRow = view.findViewById(R.id.msf_stop_row);

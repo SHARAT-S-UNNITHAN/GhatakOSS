@@ -1,30 +1,19 @@
 package com.sharat.ghatakoss.ota;
 
 import android.app.Activity;
-import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
 import android.provider.Settings;
 import android.widget.Toast;
 
-import androidx.core.app.NotificationCompat;
-
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.sharat.ghatakoss.BuildConfig;
 import com.sharat.ghatakoss.R;
-import com.sharat.ghatakoss.utils.Core;
-
-import java.io.File;
 
 public final class UpdateManager {
 
     private static final String KEY_SKIP = "ota_skip_version";
-    private static final String APK_NAME = "ghatak-update.apk";
 
     private UpdateManager() {
     }
@@ -33,36 +22,37 @@ public final class UpdateManager {
         checkAndPrompt(activity, false);
     }
 
+    /**
+     * Checks the OTA manifest. When automatic updates are enabled (default) the update is
+     * downloaded and applied automatically; otherwise the original manual update dialog is shown.
+     */
     public static void checkAndPrompt(Activity activity, boolean force) {
         if (activity == null) {
             return;
         }
-        Context appContext = activity.getApplicationContext();
-        new Thread(() -> {
+        final Context appContext = activity.getApplicationContext();
+        Thread t = new Thread(() -> {
             RemoteManifest manifest = ManifestService.fetch(appContext);
-            if (manifest == null || manifest.app == null) {
+            if (manifest == null || !AutoUpdater.isValidUpdate(manifest.app)) {
                 return;
             }
-            RemoteManifest.AppUpdate app = manifest.app;
-            if (app.versionCode <= BuildConfig.VERSION_CODE) {
+            final RemoteManifest.AppUpdate app = manifest.app;
+            if (AutoUpdater.isEnabled(appContext)) {
+                AutoUpdater.handleForeground(activity, app, force);
                 return;
             }
-            if (app.url == null || !app.url.startsWith("https://")
-                    || app.sha256 == null || app.sha256.isEmpty()) {
-                return;
-            }
-            SharedPreferences prefs = ManifestService.prefs(appContext);
+            final SharedPreferences prefs = ManifestService.prefs(appContext);
             if (!force && !app.mandatory && prefs.getInt(KEY_SKIP, 0) == app.versionCode) {
                 return;
             }
-            if (activity.isFinishing() || activity.isDestroyed()) {
-                return;
-            }
             activity.runOnUiThread(() -> showDialog(activity, app, prefs));
-        }).start();
+        }, "ghatak-update-check");
+        t.setDaemon(true);
+        t.start();
     }
 
-    private static void showDialog(Activity activity, RemoteManifest.AppUpdate app, SharedPreferences prefs) {
+    private static void showDialog(Activity activity, RemoteManifest.AppUpdate app,
+                                   SharedPreferences prefs) {
         if (activity.isFinishing() || activity.isDestroyed()) {
             return;
         }
@@ -83,45 +73,27 @@ public final class UpdateManager {
         builder.show();
     }
 
+    /** Manual update path used when automatic updates are turned off. */
     public static void downloadAndInstall(Activity activity, RemoteManifest.AppUpdate app) {
-        Context appContext = activity.getApplicationContext();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-                && !appContext.getPackageManager().canRequestPackageInstalls()) {
+        final Context appContext = activity.getApplicationContext();
+        if (!AutoUpdater.canInstall(activity)) {
             requestUnknownSources(activity);
             return;
         }
-        NotificationCenter.ensureChannel(appContext);
         Toast.makeText(appContext, R.string.ota_downloading, Toast.LENGTH_SHORT).show();
-        new Thread(() -> {
-            File apk = new File(appContext.getFilesDir(), APK_NAME);
-            NotificationManager nm =
-                    (NotificationManager) appContext.getSystemService(Context.NOTIFICATION_SERVICE);
-            NotificationCompat.Builder builder = new NotificationCompat.Builder(appContext, NotificationCenter.CHANNEL_ID)
-                    .setSmallIcon(R.drawable.bolt)
-                    .setContentTitle(appContext.getString(R.string.ota_dialog_title))
-                    .setOngoing(true)
-                    .setOnlyAlertOnce(true)
-                    .setProgress(100, 0, true);
-            safeNotify(nm, builder);
-
-            VerifiedDownloader.Result result = VerifiedDownloader.download(
-                    app.url, apk, app.sha256, app.size,
-                    (downloaded, total) -> {
-                        if (total > 0) {
-                            builder.setProgress(100, (int) ((downloaded * 100L) / total), false);
-                            safeNotify(nm, builder);
-                        }
-                    });
-
-            if (nm != null) {
-                nm.cancel(NotificationCenter.OTA_PROGRESS_ID);
-            }
-            if (!result.ok) {
-                toastOnMain(appContext, R.string.ota_download_failed);
+        Thread t = new Thread(() -> {
+            if (!AutoUpdater.downloadForManualInstall(appContext, app)) {
                 return;
             }
-            new Core(appContext).installApplication(appContext, apk.getAbsolutePath());
-        }).start();
+            activity.runOnUiThread(() -> {
+                if (activity.isFinishing() || activity.isDestroyed()) {
+                    return;
+                }
+                AutoUpdater.launchInstaller(activity, AutoUpdater.apkFile(activity));
+            });
+        }, "ghatak-update-download");
+        t.setDaemon(true);
+        t.start();
     }
 
     private static void requestUnknownSources(Activity activity) {
@@ -135,19 +107,5 @@ public final class UpdateManager {
             } catch (Exception ignored) {
             }
         }
-    }
-
-    private static void safeNotify(NotificationManager nm, NotificationCompat.Builder builder) {
-        if (nm != null) {
-            try {
-                nm.notify(NotificationCenter.OTA_PROGRESS_ID, builder.build());
-            } catch (SecurityException ignored) {
-            }
-        }
-    }
-
-    private static void toastOnMain(Context appContext, int resId) {
-        new Handler(Looper.getMainLooper()).post(() ->
-                Toast.makeText(appContext, resId, Toast.LENGTH_LONG).show());
     }
 }

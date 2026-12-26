@@ -11,4 +11,14 @@
     <string name="ota_downloading">正在下载更新…</string>
     <string name="ota_download_failed">更新下载失败</string>
     <string name="ota_enable_unknown_sources">允许安装来自 Ghatak 的应用以继续更新</string>
+    <string name="ota_download_progress_title">正在下载更新</string>
+    <string name="ota_download_progress_body">正在下载 GhatakOSS %1$s…</string>
+    <string name="ota_install_ready_title">更新已准备好安装</string>
+    <string name="ota_install_ready_body">GhatakOSS %1$s 已下载并校验完成，点击安装。</string>
+    <string name="ota_install_permission_title">允许安装更新</string>
+    <string name="ota_install_permission_body">Android 需要你的许可才能安装已下载的 GhatakOSS 更新。请为 GhatakOSS 开启“安装未知应用”，之后更新会自动安装。</string>
+    <string name="ota_install_permission_open">打开设置</string>
+    <string name="ota_install_launch_failed">无法打开软件包安装程序</string>
+    <string name="settings_autoupdate_title">自动更新</string>
+    <string name="settings_autoupdate_subtitle">每 15 分钟检查一次，自动下载并安装新版本（有 root 时静默安装，否则由系统确认）</string>
 </resources>

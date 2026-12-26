@@ -63,6 +63,29 @@ public final class NotificationCenter {
         safeNotify(context, OTA_ID, builder);
     }
 
+    /** Update APK is downloaded and verified: tapping opens the installer. */
+    public static void postInstallReady(Context context, String versionName) {
+        ensureChannel(context);
+        String body = context.getString(R.string.ota_install_ready_body, versionName);
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
+                .setSmallIcon(R.drawable.bolt)
+                .setContentTitle(context.getString(R.string.ota_install_ready_title))
+                .setContentText(body)
+                .setStyle(new NotificationCompat.BigTextStyle().bigText(body))
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setAutoCancel(true)
+                .setContentIntent(openApp(context, MainActivity.EXTRA_OPEN_UPDATE));
+        safeNotify(context, OTA_ID, builder);
+    }
+
+    public static void cancelUpdate(Context context) {
+        try {
+            NotificationManagerCompat.from(context).cancel(OTA_ID);
+            NotificationManagerCompat.from(context).cancel(OTA_PROGRESS_ID);
+        } catch (Exception ignored) {
+        }
+    }
+
     private static PendingIntent openApp(Context context, String extraFlag) {
         Intent intent = new Intent(context, MainActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);

@@ -16,7 +16,9 @@ public final class UpdateWorker extends Worker {
     @Override
     public Result doWork() {
         try {
-            NotificationPoller.poll(getApplicationContext());
+            Context context = getApplicationContext();
+            RemoteManifest manifest = NotificationPoller.poll(context);
+            AutoUpdater.checkBackground(context, manifest);
             return Result.success();
         } catch (Exception e) {
             return Result.retry();

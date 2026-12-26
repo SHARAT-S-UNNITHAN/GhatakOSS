@@ -39,6 +39,7 @@ public class GhatakApp extends com.ghatak.terminal.App {
 
         NotificationCenter.ensureChannel(this);
         UpdateScheduler.schedule(this);
+        UpdateScheduler.runNow(this);
         applyEdgeToEdgeInsets();
         com.sharat.ghatakoss.engine.GuestShellFactory.install();
         com.ghatak.terminal.backend.TerminalSession.setShellChooser(() -> {

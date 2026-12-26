@@ -11,4 +11,14 @@
     <string name="ota_downloading">Downloading update…</string>
     <string name="ota_download_failed">Update download failed</string>
     <string name="ota_enable_unknown_sources">Allow installing apps from Ghatak to continue the update</string>
+    <string name="ota_download_progress_title">Downloading update</string>
+    <string name="ota_download_progress_body">Downloading GhatakOSS %1$s…</string>
+    <string name="ota_install_ready_title">Update ready to install</string>
+    <string name="ota_install_ready_body">GhatakOSS %1$s was downloaded and verified. Tap to install.</string>
+    <string name="ota_install_permission_title">Allow update installs</string>
+    <string name="ota_install_permission_body">Android needs your permission to install the downloaded GhatakOSS update. Allow &quot;Install unknown apps&quot; for GhatakOSS, then the update installs automatically.</string>
+    <string name="ota_install_permission_open">Open settings</string>
+    <string name="ota_install_launch_failed">Could not open the package installer</string>
+    <string name="settings_autoupdate_title">Automatic updates</string>
+    <string name="settings_autoupdate_subtitle">Check every 15 minutes, download and install new releases (silent with root; system confirmation otherwise)</string>
 </resources>

@@ -17,10 +17,10 @@ public final class NotificationPoller {
     private NotificationPoller() {
     }
 
-    public static void poll(Context context) {
+    public static RemoteManifest poll(Context context) {
         RemoteManifest manifest = ManifestService.fetch(context);
         if (manifest == null) {
-            return;
+            return null;
         }
         SharedPreferences prefs = ManifestService.prefs(context);
 
@@ -50,5 +50,6 @@ public final class NotificationPoller {
                 prefs.edit().putInt(KEY_OTA_NOTIFIED, manifest.app.versionCode).apply();
             }
         }
+        return manifest;
     }
 }
