@@ -10,13 +10,14 @@ cracking, WiFi attacks, BLE WhisperPair, HID / DuckyScript injection, USB Arsena
 and adds our own branding, UI changes and features on top.
 
 - **Package / applicationId**: `com.sharat.ghatakoss`
-- **Version**: 6.5.1-ghatak.1 (`versionCode 6511`), fork of upstream StrykerOSS 6.5.1 (`7590566`)
+- **Version**: 6.5.1-ghatak.2 (`versionCode 6512`), fork of upstream StrykerOSS 6.5.1 (`7590566`)
 - **Min SDK**: 24 (Android 7.0) · **Target SDK**: 37 · **ABI**: arm64-v8a
 - **License**: [GNU GPL v3.0](LICENSE)
 - **Upstream**: [github.com/zalexdev/strykerapp](https://github.com/zalexdev/strykerapp)
 - **Maintainer**: Sharat S Unnithan ([@SHARAT-S-UNNITHAN](https://github.com/SHARAT-S-UNNITHAN))
 
-> **Fork status**: rebrand done (package, app name, attribution, own release channel), CI build
+> **Fork status**: full GhatakOSS rebrand done — launch/home title, packages, resources, terminal
+> shell and guest tools; legacy guest-side aliases kept for the mirrored rootfs. CI build
 > passing, runtime assets mirrored into our own releases. Works on **rooted and non-rooted**
 > arm64 devices (rootless QEMU / UML VM mode needs no root).
 > What the fork changed is tracked in [`CHANGELOG.md`](CHANGELOG.md) and
@@ -81,14 +82,14 @@ Output APKs land in `app/build/outputs/apk/`. CI builds on every push via
 Set these in `~/.gradle/gradle.properties` or the environment:
 
 ```
-STRYKER_RELEASE_STORE_FILE=/path/to/keystore.jks
-STRYKER_RELEASE_STORE_PASSWORD=...
-STRYKER_RELEASE_KEY_ALIAS=...
-STRYKER_RELEASE_KEY_PASSWORD=...
+GHATAK_RELEASE_STORE_FILE=/path/to/keystore.jks
+GHATAK_RELEASE_STORE_PASSWORD=...
+GHATAK_RELEASE_KEY_ALIAS=...
+GHATAK_RELEASE_KEY_PASSWORD=...
 ```
 
-The `STRYKER_RELEASE_*` property names are kept from upstream for compatibility. If unset, the
-release build is left unsigned.
+If unset, the release build is left unsigned. (The earlier `STRYKER_RELEASE_*` names are no
+longer read.)
 
 ---
 
@@ -96,13 +97,17 @@ release build is left unsigned.
 
 1. Install the APK on a rooted device (`adb install GhatakOSS.apk` or sideload).
 2. On first launch the in-app installer requests root, runtime permissions, downloads the Debian
-   trixie arm64 chroot and mounts it at `/data/local/stryker/release`.
+   trixie arm64 chroot and mounts it at `/data/local/ghatakoss/release` (existing installs at
+   `/data/local/stryker` are migrated automatically).
 3. Open the built-in terminal (drawer → **Terminal**) for a shell straight into the chroot.
 4. Plug in a supported USB Wi-Fi adapter for monitor-mode features.
 
-> Runtime storage paths (`/data/local/stryker`, `/sdcard/Stryker`) intentionally keep their
-> upstream names so the upstream chroot rootfs and scripts stay compatible. They will be renamed
-> only after we mirror the rootfs ourselves — see the fork plan.
+> Runtime share folders use `/sdcard/GhatakOSS` (migrated from `/sdcard/Stryker`). Inside the
+> mirrored upstream rootfs/chroot, legacy guest-side names (`/sdcard/Stryker` mountpoint,
+> `strykershare` 9p tag, `/stryker-init`, `/usr/local/lib/stryker/systemctl`,
+> `/etc/stryker_profile.sh`) remain as compatibility aliases until those large assets are
+> rebuilt from source. The app exposes `/sdcard/GhatakOSS` as an alias inside the guest, so it
+> works either way.
 
 ---
 
@@ -127,14 +132,15 @@ docs/FORK_PLAN.md                         # Fork roadmap and rebrand checklist
 ### Where things are wired
 
 - `app/build.gradle` — `namespace` / `applicationId` = `com.sharat.ghatakoss`
-- `app/src/main/java/com/sharat/ghatakoss/ota/StrykerEndpoints.java` — GhatakOSS GitHub repo,
+- `app/src/main/java/com/sharat/ghatakoss/ota/GhatakEndpoints.java` — GhatakOSS GitHub repo,
   update manifest and runtime download URLs. **Points at our own repo/releases**
   (`SHARAT-S-UNNITHAN/GhatakOSS`, release tags `chroot-650`, `rootless-650`, `rootless-main`),
   which mirror the upstream runtime assets with identical SHA-256 checksums.
-- `stryker_manifest.json` — hosted from this repo; `debian_v2`, `rootless_v2` and the app
-  self-update entry point at our releases. Legacy entries (old app versions) still reference
-  upstream.
-- `app/src/main/assets/{stryker,stryker-ch,bootroot_env,android-su}` and
+- `ghatak_manifest.json` — primary OTA manifest hosted from this repo; `debian_v2`,
+  `rootless_v2` and the app self-update entry point at our releases. `stryker_manifest.json`
+  is kept byte-identical for clients from `6.5.1-ghatak.1` that still request the old URL.
+  Legacy entries (old app versions) still reference upstream.
+- `app/src/main/assets/{ghatak,ghatak_profile.sh,bootroot_env,ghatak-ch}` and
   `utils/Core.java` — hard-coded `/data/data/com.sharat.ghatakoss/files/...` paths (updated).
 - `app/src/main/jni/neigh.c` — JNI symbol `Java_com_sharat_ghatakoss_...` (updated).
 

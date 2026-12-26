@@ -11,27 +11,32 @@
 
 ## What changed in this fork
 
-Included as of the initial rebrand scaffold (2026-12-23), relative to upstream commit `7590566`:
+Included as of `6.5.1-ghatak.2` (2026-12-26), relative to upstream commit `7590566`:
 
 - Renamed the Android package / `applicationId` / namespace from `com.zalexdev.stryker` to
   `com.sharat.ghatakoss` (Java/Kotlin sources, resources, manifest, Gradle files, ProGuard rules,
-  JNI symbol, and the shell assets that embed the app data path).
-- Changed the Gradle root project name and the app display name to **GhatakOSS**.
-- Repointed the OTA manifest, app self-update URL and runtime downloads (`StrykerEndpoints.java`,
-  `stryker_manifest.json`) to this fork's own GitHub repo/releases, and **mirrored the runtime
-  assets** (Debian chroot, rootless QEMU/UML VM images) from the upstream releases into our own
-  releases (`chroot-650`, `rootless-650`, `rootless-main`) with identical filenames and SHA-256
-  checksums.
-- Bumped the fork version to `6.5.1-ghatak.1` (`versionCode 6511`) and added APK artifact upload
-  to the CI workflow.
+  JNI symbols, and the shell assets that embed the app data path).
+- Completed the fork rebrand from Stryker to **GhatakOSS** (`6.5.1-ghatak.2`): launch/home
+  title, themes, colors, resource names, embedded terminal packages and shell (`ghatak-ch`),
+  guest-core tools (`ghatak-agentd`, `ghatak-ptyd`, `ghatak_profile.sh`) and user-visible strings.
+- Repointed the OTA manifest (`ghatak_manifest.json`; legacy `stryker_manifest.json` kept in
+  sync for older installs), app self-update URL and runtime downloads (`GhatakEndpoints.java`)
+  to this fork's own GitHub repo/releases, and **mirrored the runtime assets** (Debian chroot,
+  rootless QEMU/UML VM images) from the upstream releases into our own releases (`chroot-650`,
+  `rootless-650`, `rootless-main`) with identical filenames and SHA-256 checksums.
+- Bumped the fork version to `6.5.1-ghatak.1` (`versionCode 6511`, 2026-12-23) and
+  `6.5.1-ghatak.2` (`versionCode 6512`), and added APK artifact upload to the CI workflow.
 - Rewrote `README.md` for the fork and added `NOTICE.md`, `CHANGELOG.md`, `docs/FORK_PLAN.md`,
   `docs/CONTRIBUTIONS.md` and `docs/FEATURE_IDEAS.md`.
 
-Upstream code, the GPL-3.0 `LICENSE`, and `THIRD-PARTY-NOTICES.md` are kept. Runtime data paths
-(`/data/local/stryker`, `/sdcard/Stryker`) intentionally keep their upstream names for rootfs
-compatibility. Legacy manifest keys used only by old upstream app versions still reference
-upstream releases. Per-change credits and commit references are in
-[`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md).
+Upstream code, the GPL-3.0 `LICENSE`, and `THIRD-PARTY-NOTICES.md` are kept. Host runtime
+paths moved to `/data/local/ghatakoss` and `/sdcard/GhatakOSS` with automatic migration from the
+old paths. Guest-side names baked into the mirrored upstream rootfs/chroot/initrd
+(`/sdcard/Stryker` mountpoint, `strykershare` 9p tag, `/stryker-init`, `stryker.share=`,
+`stryker.rootless=1`, `/usr/local/lib/stryker/systemctl`, `/etc/stryker_profile.sh`) remain only
+as compatibility aliases until those binary assets are rebuilt from source. Legacy manifest keys
+used only by old upstream app versions still reference upstream releases. Per-change credits and
+commit references are in [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md).
 
 ## Brand artwork
 

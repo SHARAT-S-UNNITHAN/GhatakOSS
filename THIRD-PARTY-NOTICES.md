@@ -16,7 +16,7 @@ screen carries the runtime attribution list.
 | Component | Origin | License | Notes |
 |---|---|---|---|
 | Terminal emulator (`terminal/`) | [NeoTerm](https://github.com/NeoTerm/NeoTerm) (© imkiva) built on [Termux](https://termux.com) terminal-emulator (© 2016–2017 Fredrik Fornwall) | **GPL-3.0** | Strong-copyleft core; the reason the combined work is GPLv3. |
-| `NeoTermBridge/` | NeoTerm remote-execute bridge (© imkiva) | **GPL-3.0** | Package renamed `io.neoterm.bridge` → `com.stryker.terminal.bridge`. |
+| `NeoTermBridge/` | NeoTerm remote-execute bridge (© imkiva) | **GPL-3.0** | Package renamed `io.neoterm.bridge` → `com.ghatak.terminal.bridge`. |
 | `NeoLang/` | NeoLang config language (NeoTerm / Kiva) | **Apache-2.0** | Compatible one-way into GPLv3. |
 | `Xorg/` | [libsdl-android / XServer XSDL](https://sourceforge.net/projects/libsdl-android/) (© 2009–2014 Sergii Pylypenko) | **zlib** | `GLSurfaceView_SDL.java` © 2008 The Android Open Source Project — **Apache-2.0**. |
 | `chrome-tabs/` | [ChromeLikeTabSwitcher](https://github.com/michael-rapp/ChromeLikeTabSwitcher) (© 2016–2017 Michael Rapp) + android-util | **Apache-2.0** | |
@@ -36,16 +36,16 @@ their licenses in the in-app *About → Open-source licenses* screen.
 | `checker.py` | CVE-2022-27255 PoC — [infobyte/cve-2022-27255](https://github.com/infobyte/cve-2022-27255) (© Martin Tartarelli, Octavio Gianatiempo) | upstream PoC | Attribution preserved in file header. |
 | Fonts: `SourceCodePro.ttf`, `ZedMono*.ttf`, `UbuntuMono.ttf`, `eks_font.ttf` | Adobe Source Code Pro; be5invis Iosevka/Zed Mono; Canonical Ubuntu Mono; Google Noto | **OFL-1.1** / **UFL-1.0** | License texts retained; OFL Reserved Font Names respected. |
 
-## Guest-core payload (`assets/rootless/stryker-guest-core.tar.enc`)
+## Guest-core payload (`assets/rootless/ghatak-guest-core.tar.enc`)
 
 Unpacked into the Linux environment at first boot. Each tool runs as a separate program
-inside the guest and is aggregated with, not linked into, Stryker.
+inside the guest and is aggregated with, not linked into, GhatakOSS.
 
 | Path in tar | Origin | License |
 |---|---|---|
 | `CORE/SMB/mysmb.py`, `CORE/RDP/mysmb.py`, `exploits/mysmb.py` | derived from [impacket](https://github.com/fortra/impacket) (© SecureAuth / Fortra) | **Apache-2.0** |
 | `CORE/Cameradar/credentials.json`, `CORE/Cameradar/routes` | [Ullaakut/cameradar](https://github.com/Ullaakut/cameradar) RTSP route and credential dictionaries | **MIT** |
-| `CORE/PixieWps/pixie.py` | derived from OneShotPin 0.0.2 (© 2017 rofl0r, modified by drygdryg / kimocoder), with ideas from [OneShot-Extended](https://github.com/chkndrp/OneShot-Extended); substantially rewritten for Stryker | **GPL-3.0** |
+| `CORE/PixieWps/pixie.py` | derived from OneShotPin 0.0.2 (© 2017 rofl0r, modified by drygdryg / kimocoder), with ideas from [OneShot-Extended](https://github.com/chkndrp/OneShot-Extended); substantially rewritten | **GPL-3.0** |
 
 Corresponding source and the full license text of each are available from the upstream
 projects linked above and on request.

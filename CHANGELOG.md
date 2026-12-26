@@ -36,7 +36,32 @@ the upstream version they are based on plus a fork suffix (`<upstream>-ghatak.<n
 
 ---
 
-## [6.5.1-ghatak.1] — initial fork release (in preparation)
+## [6.5.1-ghatak.2] — 2026-12-26
+
+Based on StrykerOSS 6.5.1 (`06a8d4d` release build).
+
+### Changed
+- **Complete rename from Stryker to GhatakOSS**: home header ("GhatakOSS"), launch/splash
+  title, themes, colors, styles, resource IDs, Java/Kotlin packages (`com.stryker.*` →
+  `com.ghatak.*`), native JNI symbols, terminal shell (`ghatak-ch`), bundled scripts
+  (`ghatak-agentd`, `ghatak-ptyd`, `ghatak_profile.sh`) and guest-core bundle.
+- Host runtime paths moved to `/data/local/ghatakoss` and `/sdcard/GhatakOSS` with automatic
+  migration from the old `/data/local/stryker` and `/sdcard/Stryker` directories.
+- OTA manifest moved to `ghatak_manifest.json`; `stryker_manifest.json` kept in sync for
+  already-installed `6.5.1-ghatak.1` clients.
+- Signing Gradle properties renamed to `GHATAK_RELEASE_*`.
+
+### Kept for runtime compatibility
+- Guest-side names baked into the mirrored upstream rootfs/chroot/initrd remain as aliases
+  (`/sdcard/Stryker`, `strykershare` 9p tag, `/stryker-init`, `stryker.share=`,
+  `stryker.rootless=1`, `/usr/local/lib/stryker/systemctl`, `/etc/stryker_profile.sh`),
+  because rebuilding/mirroring those 600 MB+ binary assets is tracked separately.
+- Upstream copyright and "based on StrykerOSS by zalexdev" attribution remain in About,
+  `NOTICE.md`, `README.md`, `CHANGELOG.md`, `LICENSE` and `THIRD-PARTY-NOTICES.md`.
+
+---
+
+## [6.5.1-ghatak.1] — initial fork release (2026-12-23)
 
 Based on StrykerOSS 6.5.1 (upstream `main` @ `7590566`).
 
