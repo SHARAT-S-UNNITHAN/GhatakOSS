@@ -57,6 +57,12 @@ the upstream version they are based on plus a fork suffix (`<upstream>-ghatak.<n
   contributions document the new work and the scheduled release. Upstream GPL-3.0 attribution
   to StrykerOSS by zalexdev is unchanged.
 
+### Verified
+- GitHub Actions **Android CI** (run `51989580437`, `224c272`) and the **scheduled-release
+  dry-run** (run `51989606071`, `224c272`) both pass; the dry-run release APK is signed with the
+  existing GhatakOSS certificate (`5a307644…7634`) and `apksigner verify` succeeds, with publishing
+  skipped and both OTA manifests left on `6.5.1-ghatak.3` until 1 Jan 2027, 12:00 IST.
+
 ## [Unreleased]
 
 ### Added

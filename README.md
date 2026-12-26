@@ -67,6 +67,10 @@ plus a release timeline and an at-a-glance dashboard.
 > [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml)
 > (`cron: '30 6 1 1 *'` UTC = 12:00 IST, with an IST date guard). Until then, the live release
 > and both OTA manifests stay on [`v6.5.1-ghatak.3`](https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/tag/v6.5.1-ghatak.3).
+
+> **Pre-flight verified:** a manual dry-run (`workflow_dispatch`) on 26 Dec 2026 built, signed and
+> signature-verified the `6.5.1-ghatak.4` release APK successfully (run `51989606071`) without
+> publishing; OTA manifests were not changed.
 <!-- SCHEDULED_RELEASE_END -->
 
 **Concept G · Soft UI / Claymorphism** is the selected Material 3 direction, now built into the app:
