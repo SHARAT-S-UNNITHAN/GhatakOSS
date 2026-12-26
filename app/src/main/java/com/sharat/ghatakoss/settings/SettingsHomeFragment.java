@@ -51,6 +51,17 @@ public class SettingsHomeFragment extends Fragment {
     @SuppressLint("SetTextI18n")
     @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
+        View appearanceRow = view.findViewById(R.id.appearance_row);
+        TextView appearanceSummary = view.findViewById(R.id.appearance_summary);
+        if (appearanceSummary != null) {
+            appearanceSummary.setText(getString(R.string.appearance_subtitle) + " · "
+                    + com.sharat.ghatakoss.ui.GhatakThemeManager.selected(context).name);
+        }
+        if (appearanceRow != null) {
+            appearanceRow.setOnClickListener(v -> openSub(
+                    new com.sharat.ghatakoss.ui.AppearanceFragment(), "appearance"));
+        }
+
         SwitchMaterial saveAps = view.findViewById(R.id.save_aps);
         SwitchMaterial hide = view.findViewById(R.id.hide);
         SwitchMaterial autoScan = view.findViewById(R.id.autoscan_switch);

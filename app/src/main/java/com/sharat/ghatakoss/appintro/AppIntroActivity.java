@@ -94,6 +94,7 @@ public class AppIntroActivity extends FragmentActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        com.sharat.ghatakoss.ui.GhatakThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_app_intro);

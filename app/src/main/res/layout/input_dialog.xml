@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="20dp"
-    app:cardBackgroundColor="@color/light_contrast"
+    app:cardBackgroundColor="?attr/colorSurface"
     app:cardCornerRadius="22dp"
     app:cardElevation="0dp"
     app:strokeColor="@color/light_lite_contrast"
@@ -70,7 +70,7 @@
                 android:id="@+id/ok"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:backgroundTint="@color/ghatak_accent"
+                android:backgroundTint="?attr/colorPrimary"
                 android:text="@android:string/ok"
                 android:textColor="@color/light_contrast"
                 app:cornerRadius="14dp" />

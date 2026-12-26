@@ -103,7 +103,7 @@
             android:focusable="true"
             android:padding="8dp"
             android:src="@drawable/key"
-            app:tint="@color/ghatak_accent" />
+            app:tint="?attr/colorPrimary" />
 
         <ImageView
             android:id="@+id/hs_cancel"

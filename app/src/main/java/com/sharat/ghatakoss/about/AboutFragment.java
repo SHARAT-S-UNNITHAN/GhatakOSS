@@ -13,6 +13,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -48,6 +50,7 @@ public class AboutFragment extends Fragment {
         entranceTranslation = 36f * getResources().getDisplayMetrics().density;
 
         setupFeatureStack(view);
+        setupCreatorLinks(view);
 
         TextView version = view.findViewById(R.id.about_version);
         if (version != null) {
@@ -108,6 +111,38 @@ public class AboutFragment extends Fragment {
 
         stack.setContent(heroCard, features);
         stack.hintSwipe();
+    }
+
+    private void setupCreatorLinks(@NonNull View root) {
+        LinearLayout container = root.findViewById(R.id.about_creator_container);
+        if (container == null) return;
+        LayoutInflater inflater = LayoutInflater.from(root.getContext());
+        addCreatorCard(inflater, container, R.drawable.account,
+                getString(R.string.about_author_label), getString(R.string.about_author_desc),
+                com.sharat.ghatakoss.utils.Links.AUTHOR_GITHUB);
+        addCreatorCard(inflater, container, R.drawable.linkedin,
+                getString(R.string.about_linkedin_label), getString(R.string.about_linkedin_url),
+                com.sharat.ghatakoss.utils.Links.AUTHOR_LINKEDIN);
+        addCreatorCard(inflater, container, R.drawable.youtube,
+                getString(R.string.about_youtube_label), getString(R.string.about_youtube_url),
+                com.sharat.ghatakoss.utils.Links.AUTHOR_YOUTUBE);
+        addCreatorCard(inflater, container, R.drawable.instagram,
+                getString(R.string.about_instagram_label), getString(R.string.about_instagram_url),
+                com.sharat.ghatakoss.utils.Links.AUTHOR_INSTAGRAM);
+    }
+
+    private void addCreatorCard(@NonNull LayoutInflater inflater, @NonNull LinearLayout container,
+                                int iconRes, @NonNull String title, @NonNull String subtitle,
+                                @NonNull String url) {
+        View row = inflater.inflate(R.layout.view_creator_link_card, container, false);
+        android.widget.ImageView icon = row.findViewById(R.id.creator_icon);
+        if (icon != null) icon.setImageResource(iconRes);
+        TextView titleView = row.findViewById(R.id.creator_title);
+        if (titleView != null) titleView.setText(title);
+        TextView subtitleView = row.findViewById(R.id.creator_subtitle);
+        if (subtitleView != null) subtitleView.setText(subtitle);
+        row.setOnClickListener(v -> openUrl(url));
+        container.addView(row);
     }
 
     private void playEntranceAnimation(@NonNull View root) {

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Concept E — Console Ops</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; padding: 30px 20px 40px; font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #1d2a1f 0%, #0c110d 55%, #070906 100%); color: #dfe9df; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .page-head { text-align: center; }
+  .page-head h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: .2px; }
+  .page-head p { margin: 0; color: #96a898; font-size: 13px; }
+  .stage { display: flex; gap: 40px; justify-content: center; align-items: flex-start; }
+  .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .tag { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: #96a898; font-weight: 700; }
+  .phone { width: 382px; height: 806px; border-radius: 44px; padding: 10px; background: #141b15; box-shadow: 0 34px 70px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.08); }
+  .screen { width: 100%; height: 100%; border-radius: 34px; overflow: hidden; position: relative; display: flex; flex-direction: column; background: var(--surface); color: var(--on-surface); }
+  .light { --primary:#2f6b47; --on-primary:#ffffff; --primary-container:#b0f1c6; --on-primary-container:#00210f;
+    --secondary-container:#d4e8d5; --on-secondary-container:#0e1f12; --tertiary-container:#bfe9f8; --on-tertiary-container:#001f27;
+    --surface:#f7fbf5; --on-surface:#181d18; --on-surface-variant:#404940; --surface-low:#eff5ee; --surface-c:#eaf0e9; --surface-high:#e3eae2;
+    --inverse-surface:#2d322d; --inverse-on-surface:#eef2eb; --outline-variant:#c0c9be; --outline:#707970; --code-dim:#5f6d61; }
+  .dark { --primary:#96d4aa; --on-primary:#00391d; --primary-container:#175230; --on-primary-container:#b1f1c6;
+    --secondary-container:#374b3a; --on-secondary-container:#d4e8d5; --tertiary-container:#214b57; --on-tertiary-container:#bfe9f8;
+    --surface:#0e120e; --on-surface:#dfe4da; --on-surface-variant:#bfc9bd; --surface-low:#161b16; --surface-c:#1b211b; --surface-high:#252b25;
+    --inverse-surface:#dfe4da; --inverse-on-surface:#2d322d; --outline-variant:#404940; --outline:#8a9388; --code-dim:#7f8f82; }
+  .mono { font-family: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace; }
+  .statusbar { height: 34px; padding: 10px 24px 0; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 650; flex: 0 0 auto; }
+  .status-icons { display: flex; gap: 6px; align-items: center; }
+  .content { flex: 1 1 auto; padding: 4px 16px 0; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+  .topbar { display: flex; align-items: center; gap: 11px; padding: 4px 2px 0; }
+  .brand { width: 42px; height: 42px; border-radius: 14px; background: var(--primary-container); color: var(--on-primary-container); display: grid; place-items: center; flex: 0 0 auto; }
+  .topbar h2 { margin: 0; font-size: 22px; line-height: 27px; font-weight: 780; letter-spacing: -.2px; }
+  .topbar .path { font-size: 10.5px; color: var(--on-surface-variant); margin-top: 2px; }
+  .bell { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; background: var(--surface-c); display: grid; place-items: center; color: var(--on-surface-variant); }
+  .chips { display: flex; gap: 7px; }
+  .chip { height: 30px; padding: 0 11px; border-radius: 100px; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; background: var(--surface-c); color: var(--on-surface-variant); white-space: nowrap; }
+  .chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+  .chip.on { background: var(--secondary-container); color: var(--on-secondary-container); }
+  .ctx { display: flex; align-items: center; gap: 10px; padding: 1px 3px 0; }
+  .ctx h3 { margin: 0; font-size: 14px; font-weight: 740; }
+  .ctx span { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--primary); }
+  .cmd { background: var(--inverse-surface); color: var(--inverse-on-surface); border-radius: 20px; padding: 14px 15px; display: flex; align-items: center; gap: 10px; }
+  .cmd .prompt { color: var(--primary-container); font-size: 13px; font-weight: 700; }
+  .cmd .hint { font-size: 13px; opacity: .72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cmd .caret { width: 7px; height: 16px; background: var(--primary-container); animation: none; margin-left: 1px; border-radius: 1px; }
+  .cmd .mic { margin-left: auto; opacity: .7; flex: 0 0 auto; }
+  .term { background: var(--surface-low); border: 1px solid var(--outline-variant); border-radius: 18px; padding: 12px 13px; display: flex; flex-direction: column; gap: 6px; font-size: 10.5px; line-height: 1.55; }
+  .term .line { display: flex; gap: 7px; }
+  .term .line .tag { flex: 0 0 auto; font-size: 9px; font-weight: 800; letter-spacing: .5px; padding: 1px 6px; border-radius: 5px; background: var(--primary-container); color: var(--on-primary-container); height: 16px; line-height: 14px; margin-top: 1px; }
+  .term .line .tag.alt { background: var(--secondary-container); color: var(--on-secondary-container); }
+  .term .line .tag.dim { background: var(--surface-high); color: var(--on-surface-variant); }
+  .term .g { color: var(--primary); font-weight: 700; }
+  .term .d { color: var(--code-dim); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { border-radius: 18px; background: var(--surface-c); padding: 12px 13px; display: flex; flex-direction: column; gap: 8px; }
+  .tile .ic { width: 30px; height: 30px; border-radius: 10px; background: var(--secondary-container); color: var(--on-secondary-container); display: grid; place-items: center; }
+  .tile b { display: block; font-size: 13px; font-weight: 720; }
+  .tile span { display: block; font-size: 10.5px; color: var(--on-surface-variant); margin-top: 2px; }
+  .tile.primary { background: var(--primary-container); color: var(--on-primary-container); }
+  .tile.primary .ic { background: var(--primary); color: var(--on-primary); }
+  .tile.primary span { color: var(--on-primary-container); opacity: .75; }
+  .navbar { height: 74px; padding: 8px 10px 12px; background: var(--surface-c); display: flex; justify-content: space-around; align-items: center; flex: 0 0 auto; border-top: 1px solid var(--outline-variant); }
+  .nav { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 650; color: var(--on-surface-variant); width: 72px; }
+  .nav .pillnav { width: 56px; height: 30px; border-radius: 100px; display: grid; place-items: center; }
+  .nav.active { color: var(--on-surface); }
+  .nav.active .pillnav { background: var(--secondary-container); color: var(--on-secondary-container); }
+  .home-ind { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 104px; height: 4px; border-radius: 4px; background: var(--on-surface); opacity: .32; }
+</style>
+</head>
+<body>
+  <div class="page-head">
+    <h1>Concept E · Console Ops</h1>
+    <p>Monospace accents · command bar · live output terminal · status chips</p>
+  </div>
+  <div class="stage">
+    <div class="phone-wrap"><div class="tag">Light · Dynamic Green</div><div class="phone"><div class="slot light"></div></div></div>
+    <div class="phone-wrap"><div class="tag">Dark · Dynamic Green</div><div class="phone"><div class="slot dark"></div></div></div>
+  </div>
+
+<template id="screen">
+  <div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="status-icons">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h3v-6H2v6zm5 0h3V9H7v11zm5 0h3V4h-3v16zm5 0h3v-9h-3v9z"/></svg>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21l3.5-3.5a5 5 0 0 0-7 0L12 21zm0-5.5a9 9 0 0 1 6.4 2.7l1.4-1.4a11 11 0 0 0-15.6 0l1.4 1.4A9 9 0 0 1 12 15.5zm0-5a14 14 0 0 1 9.9 4.1l1.4-1.4a16 16 0 0 0-22.6 0l1.4 1.4A14 14 0 0 1 12 10.5z"/></svg>
+      <svg width="18" height="13" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="3" width="22" height="18" rx="4"/><rect x="5" y="6.5" width="15" height="11" rx="1.5" fill="currentColor" stroke="none"/><path d="M26.5 9.5v5" stroke-linecap="round"/></svg>
+    </span></div>
+    <div class="content">
+      <div class="topbar">
+        <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l8 3.2v5.6c0 5-3.4 8.6-8 10.2-4.6-1.6-8-5.2-8-10.2V5.7l8-3.2z"/><path d="M8.5 12l2.4 2.4 4.6-4.8" stroke-linecap="round"/></svg></div>
+        <div>
+          <h2>GhatakOSS</h2>
+          <div class="path mono">ghatak@android:~$ v6.5.1-ghatak.3</div>
+        </div>
+        <div class="bell"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></div>
+      </div>
+
+      <div class="chips">
+        <span class="chip on"><i></i>Rooted</span>
+        <span class="chip"><i></i>chroot</span>
+        <span class="chip"><i></i>rootless</span>
+        <span class="chip"><i></i>Wi-Fi</span>
+      </div>
+
+      <div class="ctx"><h3>Run a command</h3><span>History →</span></div>
+      <div class="cmd mono">
+        <span class="prompt">$</span>
+        <span class="hint">nmap -sV 10.10.10.5</span>
+        <span class="caret"></span>
+        <span class="mic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+      </div>
+
+      <div class="term mono">
+        <div class="line"><span class="tag">SCAN</span><span><span class="g">nmap</span> <span class="d">-sV 10.10.10.5</span></span></div>
+        <div class="line"><span class="tag alt">OK</span><span><span class="d">22/tcp open ssh · 80/tcp open http · 443/tcp open https</span></span></div>
+        <div class="line"><span class="tag dim">NEXT</span><span><span class="d">nuclei -u 10.10.10.5 -severity high,critical</span></span></div>
+        <div class="line"><span class="tag alt">UPD</span><span><span class="d">Auto-update on · checked 2 min ago</span></span></div>
+      </div>
+
+      <div class="grid">
+        <div class="tile primary">
+          <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></div>
+          <div><b>Terminal</b><span>Chroot shell</span></div>
+        </div>
+        <div class="tile">
+          <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5 12.5a10.5 10.5 0 0 1 14 0"/><path d="M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg></div>
+          <div><b>Wi-Fi scan</b><span>Monitor mode</span></div>
+        </div>
+        <div class="tile">
+          <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V7l8-4z"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+          <div><b>Metasploit</b><span>Console &amp; sessions</span></div>
+        </div>
+        <div class="tile">
+          <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div>
+          <div><b>Recon</b><span>Nmap · Nuclei</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="navbar">
+      <div class="nav active"><div class="pillnav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>Home</div>
+      <div class="nav"><div class="pillnav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>Tools</div>
+      <div class="nav"><div class="pillnav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg></div>Updates</div>
+      <div class="nav"><div class="pillnav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg></div>Settings</div>
+    </div>
+    <div class="home-ind"></div>
+  </div>
+</template>
+<script>
+  document.querySelectorAll('.slot').forEach(function (slot) {
+    var node = document.getElementById('screen').content.cloneNode(true);
+    node.querySelector('.screen').classList.add(slot.classList.contains('dark') ? 'dark' : 'light');
+    slot.replaceWith(node);
+  });
+</script>
+</body>
+</html>

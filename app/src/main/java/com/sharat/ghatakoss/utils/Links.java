@@ -9,6 +9,12 @@ public final class Links {
     /** Canonical GhatakOSS repository. */
     public static final String GITHUB = "https://github.com/SHARAT-S-UNNITHAN/GhatakOSS";
 
+    /** Creator / maintainer of GhatakOSS. */
+    public static final String AUTHOR_GITHUB = "https://github.com/SHARAT-S-UNNITHAN";
+    public static final String AUTHOR_LINKEDIN = "https://www.linkedin.com/in/sharat-s-unnithan-b363852a7";
+    public static final String AUTHOR_YOUTUBE = "https://www.youtube.com/@gamersharat";
+    public static final String AUTHOR_INSTAGRAM = "https://www.instagram.com/gamer_sharat_/";
+
     /** Project docs / README (shown as "Fork & docs"). */
     public static final String SITE = GITHUB + "#readme";
 

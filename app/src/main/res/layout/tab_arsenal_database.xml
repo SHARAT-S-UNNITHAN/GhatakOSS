@@ -14,7 +14,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="?attr/colorSurface"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
             app:strokeColor="@color/light_lite_contrast"
@@ -41,7 +41,7 @@
                     app:boxCornerRadiusTopStart="14dp"
                     app:endIconDrawable="@drawable/search"
                     app:endIconMode="custom"
-                    app:endIconTint="@color/ghatak_accent"
+                    app:endIconTint="?attr/colorPrimary"
                     >
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -62,7 +62,7 @@
                     android:layout_marginTop="8dp"
                     android:indeterminate="true"
                     android:visibility="gone"
-                    app:indicatorColor="@color/ghatak_accent"
+                    app:indicatorColor="?attr/colorPrimary"
                     app:trackCornerRadius="4dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -96,7 +96,7 @@
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:cardBackgroundColor="@color/light_contrast"
+                        app:cardBackgroundColor="?attr/colorSurface"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
                         app:strokeColor="@color/light_lite_contrast"
@@ -178,7 +178,7 @@
                         android:letterSpacing="0.08"
                         android:text="@string/arsenal_db_suggestions_title"
                         android:textAllCaps="true"
-                        android:textColor="@color/ghatak_accent"
+                        android:textColor="?attr/colorPrimary"
                         android:textSize="11sp"
                         android:textStyle="bold" />
 
@@ -193,7 +193,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="18dp"
-                        app:cardBackgroundColor="@color/light_contrast"
+                        app:cardBackgroundColor="?attr/colorSurface"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
                         app:strokeColor="@color/light_lite_contrast"
@@ -215,7 +215,7 @@
                                     android:layout_width="18dp"
                                     android:layout_height="18dp"
                                     android:src="@drawable/ic_outline_help"
-                                    app:tint="@color/ghatak_accent" />
+                                    app:tint="?attr/colorPrimary" />
 
                                 <com.google.android.material.textview.MaterialTextView
                                     android:layout_width="wrap_content"
@@ -255,7 +255,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
                         android:visibility="gone"
-                        app:cardBackgroundColor="@color/light_contrast"
+                        app:cardBackgroundColor="?attr/colorSurface"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
                         app:strokeColor="#FFB300"
@@ -304,7 +304,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/light_contrast"
+                app:cardBackgroundColor="?attr/colorSurface"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/light_lite_contrast"
@@ -379,7 +379,7 @@
                         android:layout_marginTop="14dp"
                         android:indeterminate="true"
                         android:visibility="gone"
-                        app:indicatorColor="@color/ghatak_accent"
+                        app:indicatorColor="?attr/colorPrimary"
                         app:trackCornerRadius="6dp" />
 
                     <com.google.android.material.textview.MaterialTextView

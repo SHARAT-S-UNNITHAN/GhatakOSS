@@ -11,6 +11,52 @@ the upstream version they are based on plus a fork suffix (`<upstream>-ghatak.<n
 > added** on top. A per-change contribution log with commit references lives in
 > [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md).
 
+## [6.5.1-ghatak.4] — scheduled for 2027-01-01 (1 Jan 2027, 12:00 IST)
+
+> Version bumped in `app/build.gradle` (`versionCode 6514`) and scheduled to be built, signed
+> and published automatically on **1 January 2027, 12:00 IST** by
+> `.github/workflows/release-scheduled.yml`. The live release and OTA manifests remain on
+> `6.5.1-ghatak.3` until the workflow publishes this version.
+
+### Added
+- **24 colour-palette themes (Concept G · Soft UI / Claymorphism)**: `Settings → Appearance & Soft UI
+  themes` opens a clay gallery with 24 palettes, each with dedicated light and dark Material 3 tonal
+  roles (primary/containers, secondary, tertiary, surfaces/containers, outlines, inverse, ripple):
+  Mint Clay (default), Peach Clay, Lavender Cloud, Sky Putty, Rose Quartz, Butter Cream, Sage Garden,
+  Coral Reef, Ocean Foam, Lilac Mist, Apricot Sand, Matcha Latte, Blueberry Milk, Strawberry Mochi,
+  Pistachio, Cotton Candy, Terracotta, Glacier, Honeycomb, Orchid, Sea Salt, Ember, Graphite,
+  Midnight Neon. Tapping a card applies the palette instantly across the app.
+- **Neon GhatakOSS Cyber Emblem**: new app icon set (adaptive foreground + deep-dark adaptive
+  background, round and legacy mipmaps at every density), Play Store icon, About hero, Welcome
+  slide, drawer header logo and a new toolbar brand mark.
+- **Creator credits in the app**: About gains a *Creator & maintainer* section with **Sharat S
+  Unnithan** and GitHub, LinkedIn, YouTube and Instagram cards; new `Links.AUTHOR_*` constants
+  and vector icons.
+- **`ui-designs/` archive**: all 10 reviewed Material 3 concepts (A–J) with HTML source,
+  full-resolution light + dark PNGs, a clickable `index.html` gallery, `selected-concept-g.png`
+  and a README documenting every direction.
+- **Scheduled release automation**: `.github/workflows/release-scheduled.yml` (cron `30 6 1 1 *`
+  UTC = 12:00 IST, 1 Jan 2027 date guard, workflow_dispatch dry-run), `scripts/publish_scheduled_release.py`
+  (creates release `v6.5.1-ghatak.4`, uploads `GhatakOSS-6.5.1-ghatak.4.apk`, updates both OTA
+  manifests byte-identically, README/CHANGELOG/history/contributions), and
+  `docs/release-notes-6.5.1-ghatak.4.md`.
+
+### Changed
+- **Soft UI / Claymorphism styling** applied in the real app: 24–28dp clay card radii, pill-shaped
+  hero/quick actions, tonal surface containers, floating navigation bar and dark/light surfaces
+  driven by palette roles.
+- `GhatakThemeManager.apply(this)` is called before `super.onCreate()` in all nine GhatakOSS
+  activities (including floating-dialog and immersive themes), so the chosen palette follows the
+  user everywhere and persists in `ghatak_ui` preferences.
+- 92 XML layouts plus `dash_hero_bg`, `dash_card_bg`, `settings_icon_bg`, `dash_count_bg`,
+  `settings_value_chip_bg`, `dash_social_bg` and `styles.xml` now resolve accents/surfaces through
+  Material 3 theme attributes (`?attr/colorPrimary`, `?attr/colorSurface*`,
+  `?attr/colorPrimaryContainer`, etc.) instead of hardcoded colours, so every palette recolours
+  the real UI.
+- Version bumped to `6.5.1-ghatak.4` (`versionCode 6514`); README, NOTICE, history and
+  contributions document the new work and the scheduled release. Upstream GPL-3.0 attribution
+  to StrykerOSS by zalexdev is unchanged.
+
 ## [Unreleased]
 
 ### Added

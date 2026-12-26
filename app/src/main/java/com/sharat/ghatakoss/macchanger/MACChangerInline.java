@@ -31,6 +31,7 @@ public class MACChangerInline extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        com.sharat.ghatakoss.ui.GhatakThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         setContentView(R.layout.activity_macchanger_inline);

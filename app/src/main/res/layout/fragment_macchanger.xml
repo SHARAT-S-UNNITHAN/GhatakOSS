@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_contrast"
+    android:background="?attr/colorSurface"
     android:scrollbars="none">
 
     <LinearLayout
@@ -38,7 +38,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="?attr/colorSurface"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
             app:strokeColor="@color/light_lite_contrast"
@@ -258,14 +258,14 @@
             android:letterSpacing="0.08"
             android:text="@string/mac_section_form"
             android:textAllCaps="true"
-            android:textColor="@color/ghatak_accent"
+            android:textColor="?attr/colorPrimary"
             android:textSize="11sp"
             android:textStyle="bold" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="?attr/colorSurface"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
             app:strokeColor="@color/light_lite_contrast"
@@ -288,7 +288,7 @@
                     app:boxCornerRadiusTopEnd="14dp"
                     app:boxCornerRadiusTopStart="14dp"
                     app:startIconDrawable="@drawable/ic_renew"
-                    app:startIconTint="@color/ghatak_accent">
+                    app:startIconTint="?attr/colorPrimary">
 
                     <AutoCompleteTextView
                         android:id="@+id/iface"
@@ -314,9 +314,9 @@
                     app:counterMaxLength="17"
                     app:endIconDrawable="@drawable/ic_generate"
                     app:endIconMode="custom"
-                    app:endIconTint="@color/ghatak_accent"
+                    app:endIconTint="?attr/colorPrimary"
                     app:startIconDrawable="@drawable/password"
-                    app:startIconTint="@color/ghatak_accent">
+                    app:startIconTint="?attr/colorPrimary">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/macaddress"
@@ -352,7 +352,7 @@
                             android:textSize="12sp"
                             app:chipIcon="@drawable/ic_generate"
                             app:chipIconSize="14dp"
-                            app:chipIconTint="@color/ghatak_accent" />
+                            app:chipIconTint="?attr/colorPrimary" />
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/chip_apple"
@@ -395,7 +395,7 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="14dp"
-            android:backgroundTint="@color/ghatak_accent"
+            android:backgroundTint="?attr/colorPrimary"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:text="@string/mac_btn_change"
@@ -419,7 +419,7 @@
             android:insetBottom="0dp"
             android:stateListAnimator="@null"
             android:text="@string/mac_btn_reset"
-            android:textColor="@color/ghatak_accent"
+            android:textColor="?attr/colorPrimary"
             android:textSize="14sp"
             app:cornerRadius="14dp"
             app:elevation="0dp"
@@ -427,7 +427,7 @@
             app:iconGravity="textStart"
             app:iconPadding="8dp"
             app:iconSize="18dp"
-            app:iconTint="@color/ghatak_accent"
+            app:iconTint="?attr/colorPrimary"
             app:rippleColor="#1A3949AB"
             app:strokeColor="@color/light_lite_contrast"
             app:strokeWidth="1dp" />

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Concept H — Glassmorphism Aurora</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { background: radial-gradient(circle at 20% 0%, #14301f 0%, #081109 55%, #050806 100%); color: #d9efe1; }
+  .phone { background: #0b130e; }
+  .screen { position: relative; isolation: isolate; }
+  .screen::before, .screen::after { content: ""; position: absolute; border-radius: 50%; filter: blur(58px); z-index: 0; pointer-events: none; }
+  .screen::before { width: 240px; height: 240px; top: -70px; right: -60px; }
+  .screen::after { width: 230px; height: 230px; bottom: 40px; left: -80px; }
+
+  .screen.light { --primary:#17643d; --on-primary:#ffffff; --primary-soft: rgba(28, 122, 76, .14);
+    --tertiary-soft: rgba(21, 116, 140, .14);
+    --surface:#eaf6ef; --on-surface:#0f2419; --on-surface-variant:#3d5a4b;
+    --glass: rgba(255, 255, 255, .52); --glass-border: rgba(255, 255, 255, .8); --glass-strong: rgba(255, 255, 255, .72);
+    --glass-shadow: 0 12px 34px rgba(20, 70, 45, .14);
+    --nav-bg: rgba(255, 255, 255, .4); --track: rgba(15, 36, 25, .14); }
+  .screen.light::before { background: #63d99b; opacity: .62; }
+  .screen.light::after { background: #5cc6e0; opacity: .55; }
+
+  .screen.dark { --primary:#8fe3b3; --on-primary:#00311a; --primary-soft: rgba(143, 227, 179, .14);
+    --tertiary-soft: rgba(140, 214, 235, .14);
+    --surface:#0a1410; --on-surface:#edf9f1; --on-surface-variant:#b6cfc0;
+    --glass: rgba(255, 255, 255, .075); --glass-border: rgba(255, 255, 255, .16); --glass-strong: rgba(255, 255, 255, .12);
+    --glass-shadow: 0 14px 34px rgba(0, 0, 0, .35);
+    --nav-bg: rgba(12, 26, 19, .42); --track: rgba(255, 255, 255, .16); }
+  .screen.dark::before { background: #1f9c62; opacity: .55; }
+  .screen.dark::after { background: #1d7d93; opacity: .5; }
+
+  .content { gap: 12px; padding: 4px 16px 0; }
+  .h-glass { background: var(--glass); border: 1px solid var(--glass-border); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-radius: 24px; box-shadow: var(--glass-shadow); }
+
+  .h-head { display: flex; align-items: center; gap: 11px; padding: 2px 2px 0; }
+  .h-logo { width: 42px; height: 42px; border-radius: 15px; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; box-shadow: 0 8px 22px rgba(23, 100, 61, .38); flex: 0 0 auto; }
+  .h-head h2 { margin: 0; font-size: 22px; line-height: 26px; font-weight: 780; letter-spacing: -.2px; }
+  .h-head p { margin: 2px 0 0; font-size: 11px; font-weight: 600; color: var(--on-surface-variant); }
+  .h-pill { margin-left: auto; padding: 8px 12px; border-radius: 100px; font-size: 11px; font-weight: 750; background: var(--glass); border: 1px solid var(--glass-border); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+
+  .h-hero { padding: 16px; display: flex; flex-direction: column; gap: 13px; }
+  .h-hero-top { display: flex; align-items: center; gap: 12px; }
+  .h-orb { width: 50px; height: 50px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #b8f5d0, #1f8a58 70%); color: #ffffff; display: grid; place-items: center; box-shadow: 0 0 0 6px var(--primary-soft); flex: 0 0 auto; }
+  .screen.dark .h-orb { color: #042416; }
+  .h-hero h3 { margin: 0; font-size: 18px; font-weight: 780; letter-spacing: -.2px; }
+  .h-hero .sub { margin-top: 3px; font-size: 11px; color: var(--on-surface-variant); line-height: 1.4; font-weight: 550; }
+  .h-live { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 100px; background: var(--primary); color: var(--on-primary); font-size: 9px; font-weight: 800; letter-spacing: .7px; align-self: flex-start; }
+  .h-live i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; display: block; }
+  .h-actions { display: flex; gap: 9px; }
+  .h-btn { flex: 1; height: 42px; border-radius: 21px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 12.5px; font-weight: 750; }
+  .h-btn.solid { background: var(--primary); color: var(--on-primary); box-shadow: 0 6px 18px rgba(23, 100, 61, .3); }
+  .h-btn.ghost { background: var(--glass-strong); border: 1px solid var(--glass-border); color: var(--on-surface); }
+
+  .h-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; }
+  .h-stat { padding: 11px 10px; border-radius: 20px; text-align: center; }
+  .h-stat b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.4px; }
+  .h-stat span { display: block; margin-top: 2px; font-size: 9.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--on-surface-variant); }
+
+  .h-list { padding: 6px 8px; display: flex; flex-direction: column; }
+  .h-item { display: flex; align-items: center; gap: 11px; padding: 9px 6px; }
+  .h-item + .h-item { border-top: 1px solid var(--glass-border); }
+  .h-item .ic { width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center; flex: 0 0 auto; }
+  .h-item .ic.g { background: var(--primary-soft); color: var(--primary); }
+  .h-item .ic.b { background: var(--tertiary-soft); color: var(--on-surface); }
+  .h-item h4 { margin: 0; font-size: 13px; font-weight: 730; }
+  .h-item p { margin: 2px 0 0; font-size: 10.5px; color: var(--on-surface-variant); font-weight: 550; }
+  .h-tag { margin-left: auto; font-size: 9px; font-weight: 800; letter-spacing: .6px; padding: 4px 9px; border-radius: 100px; background: var(--primary-soft); color: var(--on-surface); }
+  .h-chev { margin-left: 4px; color: var(--on-surface-variant); display: grid; }
+
+  .h-update { padding: 12px 14px; display: flex; align-items: center; gap: 11px; border-radius: 22px; }
+  .h-update .ic { width: 36px; height: 36px; border-radius: 12px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; flex: 0 0 auto; }
+  .h-update h4 { margin: 0; font-size: 12.5px; font-weight: 750; }
+  .h-update p { margin: 2px 0 0; font-size: 10px; color: var(--on-surface-variant); font-weight: 550; }
+  .h-switch { margin-left: auto; width: 44px; height: 24px; border-radius: 100px; background: var(--primary); position: relative; flex: 0 0 auto; }
+  .h-switch::after { content: ""; position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--on-primary); }
+
+  .navbar { background: var(--nav-bg); border-top: 1px solid var(--glass-border); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); }
+  .nav { color: var(--on-surface-variant); }
+  .nav.active { color: var(--on-surface); }
+  .nav.active .pillnav { background: var(--primary); color: var(--on-primary); box-shadow: 0 4px 14px rgba(23, 100, 61, .32); }
+  .home-ind { background: var(--on-surface); opacity: .4; }
+</style>
+</head>
+<body>
+  <div class="page-head">
+    <h1>Concept H · Glassmorphism Aurora</h1>
+    <p>Frosted glass cards over a living aurora gradient — blur, translucent borders, glowing accents</p>
+  </div>
+  <div class="stage">
+    <div class="phone-wrap"><div class="tag">Light · Frosted Aurora</div><div class="phone"><div class="slot light"></div></div></div>
+    <div class="phone-wrap"><div class="tag">Dark · Aurora Glass</div><div class="phone"><div class="slot dark"></div></div></div>
+  </div>
+
+<template id="screen">
+  <div class="content">
+    <div class="h-head">
+      <div class="h-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l8 3.2v5.6c0 5-3.4 8.6-8 10.2-4.6-1.6-8-5.2-8-10.2V5.7l8-3.2z"/><path d="M8.5 12l2.4 2.4 4.6-4.8" stroke-linecap="round"/></svg></div>
+      <div>
+        <h2>GhatakOSS</h2>
+        <p>pentest suite · arm64-v8a</p>
+      </div>
+      <div class="h-pill">v6.5.1-ghatak.3</div>
+    </div>
+
+    <div class="h-glass h-hero">
+      <div class="h-hero-top">
+        <div class="h-orb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M12 2.5l8 3.2v5.6c0 5-3.4 8.6-8 10.2-4.6-1.6-8-5.2-8-10.2V5.7l8-3.2z"/><path d="M8.5 12l2.4 2.4 4.6-4.8" stroke-linecap="round"/></svg></div>
+        <div>
+          <h3>Rooted chroot online</h3>
+          <div class="sub">Debian trixie · /data/local/ghatakoss</div>
+        </div>
+        <span class="h-live"><i></i>ONLINE</span>
+      </div>
+      <div class="h-actions">
+        <div class="h-btn solid"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg>Open terminal</div>
+        <div class="h-btn ghost"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Settings</div>
+      </div>
+    </div>
+
+    <div class="h-stats">
+      <div class="h-glass h-stat"><b>12</b><span>Wi-Fi nets</span></div>
+      <div class="h-glass h-stat"><b>0</b><span>Findings</span></div>
+      <div class="h-glass h-stat"><b>3</b><span>Saved</span></div>
+    </div>
+
+    <div class="h-glass h-list">
+      <div class="h-item">
+        <div class="ic b"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5 12.5a10.5 10.5 0 0 1 14 0"/><path d="M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg></div>
+        <div><h4>Wi-Fi scan</h4><p>External adapter · monitor mode</p></div>
+        <span class="h-tag">READY</span>
+        <span class="h-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </div>
+      <div class="h-item">
+        <div class="ic g"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V7l8-4z"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+        <div><h4>Metasploit</h4><p>Console, sessions &amp; payloads</p></div>
+        <span class="h-tag">IDLE</span>
+        <span class="h-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </div>
+    </div>
+
+    <div class="h-glass h-update">
+      <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg></div>
+      <div>
+        <h4>Automatic updates on</h4>
+        <p>Checks every 15 min · SHA-256 verified</p>
+      </div>
+      <div class="h-switch"></div>
+    </div>
+  </div>
+</template>
+<script src="shared.js"></script>
+</body>
+</html>

@@ -11,7 +11,7 @@
 
 ## What changed in this fork
 
-Included as of `6.5.1-ghatak.2` (2026-12-26), relative to upstream commit `7590566`:
+Included as of `6.5.1-ghatak.4` (scheduled for 2027-01-01), relative to upstream commit `7590566`:
 
 - Renamed the Android package / `applicationId` / namespace from `com.zalexdev.stryker` to
   `com.sharat.ghatakoss` (Java/Kotlin sources, resources, manifest, Gradle files, ProGuard rules,
@@ -29,6 +29,14 @@ Included as of `6.5.1-ghatak.2` (2026-12-26), relative to upstream commit `75905
 - Rewrote `README.md` for the fork and added `NOTICE.md`, `CHANGELOG.md`, `docs/FORK_PLAN.md`,
   `docs/CONTRIBUTIONS.md` and `docs/FEATURE_IDEAS.md`.
 
+- Added **Concept G · Soft UI / Claymorphism** (24 Material 3 colour-palette themes with light and
+  dark tonal roles, selectable under *Settings → Appearance & Soft UI themes*, plus theme-attribute
+  layouts/drawables), the **Neon GhatakOSS Cyber Emblem** icon/logo, creator credit cards for
+  **Sharat S Unnithan** in the About screen, and the `ui-designs/` archive of all 10 reviewed UI
+  concepts (A–J). Scheduled release automation lives in `.github/workflows/release-scheduled.yml`
+  and `scripts/publish_scheduled_release.py` (publishes `6.5.1-ghatak.4` on 2027-01-01, 12:00 IST);
+  see `CHANGELOG.md`, `history/` and `docs/CONTRIBUTIONS.md`.
+
 Upstream code, the GPL-3.0 `LICENSE`, and `THIRD-PARTY-NOTICES.md` are kept. Host runtime
 paths moved to `/data/local/ghatakoss` and `/sdcard/GhatakOSS` with automatic migration from the
 old paths. Guest-side names baked into the mirrored upstream rootfs/chroot/initrd
@@ -40,14 +48,22 @@ commit references are in [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md).
 
 ## Brand artwork
 
-- The **GhatakOSS logo / emblem artwork** (soldier with green visor, Indian flag patch, and the
-  "GhatakOSS — Pentest • Exploit • Secure — by Sharat S Unnithan — Open Source • For a Safer
-  Tomorrow" text) was created by **Sharat S Unnithan** in 2026 and is the fork's own brand work.
-- The full artwork ships unchanged as
-  `app/src/main/res/drawable-nodpi/ghatak_logo.png` and is shown on the Welcome slide and the
-  About hero card. The launcher icon (adaptive foreground `ic_ghatak_fg.png`, background
-  `ic_ghatak_bg.xml`, legacy `mipmap-*/appicon*.png`) is derived from the helmet/visor portion
-  of the same artwork; `ic_ghatak_mark.png` is a monochrome mark for the drawer header.
+- The **Neon GhatakOSS Cyber Emblem** (neon-green hooded figure with crown, map of India, `>_`
+  terminal prompt and "GhatakOSS by Sharat S Unnithan" wordmark) was created by
+  **Sharat S Unnithan** in 2026 and is the fork's own brand work. It replaced the earlier
+  GhatakOSS poster artwork for the `6.5.1-ghatak.4` release.
+- The emblem ships as the full poster
+  `app/src/main/res/drawable-nodpi/ghatak_logo.png` (Welcome slide, About hero card, drawer
+  header, toolbar mark, Appearance gallery) and as the launcher icon set: adaptive foreground
+  `ic_ghatak_fg.png` (all densities), dark `ic_ghatak_bg.xml`, legacy square/round
+  `mipmap-*/appicon*.png`, Play icon `appicon-playstore.png`, and `images/ghatak_logo.png` /
+  `images/neon_ghatak_emblem.png`. Source artwork: `ui-designs/` and `images/`.
+- **Creator credits**: GhatakOSS is created and maintained by **Sharat S Unnithan** —
+  [GitHub](https://github.com/SHARAT-S-UNNITHAN) ·
+  [LinkedIn](https://www.linkedin.com/in/sharat-s-unnithan-b363852a7) ·
+  [YouTube](https://www.youtube.com/@gamersharat) ·
+  [Instagram](https://www.instagram.com/gamer_sharat_/). The same links appear in the in-app
+  About screen.
 - Redistributors of modified builds must keep this attribution and may not present the artwork
   or the GhatakOSS name as their own.
 

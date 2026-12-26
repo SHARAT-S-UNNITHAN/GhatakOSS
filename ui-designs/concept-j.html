@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Concept J — Editorial Swiss (M3 Baseline)</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { background: linear-gradient(180deg, #e9e6dd 0%, #d9d6cb 100%); color: #171814; }
+  .phone { background: #dcd9ce; box-shadow: 0 36px 64px rgba(40, 38, 28, .32), inset 0 0 0 1px rgba(255, 255, 255, .6); }
+
+  .screen.light { --surface:#f7f5ef; --on-surface:#11120e; --on-surface-variant:#585a50; --surface-c:#efede5; --outline-variant:#c8c6ba; --accent:#1f6a44; --accent-soft:#e1ebe2; }
+  .screen.dark { --surface:#121310; --on-surface:#f2f0e8; --on-surface-variant:#adafa3; --surface-c:#1b1d18; --outline-variant:#34362f; --accent:#8fe3b3; --accent-soft:#1c2a20; }
+
+  .content { gap: 0; padding: 6px 20px 0; }
+  .j-meta { display: flex; justify-content: space-between; align-items: baseline; font-size: 9px; font-weight: 750; letter-spacing: 1.5px; text-transform: uppercase; color: var(--on-surface-variant); padding-bottom: 12px; }
+  .j-meta b { color: var(--on-surface); font-weight: 800; }
+  .j-mast { display: flex; align-items: center; gap: 8px; padding-bottom: 14px; }
+  .j-mark { width: 9px; height: 9px; background: var(--accent); }
+  .j-mast h2 { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 2.4px; text-transform: uppercase; }
+  .j-mast span { margin-left: auto; font-size: 10px; font-weight: 650; color: var(--on-surface-variant); letter-spacing: .4px; }
+
+  .j-hero { padding-bottom: 16px; }
+  .j-hero h1 { margin: 0; font-size: 46px; line-height: 46px; font-weight: 820; letter-spacing: -2.2px; }
+  .j-hero h1 em { font-style: normal; color: var(--accent); }
+  .j-hero p { margin: 10px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--on-surface-variant); max-width: 290px; font-weight: 500; }
+  .j-hero .j-kpis { display: flex; gap: 22px; margin-top: 14px; }
+  .j-kpis div { display: flex; flex-direction: column; gap: 2px; }
+  .j-kpis b { font-size: 15px; font-weight: 800; letter-spacing: -.2px; }
+  .j-kpis span { font-size: 8.5px; font-weight: 750; letter-spacing: 1.2px; text-transform: uppercase; color: var(--on-surface-variant); }
+
+  .j-rule { height: 1px; background: var(--outline-variant); }
+  .j-rule.ink { background: var(--on-surface); height: 1.5px; }
+
+  .j-index { padding: 10px 0 4px; }
+  .j-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--outline-variant); }
+  .j-row:last-child { border-bottom: none; }
+  .j-row .no { width: 22px; font-size: 10px; font-weight: 750; letter-spacing: .8px; color: var(--accent); flex: 0 0 auto; }
+  .j-row .txt { flex: 1; min-width: 0; }
+  .j-row h4 { margin: 0; font-size: 15.5px; font-weight: 740; letter-spacing: -.25px; }
+  .j-row p { margin: 2px 0 0; font-size: 10.5px; color: var(--on-surface-variant); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .j-row .tag { font-size: 8.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 3px 7px; flex: 0 0 auto; }
+  .j-row .arr { color: var(--on-surface-variant); flex: 0 0 auto; display: grid; }
+
+  .j-release { display: flex; align-items: flex-end; gap: 12px; padding: 13px 0 12px; }
+  .j-release .ver { font-size: 24px; font-weight: 820; letter-spacing: -1px; line-height: 26px; white-space: nowrap; }
+  .j-release .ver em { font-style: normal; color: var(--accent); font-weight: 750; }
+  .j-release .info { flex: 1; min-width: 0; font-size: 9.5px; line-height: 1.5; color: var(--on-surface-variant); font-weight: 600; letter-spacing: .2px; }
+  .j-release .info b { display: block; color: var(--on-surface); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; font-weight: 800; margin-bottom: 2px; }
+  .j-now { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; white-space: nowrap; flex: 0 0 auto; }
+
+  .j-foot { display: flex; justify-content: space-between; font-size: 8.5px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--on-surface-variant); padding-top: 9px; }
+
+  .navbar { height: 66px; background: var(--surface); border-top: 1px solid var(--outline-variant); padding: 6px 12px 10px; }
+  .nav { font-size: 8.5px; font-weight: 750; letter-spacing: 1.1px; text-transform: uppercase; color: var(--on-surface-variant); gap: 2px; }
+  .nav .pillnav { width: 40px; height: 30px; border-radius: 0; }
+  .nav.active { color: var(--on-surface); }
+  .nav.active .pillnav { background: transparent; color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+  .home-ind { background: var(--on-surface); opacity: .35; height: 4px; width: 96px; }
+</style>
+</head>
+<body>
+  <div class="page-head">
+    <h1>Concept J · Editorial Swiss</h1>
+    <p>M3 baseline typographic — oversized headline, hairline rules, numbered index, zero card clutter</p>
+  </div>
+  <div class="stage">
+    <div class="phone-wrap"><div class="tag">Light · Paper</div><div class="phone"><div class="slot light"></div></div></div>
+    <div class="phone-wrap"><div class="tag">Dark · Ink Paper</div><div class="phone"><div class="slot dark"></div></div></div>
+  </div>
+
+<template id="screen">
+  <div class="content">
+    <div class="j-meta"><span><b>GhatakOSS</b> — field toolkit</span><span>26 Dec 2026</span></div>
+    <div class="j-mast">
+      <span class="j-mark"></span>
+      <h2>Mobile pentest suite</h2>
+      <span>arm64-v8a</span>
+    </div>
+    <div class="j-rule ink"></div>
+
+    <div class="j-hero">
+      <h1>System<br><em>ready.</em></h1>
+      <p>Rooted chroot online on Debian trixie. Tools, updates and sessions are ready in your pocket.</p>
+      <div class="j-kpis">
+        <div><b>Rooted</b><span>Engine</span></div>
+        <div><b>62%</b><span>Storage</span></div>
+        <div><b>Auto</b><span>Updates</span></div>
+        <div><b>12</b><span>Wi-Fi nets</span></div>
+      </div>
+    </div>
+
+    <div class="j-rule"></div>
+    <div class="j-index">
+      <div class="j-row">
+        <span class="no">01</span>
+        <div class="txt"><h4>Terminal</h4><p>Chroot shell · root access</p></div>
+        <span class="tag">Root</span>
+        <span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="j-row">
+        <span class="no">02</span>
+        <div class="txt"><h4>Wi-Fi scan</h4><p>12 networks · monitor mode · wlan1</p></div>
+        <span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="j-row">
+        <span class="no">03</span>
+        <div class="txt"><h4>Metasploit</h4><p>Console, sessions &amp; payloads</p></div>
+        <span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="j-row">
+        <span class="no">04</span>
+        <div class="txt"><h4>Nmap</h4><p>Hosts, ports and service detection</p></div>
+        <span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </div>
+    <div class="j-rule"></div>
+
+    <div class="j-release">
+      <div class="ver">6.5.1<br><em>ghatak.3</em></div>
+      <div class="info"><b>Latest release</b>Automatic updates on<br>Checks every 15 min · silent with root</div>
+      <span class="j-now">Check now <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+    <div class="j-rule"></div>
+    <div class="j-foot"><span>GPL-3.0 · Fork of StrykerOSS</span><span>v6.5.1-ghatak.3</span></div>
+  </div>
+</template>
+<script src="shared.js"></script>
+</body>
+</html>

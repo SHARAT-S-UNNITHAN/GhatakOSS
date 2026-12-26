@@ -38,6 +38,7 @@ public class ScreenViewerActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
+        com.sharat.ghatakoss.ui.GhatakThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_screen_viewer);
 

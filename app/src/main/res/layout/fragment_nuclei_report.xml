@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_contrast"
+    android:background="?attr/colorSurface"
     android:fillViewport="true"
     android:scrollbars="none">
 
@@ -52,7 +52,7 @@
                 android:layout_height="40dp"
                 app:icon="@drawable/share"
                 app:iconSize="18dp"
-                app:iconTint="@color/ghatak_accent" />
+                app:iconTint="?attr/colorPrimary" />
         </LinearLayout>
 
         <LinearLayout
@@ -113,12 +113,12 @@
             android:textSize="12sp"
             app:icon="@drawable/terminal"
             app:iconSize="14dp"
-            app:iconTint="@color/ghatak_accent" />
+            app:iconTint="?attr/colorPrimary" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="?attr/colorSurface"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
             app:strokeColor="@color/light_lite_contrast"
@@ -169,7 +169,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="?attr/colorSurface"
             app:cardCornerRadius="14dp"
             app:cardElevation="0dp"
             app:strokeColor="@color/light_lite_contrast"

@@ -38,7 +38,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="?attr/colorSurface"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
             app:strokeColor="@color/light_lite_contrast"
@@ -57,7 +57,7 @@
                     android:background="@drawable/settings_icon_bg"
                     android:padding="10dp"
                     android:src="@drawable/ic_cpu"
-                    app:tint="@color/ghatak_accent" />
+                    app:tint="?attr/colorPrimary" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -95,7 +95,7 @@
             android:letterSpacing="0.08"
             android:text="@string/vm_section_resources"
             android:textAllCaps="true"
-            android:textColor="@color/ghatak_accent"
+            android:textColor="?attr/colorPrimary"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -103,7 +103,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="?attr/colorSurface"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
             app:strokeColor="@color/light_lite_contrast"
@@ -121,7 +121,7 @@
                     <ImageView
                         style="@style/VmRowIcon"
                         android:src="@drawable/storage"
-                        app:tint="@color/ghatak_accent" />
+                        app:tint="?attr/colorPrimary" />
 
                     <LinearLayout style="@style/VmRowText">
 
@@ -150,7 +150,7 @@
                     <ImageView
                         style="@style/VmRowIcon"
                         android:src="@drawable/devices"
-                        app:tint="@color/ghatak_accent" />
+                        app:tint="?attr/colorPrimary" />
 
                     <LinearLayout style="@style/VmRowText">
 
@@ -179,7 +179,7 @@
                     <ImageView
                         style="@style/VmRowIcon"
                         android:src="@drawable/ic_ram"
-                        app:tint="@color/ghatak_accent" />
+                        app:tint="?attr/colorPrimary" />
 
                     <LinearLayout style="@style/VmRowText">
 
@@ -218,7 +218,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="?attr/colorSurface"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
             app:strokeColor="@color/light_lite_contrast"
@@ -314,7 +314,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="?attr/colorSurface"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
             app:strokeColor="@color/light_lite_contrast"

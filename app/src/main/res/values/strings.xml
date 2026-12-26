@@ -1563,4 +1563,19 @@ manager</string>
     <string name="engine_uml_note">Needs arm64.</string>
     <string name="settings_promo_title">Occasional prompts</string>
     <string name="settings_promo_subtitle">The one-off GitHub and blog notes. Off means never.</string>
+
+    <!-- Concept G: Soft UI / Claymorphism themes -->
+    <string name="appearance_title">Appearance &amp; Soft UI themes</string>
+    <string name="appearance_subtitle">Concept G · Claymorphism · 24 palettes</string>
+
+    <!-- Creator credits -->
+    <string name="about_section_creator">Creator &amp; maintainer</string>
+    <string name="about_author_label">Sharat S Unnithan</string>
+    <string name="about_author_desc">Creator &amp; maintainer of GhatakOSS · Kerala, India</string>
+    <string name="about_linkedin_label">LinkedIn</string>
+    <string name="about_linkedin_url" translatable="false">linkedin.com/in/sharat-s-unnithan-b363852a7</string>
+    <string name="about_youtube_label">YouTube</string>
+    <string name="about_youtube_url" translatable="false">youtube.com/@gamersharat</string>
+    <string name="about_instagram_label">Instagram</string>
+    <string name="about_instagram_url" translatable="false">instagram.com/gamer_sharat_</string>
 </resources>

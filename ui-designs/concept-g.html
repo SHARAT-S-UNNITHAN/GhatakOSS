@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Concept G — Soft UI / Claymorphism</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { background: linear-gradient(160deg, #e7f2ea 0%, #c6decf 55%, #a9cbb8 100%); color: #1e2d24; }
+  .page-head p { opacity: .7; }
+  .phone { background: #d7e8dd; box-shadow: 0 36px 70px rgba(45, 80, 60, .38), inset 0 0 0 1px rgba(255, 255, 255, .55); }
+
+  .screen { --clay-out: 9px 9px 20px rgba(99, 128, 108, .26), -8px -8px 18px rgba(255, 255, 255, .92);
+    --clay-in: inset -4px -4px 9px rgba(255, 255, 255, .8), inset 4px 4px 9px rgba(99, 128, 108, .2);
+    --clay-sm: 4px 4px 10px rgba(99, 128, 108, .28), -3px -3px 8px rgba(255, 255, 255, .92);
+    --clay-xs: 2px 2px 6px rgba(99, 128, 108, .24), -2px -2px 5px rgba(255, 255, 255, .85); }
+  .screen.light { --primary:#2f6b47; --on-primary:#ffffff; --primary-container:#a9efc2; --on-primary-container:#06281a;
+    --secondary-container:#d3e9d6; --on-secondary-container:#16301f;
+    --tertiary-container:#c2e7f5; --on-tertiary-container:#0a2a33;
+    --surface:#e7f1e9; --on-surface:#18251d; --on-surface-variant:#4a5b4f; --clay:#edf5ef; --clay-deep:#dbe9df; --outline-variant:#c6d5ca; }
+  .screen.dark { --clay-out: 10px 10px 20px rgba(0, 0, 0, .52), -7px -7px 16px rgba(255, 255, 255, .05);
+    --clay-in: inset -4px -4px 9px rgba(255, 255, 255, .055), inset 4px 4px 9px rgba(0, 0, 0, .5);
+    --clay-sm: 5px 5px 10px rgba(0, 0, 0, .55), -3px -3px 8px rgba(255, 255, 255, .055);
+    --clay-xs: 2px 2px 6px rgba(0, 0, 0, .5), -2px -2px 5px rgba(255, 255, 255, .05);
+    --primary:#96d4aa; --on-primary:#00391d; --primary-container:#1c5a36; --on-primary-container:#c3f5d4;
+    --secondary-container:#33483a; --on-secondary-container:#d4e8d5;
+    --tertiary-container:#25515e; --on-tertiary-container:#c5ecf9;
+    --surface:#1a211c; --on-surface:#e0e8e1; --on-surface-variant:#b3c0b5; --clay:#222b25; --clay-deep:#171d19; --outline-variant:#3d4a40; }
+  .statusbar { color: var(--on-surface); }
+  .content { gap: 14px; padding: 6px 16px 0; }
+
+  .g-head { display: flex; align-items: center; gap: 12px; padding: 0 2px; }
+  .g-logo { width: 46px; height: 46px; border-radius: 17px; background: var(--primary-container); color: var(--on-primary-container); display: grid; place-items: center; box-shadow: var(--clay-sm); flex: 0 0 auto; }
+  .g-head h2 { margin: 0; font-size: 23px; line-height: 27px; font-weight: 800; letter-spacing: -.3px; }
+  .g-head p { margin: 2px 0 0; font-size: 11px; font-weight: 600; color: var(--on-surface-variant); }
+  .g-bell { margin-left: auto; width: 42px; height: 42px; border-radius: 50%; background: var(--clay); color: var(--on-surface-variant); display: grid; place-items: center; box-shadow: var(--clay-out); }
+
+  .g-hero { background: var(--clay); border-radius: 30px; padding: 16px; display: flex; align-items: center; gap: 13px; box-shadow: var(--clay-out); }
+  .g-badge { width: 58px; height: 58px; border-radius: 50%; background: var(--primary-container); color: var(--on-primary-container); display: grid; place-items: center; box-shadow: var(--clay-sm), inset 0 0 0 3px rgba(255, 255, 255, .28); flex: 0 0 auto; }
+  .g-hero h3 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.2px; }
+  .g-hero .sub { margin-top: 3px; font-size: 11px; color: var(--on-surface-variant); font-weight: 600; line-height: 1.4; }
+  .g-pill { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 9.5px; font-weight: 800; letter-spacing: .6px; padding: 4px 10px; border-radius: 100px; background: var(--primary); color: var(--on-primary); box-shadow: var(--clay-xs); }
+  .g-pill i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; display: block; }
+
+  .g-quick { display: flex; justify-content: space-between; padding: 2px 4px 0; }
+  .g-q { display: flex; flex-direction: column; align-items: center; gap: 7px; width: 96px; font-size: 10.5px; font-weight: 750; color: var(--on-surface-variant); }
+  .g-q .circle { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; box-shadow: var(--clay-out), inset 0 0 0 2px rgba(255,255,255,.14); }
+  .g-q .circle.a { background: var(--primary-container); color: var(--on-primary-container); }
+  .g-q .circle.b { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+  .g-q .circle.c { background: var(--secondary-container); color: var(--on-secondary-container); }
+
+  .g-card { background: var(--clay); border-radius: 28px; padding: 15px 16px; box-shadow: var(--clay-out); display: flex; align-items: center; gap: 12px; }
+  .g-card .ic { width: 42px; height: 42px; border-radius: 15px; background: var(--clay); color: var(--primary); display: grid; place-items: center; box-shadow: var(--clay-in); flex: 0 0 auto; }
+  .g-card h4 { margin: 0; font-size: 14px; font-weight: 800; }
+  .g-card p { margin: 2px 0 0; font-size: 10.5px; font-weight: 600; color: var(--on-surface-variant); }
+  .g-toggle { margin-left: auto; width: 56px; height: 32px; border-radius: 100px; background: var(--primary); position: relative; box-shadow: var(--clay-in); flex: 0 0 auto; }
+  .g-toggle::after { content: ""; position: absolute; width: 24px; height: 24px; border-radius: 50%; background: #f6fbf7; top: 4px; right: 4px; box-shadow: var(--clay-xs); }
+
+  .g-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+  .g-mini { background: var(--clay); border-radius: 26px; padding: 14px 15px; box-shadow: var(--clay-out); }
+  .g-mini .top { display: flex; align-items: center; gap: 8px; font-size: 9.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--on-surface-variant); }
+  .g-mini .top span { width: 26px; height: 26px; border-radius: 9px; display: grid; place-items: center; background: var(--clay); box-shadow: var(--clay-in); color: var(--primary); }
+  .g-mini b { display: block; margin-top: 9px; font-size: 21px; font-weight: 820; letter-spacing: -.4px; }
+  .g-mini small { display: block; margin-top: 2px; font-size: 10px; font-weight: 600; color: var(--on-surface-variant); }
+
+  .navbar { margin: 0 12px 18px; height: 64px; border: none; border-radius: 30px; background: var(--clay); box-shadow: var(--clay-out); padding: 6px 8px; }
+  .nav { font-weight: 750; font-size: 10px; }
+  .nav.active { color: var(--on-surface); }
+  .nav.active .pillnav { background: var(--primary-container); color: var(--on-primary-container); box-shadow: var(--clay-sm); }
+</style>
+</head>
+<body>
+  <div class="page-head">
+    <h1>Concept G · Soft UI / Claymorphism</h1>
+    <p>Pastel puffy surfaces — inflated pills, soft dual shadows, squishy 3D feel inside Material 3</p>
+  </div>
+  <div class="stage">
+    <div class="phone-wrap"><div class="tag">Light · Pastel Clay</div><div class="phone"><div class="slot light"></div></div></div>
+    <div class="phone-wrap"><div class="tag">Dark · Night Clay</div><div class="phone"><div class="slot dark"></div></div></div>
+  </div>
+
+<template id="screen">
+  <div class="content">
+    <div class="g-head">
+      <div class="g-logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l8 3.2v5.6c0 5-3.4 8.6-8 10.2-4.6-1.6-8-5.2-8-10.2V5.7l8-3.2z"/><path d="M8.5 12l2.4 2.4 4.6-4.8" stroke-linecap="round"/></svg></div>
+      <div>
+        <h2>GhatakOSS</h2>
+        <p>v6.5.1-ghatak.3 · ready when you are</p>
+      </div>
+      <div class="g-bell"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></div>
+    </div>
+
+    <div class="g-hero">
+      <div class="g-badge"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M12 2.5l8 3.2v5.6c0 5-3.4 8.6-8 10.2-4.6-1.6-8-5.2-8-10.2V5.7l8-3.2z"/><path d="M8.5 12l2.4 2.4 4.6-4.8" stroke-linecap="round"/></svg></div>
+      <div>
+        <h3>System ready</h3>
+        <div class="sub">Rooted chroot · Debian trixie<br>/data/local/ghatakoss</div>
+        <span class="g-pill"><i></i>ONLINE</span>
+      </div>
+    </div>
+
+    <div class="g-quick">
+      <div class="g-q">
+        <div class="circle a"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></div>
+        Terminal
+      </div>
+      <div class="g-q">
+        <div class="circle b"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5 12.5a10.5 10.5 0 0 1 14 0"/><path d="M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg></div>
+        Wi-Fi scan
+      </div>
+      <div class="g-q">
+        <div class="circle c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V7l8-4z"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+        Metasploit
+      </div>
+    </div>
+
+    <div class="g-card">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg></div>
+      <div>
+        <h4>Automatic updates</h4>
+        <p>Latest 6.5.1-ghatak.3 · silent with root</p>
+      </div>
+      <div class="g-toggle"></div>
+    </div>
+
+    <div class="g-row">
+      <div class="g-mini">
+        <div class="top"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 9h5M7 13h9"/></svg></span>Storage</div>
+        <b>62%</b>
+        <small>4.1 GB of 6.6 GB used</small>
+      </div>
+      <div class="g-mini">
+        <div class="top"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>Saved</div>
+        <b>3</b>
+        <small>handshakes · hashcat ready</small>
+      </div>
+    </div>
+
+    <div class="g-card" style="padding:13px 16px;border-radius:26px">
+      <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2 5 4-12 2 7h6"/></svg></div>
+      <div>
+        <h4 style="font-size:13px">Last scan · Nuclei</h4>
+        <p>0 new findings · 2 hosts · 9:12 IST</p>
+      </div>
+      <svg style="margin-left:auto;color:var(--on-surface-variant)" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </div>
+  </div>
+</template>
+<script src="shared.js"></script>
+</body>
+</html>

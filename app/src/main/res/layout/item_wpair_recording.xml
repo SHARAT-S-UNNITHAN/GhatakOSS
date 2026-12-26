@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
-    app:cardBackgroundColor="@color/light_contrast"
+    app:cardBackgroundColor="?attr/colorSurface"
     app:cardCornerRadius="16dp"
     app:cardElevation="0dp"
     app:strokeColor="@color/light_lite_contrast"
@@ -67,7 +67,7 @@
             android:layout_marginEnd="4dp"
             app:icon="@drawable/run"
             app:iconSize="16dp"
-            app:iconTint="@color/ghatak_accent"
+            app:iconTint="?attr/colorPrimary"
             app:strokeColor="@color/light_lite_contrast" />
 
         <com.google.android.material.button.MaterialButton

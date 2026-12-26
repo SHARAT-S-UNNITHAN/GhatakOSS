@@ -30,7 +30,7 @@
             app:iconGravity="textStart"
             app:iconPadding="0dp"
             app:iconSize="18dp"
-            app:iconTint="@color/ghatak_accent" />
+            app:iconTint="?attr/colorPrimary" />
 
         <LinearLayout
             android:layout_width="0dp"

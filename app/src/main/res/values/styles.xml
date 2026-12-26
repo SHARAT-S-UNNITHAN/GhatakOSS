@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Widget.Ghatak.CardView" parent="Widget.Material3.CardView.Filled">
-        <item name="android:backgroundTint">@color/dialog_background_color</item>
+        <item name="android:backgroundTint">?attr/colorSurfaceContainerHigh</item>
     </style>
 
     <style name="Widget.Ghatak.Button" parent="Widget.Material3.Button">
         <item name="android:fontFamily">@font/lato</item>
-        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textColor">?attr/colorOnPrimary</item>
     </style>
 
     <style name="Widget.Ghatak.TextView" parent="android:TextAppearance.Material.Widget.TextView">
@@ -14,7 +14,7 @@
     </style>
 
     <style name="Widget.Ghatak.CustomBottomSheetStyle" parent="Widget.Material3.BottomSheet.Modal">
-        <item name="backgroundTint">@color/light_contrast</item>
+        <item name="backgroundTint">?attr/colorSurfaceContainerLow</item>
         <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Ghatak.BottomSheet</item>
     </style>
 
@@ -42,14 +42,14 @@
 
     <style name="Widget.Ghatak.NavigationView" parent="Widget.Material3.NavigationView">
         <item name="enforceMaterialTheme">false</item>
-        <item name="android:background">@color/toolbar_darkness_color</item>
+        <item name="android:background">?attr/colorSurfaceContainer</item>
         <item name="itemIconTint">@color/menu_item</item>
         <item name="itemTextColor">@color/menu_item</item>
         <item name="itemShapeFillColor">@color/menu_item_shape</item>
     </style>
 
     <style name="Widget.Ghatak.AlertDialog" parent="@style/ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="android:background">@color/light_contrast</item>
+        <item name="android:background">?attr/colorSurfaceContainerHigh</item>
     </style>
 
     <style name="Widget.Ghatak.Switch" parent="Widget.Material3.CompoundButton.Switch">
@@ -58,7 +58,7 @@
 
     <style name="ThemeOverlay.App.Switch" parent="">
         <item name="colorOnSurface">#B51565C0</item>
-        <item name="colorSecondary">@color/ghatak_accent</item>
+        <item name="colorSecondary">?attr/colorPrimary</item>
     </style>
 
     <style name="ShapeAppearance.News.Image" parent="">

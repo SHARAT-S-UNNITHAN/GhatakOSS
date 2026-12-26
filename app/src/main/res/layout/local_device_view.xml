@@ -52,7 +52,7 @@
                         android:layout_marginEnd="-6dp"
                         android:layout_marginBottom="-4dp"
                         android:background="@drawable/circle"
-                        android:backgroundTint="@color/ghatak_accent"
+                        android:backgroundTint="?attr/colorPrimary"
                         android:gravity="center"
                         android:text="0"
                         android:textColor="@color/light_contrast"
@@ -133,7 +133,7 @@
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
                 app:iconSize="20dp"
-                app:iconTint="@color/ghatak_accent" />
+                app:iconTint="?attr/colorPrimary" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/image_dialog_2"
@@ -150,7 +150,7 @@
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
                 app:iconSize="20dp"
-                app:iconTint="@color/ghatak_accent" />
+                app:iconTint="?attr/colorPrimary" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/image_dialog_3"
@@ -167,7 +167,7 @@
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
                 app:iconSize="20dp"
-                app:iconTint="@color/ghatak_accent" />
+                app:iconTint="?attr/colorPrimary" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/image_dialog_4"
@@ -183,7 +183,7 @@
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
                 app:iconSize="20dp"
-                app:iconTint="@color/ghatak_accent" />
+                app:iconTint="?attr/colorPrimary" />
         </LinearLayout>
 
         <com.google.android.material.textview.MaterialTextView
@@ -202,7 +202,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="?attr/colorSurface"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
             app:strokeColor="@color/light_lite_contrast"
@@ -465,14 +465,14 @@
             android:letterSpacing="0.08"
             android:text="@string/local_section_actions"
             android:textAllCaps="true"
-            android:textColor="@color/ghatak_accent"
+            android:textColor="?attr/colorPrimary"
             android:textSize="12sp"
             android:textStyle="bold" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="?attr/colorSurface"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
             app:strokeColor="@color/light_lite_contrast"
@@ -504,7 +504,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="9dp"
                         android:src="@drawable/summarize"
-                        app:tint="@color/ghatak_accent" />
+                        app:tint="?attr/colorPrimary" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -744,7 +744,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="9dp"
                         android:src="@drawable/rocket_launch"
-                        app:tint="@color/ghatak_accent" />
+                        app:tint="?attr/colorPrimary" />
 
                     <LinearLayout
                         android:layout_width="0dp"

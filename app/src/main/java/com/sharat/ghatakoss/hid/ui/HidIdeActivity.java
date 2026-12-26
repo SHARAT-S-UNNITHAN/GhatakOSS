@@ -103,6 +103,7 @@ public class HidIdeActivity extends AppCompatActivity implements LiveSyntaxValid
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
+        com.sharat.ghatakoss.ui.GhatakThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
         Window w = getWindow();

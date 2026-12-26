@@ -109,6 +109,7 @@ public class MainActivity extends AppCompatActivity {
     @SuppressLint({"NonConstantResourceId", "UseCompatLoadingForDrawables", "SetTextI18n", "SdCardPath"})
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        com.sharat.ghatakoss.ui.GhatakThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         core = new Core(this);
         com.sharat.ghatakoss.logger.LogStore.from(getApplicationContext());
