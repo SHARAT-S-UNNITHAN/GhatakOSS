@@ -14,7 +14,6 @@
         <item name="colorOnTertiary">@color/p01_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p01_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p01_on_tertiary_container</item>
-        <item name="colorBackground">@color/p01_background</item>
         <item name="colorOnBackground">@color/p01_on_background</item>
         <item name="colorSurface">@color/p01_surface</item>
         <item name="colorOnSurface">@color/p01_on_surface</item>
@@ -56,7 +55,6 @@
         <item name="colorOnTertiary">@color/p02_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p02_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p02_on_tertiary_container</item>
-        <item name="colorBackground">@color/p02_background</item>
         <item name="colorOnBackground">@color/p02_on_background</item>
         <item name="colorSurface">@color/p02_surface</item>
         <item name="colorOnSurface">@color/p02_on_surface</item>
@@ -98,7 +96,6 @@
         <item name="colorOnTertiary">@color/p03_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p03_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p03_on_tertiary_container</item>
-        <item name="colorBackground">@color/p03_background</item>
         <item name="colorOnBackground">@color/p03_on_background</item>
         <item name="colorSurface">@color/p03_surface</item>
         <item name="colorOnSurface">@color/p03_on_surface</item>
@@ -140,7 +137,6 @@
         <item name="colorOnTertiary">@color/p04_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p04_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p04_on_tertiary_container</item>
-        <item name="colorBackground">@color/p04_background</item>
         <item name="colorOnBackground">@color/p04_on_background</item>
         <item name="colorSurface">@color/p04_surface</item>
         <item name="colorOnSurface">@color/p04_on_surface</item>
@@ -182,7 +178,6 @@
         <item name="colorOnTertiary">@color/p05_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p05_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p05_on_tertiary_container</item>
-        <item name="colorBackground">@color/p05_background</item>
         <item name="colorOnBackground">@color/p05_on_background</item>
         <item name="colorSurface">@color/p05_surface</item>
         <item name="colorOnSurface">@color/p05_on_surface</item>
@@ -224,7 +219,6 @@
         <item name="colorOnTertiary">@color/p06_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p06_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p06_on_tertiary_container</item>
-        <item name="colorBackground">@color/p06_background</item>
         <item name="colorOnBackground">@color/p06_on_background</item>
         <item name="colorSurface">@color/p06_surface</item>
         <item name="colorOnSurface">@color/p06_on_surface</item>
@@ -266,7 +260,6 @@
         <item name="colorOnTertiary">@color/p07_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p07_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p07_on_tertiary_container</item>
-        <item name="colorBackground">@color/p07_background</item>
         <item name="colorOnBackground">@color/p07_on_background</item>
         <item name="colorSurface">@color/p07_surface</item>
         <item name="colorOnSurface">@color/p07_on_surface</item>
@@ -308,7 +301,6 @@
         <item name="colorOnTertiary">@color/p08_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p08_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p08_on_tertiary_container</item>
-        <item name="colorBackground">@color/p08_background</item>
         <item name="colorOnBackground">@color/p08_on_background</item>
         <item name="colorSurface">@color/p08_surface</item>
         <item name="colorOnSurface">@color/p08_on_surface</item>
@@ -350,7 +342,6 @@
         <item name="colorOnTertiary">@color/p09_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p09_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p09_on_tertiary_container</item>
-        <item name="colorBackground">@color/p09_background</item>
         <item name="colorOnBackground">@color/p09_on_background</item>
         <item name="colorSurface">@color/p09_surface</item>
         <item name="colorOnSurface">@color/p09_on_surface</item>
@@ -392,7 +383,6 @@
         <item name="colorOnTertiary">@color/p10_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p10_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p10_on_tertiary_container</item>
-        <item name="colorBackground">@color/p10_background</item>
         <item name="colorOnBackground">@color/p10_on_background</item>
         <item name="colorSurface">@color/p10_surface</item>
         <item name="colorOnSurface">@color/p10_on_surface</item>
@@ -434,7 +424,6 @@
         <item name="colorOnTertiary">@color/p11_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p11_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p11_on_tertiary_container</item>
-        <item name="colorBackground">@color/p11_background</item>
         <item name="colorOnBackground">@color/p11_on_background</item>
         <item name="colorSurface">@color/p11_surface</item>
         <item name="colorOnSurface">@color/p11_on_surface</item>
@@ -476,7 +465,6 @@
         <item name="colorOnTertiary">@color/p12_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p12_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p12_on_tertiary_container</item>
-        <item name="colorBackground">@color/p12_background</item>
         <item name="colorOnBackground">@color/p12_on_background</item>
         <item name="colorSurface">@color/p12_surface</item>
         <item name="colorOnSurface">@color/p12_on_surface</item>
@@ -518,7 +506,6 @@
         <item name="colorOnTertiary">@color/p13_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p13_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p13_on_tertiary_container</item>
-        <item name="colorBackground">@color/p13_background</item>
         <item name="colorOnBackground">@color/p13_on_background</item>
         <item name="colorSurface">@color/p13_surface</item>
         <item name="colorOnSurface">@color/p13_on_surface</item>
@@ -560,7 +547,6 @@
         <item name="colorOnTertiary">@color/p14_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p14_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p14_on_tertiary_container</item>
-        <item name="colorBackground">@color/p14_background</item>
         <item name="colorOnBackground">@color/p14_on_background</item>
         <item name="colorSurface">@color/p14_surface</item>
         <item name="colorOnSurface">@color/p14_on_surface</item>
@@ -602,7 +588,6 @@
         <item name="colorOnTertiary">@color/p15_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p15_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p15_on_tertiary_container</item>
-        <item name="colorBackground">@color/p15_background</item>
         <item name="colorOnBackground">@color/p15_on_background</item>
         <item name="colorSurface">@color/p15_surface</item>
         <item name="colorOnSurface">@color/p15_on_surface</item>
@@ -644,7 +629,6 @@
         <item name="colorOnTertiary">@color/p16_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p16_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p16_on_tertiary_container</item>
-        <item name="colorBackground">@color/p16_background</item>
         <item name="colorOnBackground">@color/p16_on_background</item>
         <item name="colorSurface">@color/p16_surface</item>
         <item name="colorOnSurface">@color/p16_on_surface</item>
@@ -686,7 +670,6 @@
         <item name="colorOnTertiary">@color/p17_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p17_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p17_on_tertiary_container</item>
-        <item name="colorBackground">@color/p17_background</item>
         <item name="colorOnBackground">@color/p17_on_background</item>
         <item name="colorSurface">@color/p17_surface</item>
         <item name="colorOnSurface">@color/p17_on_surface</item>
@@ -728,7 +711,6 @@
         <item name="colorOnTertiary">@color/p18_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p18_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p18_on_tertiary_container</item>
-        <item name="colorBackground">@color/p18_background</item>
         <item name="colorOnBackground">@color/p18_on_background</item>
         <item name="colorSurface">@color/p18_surface</item>
         <item name="colorOnSurface">@color/p18_on_surface</item>
@@ -770,7 +752,6 @@
         <item name="colorOnTertiary">@color/p19_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p19_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p19_on_tertiary_container</item>
-        <item name="colorBackground">@color/p19_background</item>
         <item name="colorOnBackground">@color/p19_on_background</item>
         <item name="colorSurface">@color/p19_surface</item>
         <item name="colorOnSurface">@color/p19_on_surface</item>
@@ -812,7 +793,6 @@
         <item name="colorOnTertiary">@color/p20_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p20_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p20_on_tertiary_container</item>
-        <item name="colorBackground">@color/p20_background</item>
         <item name="colorOnBackground">@color/p20_on_background</item>
         <item name="colorSurface">@color/p20_surface</item>
         <item name="colorOnSurface">@color/p20_on_surface</item>
@@ -854,7 +834,6 @@
         <item name="colorOnTertiary">@color/p21_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p21_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p21_on_tertiary_container</item>
-        <item name="colorBackground">@color/p21_background</item>
         <item name="colorOnBackground">@color/p21_on_background</item>
         <item name="colorSurface">@color/p21_surface</item>
         <item name="colorOnSurface">@color/p21_on_surface</item>
@@ -896,7 +875,6 @@
         <item name="colorOnTertiary">@color/p22_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p22_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p22_on_tertiary_container</item>
-        <item name="colorBackground">@color/p22_background</item>
         <item name="colorOnBackground">@color/p22_on_background</item>
         <item name="colorSurface">@color/p22_surface</item>
         <item name="colorOnSurface">@color/p22_on_surface</item>
@@ -938,7 +916,6 @@
         <item name="colorOnTertiary">@color/p23_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p23_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p23_on_tertiary_container</item>
-        <item name="colorBackground">@color/p23_background</item>
         <item name="colorOnBackground">@color/p23_on_background</item>
         <item name="colorSurface">@color/p23_surface</item>
         <item name="colorOnSurface">@color/p23_on_surface</item>
@@ -980,7 +957,6 @@
         <item name="colorOnTertiary">@color/p24_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p24_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p24_on_tertiary_container</item>
-        <item name="colorBackground">@color/p24_background</item>
         <item name="colorOnBackground">@color/p24_on_background</item>
         <item name="colorSurface">@color/p24_surface</item>
         <item name="colorOnSurface">@color/p24_on_surface</item>
@@ -1023,7 +999,6 @@
         <item name="colorOnTertiary">@color/p01_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p01_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p01_on_tertiary_container</item>
-        <item name="colorBackground">@color/p01_background</item>
         <item name="colorOnBackground">@color/p01_on_background</item>
         <item name="colorSurface">@color/p01_surface</item>
         <item name="colorOnSurface">@color/p01_on_surface</item>
@@ -1065,7 +1040,6 @@
         <item name="colorOnTertiary">@color/p02_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p02_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p02_on_tertiary_container</item>
-        <item name="colorBackground">@color/p02_background</item>
         <item name="colorOnBackground">@color/p02_on_background</item>
         <item name="colorSurface">@color/p02_surface</item>
         <item name="colorOnSurface">@color/p02_on_surface</item>
@@ -1107,7 +1081,6 @@
         <item name="colorOnTertiary">@color/p03_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p03_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p03_on_tertiary_container</item>
-        <item name="colorBackground">@color/p03_background</item>
         <item name="colorOnBackground">@color/p03_on_background</item>
         <item name="colorSurface">@color/p03_surface</item>
         <item name="colorOnSurface">@color/p03_on_surface</item>
@@ -1149,7 +1122,6 @@
         <item name="colorOnTertiary">@color/p04_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p04_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p04_on_tertiary_container</item>
-        <item name="colorBackground">@color/p04_background</item>
         <item name="colorOnBackground">@color/p04_on_background</item>
         <item name="colorSurface">@color/p04_surface</item>
         <item name="colorOnSurface">@color/p04_on_surface</item>
@@ -1191,7 +1163,6 @@
         <item name="colorOnTertiary">@color/p05_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p05_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p05_on_tertiary_container</item>
-        <item name="colorBackground">@color/p05_background</item>
         <item name="colorOnBackground">@color/p05_on_background</item>
         <item name="colorSurface">@color/p05_surface</item>
         <item name="colorOnSurface">@color/p05_on_surface</item>
@@ -1233,7 +1204,6 @@
         <item name="colorOnTertiary">@color/p06_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p06_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p06_on_tertiary_container</item>
-        <item name="colorBackground">@color/p06_background</item>
         <item name="colorOnBackground">@color/p06_on_background</item>
         <item name="colorSurface">@color/p06_surface</item>
         <item name="colorOnSurface">@color/p06_on_surface</item>
@@ -1275,7 +1245,6 @@
         <item name="colorOnTertiary">@color/p07_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p07_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p07_on_tertiary_container</item>
-        <item name="colorBackground">@color/p07_background</item>
         <item name="colorOnBackground">@color/p07_on_background</item>
         <item name="colorSurface">@color/p07_surface</item>
         <item name="colorOnSurface">@color/p07_on_surface</item>
@@ -1317,7 +1286,6 @@
         <item name="colorOnTertiary">@color/p08_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p08_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p08_on_tertiary_container</item>
-        <item name="colorBackground">@color/p08_background</item>
         <item name="colorOnBackground">@color/p08_on_background</item>
         <item name="colorSurface">@color/p08_surface</item>
         <item name="colorOnSurface">@color/p08_on_surface</item>
@@ -1359,7 +1327,6 @@
         <item name="colorOnTertiary">@color/p09_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p09_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p09_on_tertiary_container</item>
-        <item name="colorBackground">@color/p09_background</item>
         <item name="colorOnBackground">@color/p09_on_background</item>
         <item name="colorSurface">@color/p09_surface</item>
         <item name="colorOnSurface">@color/p09_on_surface</item>
@@ -1401,7 +1368,6 @@
         <item name="colorOnTertiary">@color/p10_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p10_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p10_on_tertiary_container</item>
-        <item name="colorBackground">@color/p10_background</item>
         <item name="colorOnBackground">@color/p10_on_background</item>
         <item name="colorSurface">@color/p10_surface</item>
         <item name="colorOnSurface">@color/p10_on_surface</item>
@@ -1443,7 +1409,6 @@
         <item name="colorOnTertiary">@color/p11_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p11_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p11_on_tertiary_container</item>
-        <item name="colorBackground">@color/p11_background</item>
         <item name="colorOnBackground">@color/p11_on_background</item>
         <item name="colorSurface">@color/p11_surface</item>
         <item name="colorOnSurface">@color/p11_on_surface</item>
@@ -1485,7 +1450,6 @@
         <item name="colorOnTertiary">@color/p12_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p12_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p12_on_tertiary_container</item>
-        <item name="colorBackground">@color/p12_background</item>
         <item name="colorOnBackground">@color/p12_on_background</item>
         <item name="colorSurface">@color/p12_surface</item>
         <item name="colorOnSurface">@color/p12_on_surface</item>
@@ -1527,7 +1491,6 @@
         <item name="colorOnTertiary">@color/p13_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p13_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p13_on_tertiary_container</item>
-        <item name="colorBackground">@color/p13_background</item>
         <item name="colorOnBackground">@color/p13_on_background</item>
         <item name="colorSurface">@color/p13_surface</item>
         <item name="colorOnSurface">@color/p13_on_surface</item>
@@ -1569,7 +1532,6 @@
         <item name="colorOnTertiary">@color/p14_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p14_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p14_on_tertiary_container</item>
-        <item name="colorBackground">@color/p14_background</item>
         <item name="colorOnBackground">@color/p14_on_background</item>
         <item name="colorSurface">@color/p14_surface</item>
         <item name="colorOnSurface">@color/p14_on_surface</item>
@@ -1611,7 +1573,6 @@
         <item name="colorOnTertiary">@color/p15_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p15_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p15_on_tertiary_container</item>
-        <item name="colorBackground">@color/p15_background</item>
         <item name="colorOnBackground">@color/p15_on_background</item>
         <item name="colorSurface">@color/p15_surface</item>
         <item name="colorOnSurface">@color/p15_on_surface</item>
@@ -1653,7 +1614,6 @@
         <item name="colorOnTertiary">@color/p16_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p16_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p16_on_tertiary_container</item>
-        <item name="colorBackground">@color/p16_background</item>
         <item name="colorOnBackground">@color/p16_on_background</item>
         <item name="colorSurface">@color/p16_surface</item>
         <item name="colorOnSurface">@color/p16_on_surface</item>
@@ -1695,7 +1655,6 @@
         <item name="colorOnTertiary">@color/p17_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p17_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p17_on_tertiary_container</item>
-        <item name="colorBackground">@color/p17_background</item>
         <item name="colorOnBackground">@color/p17_on_background</item>
         <item name="colorSurface">@color/p17_surface</item>
         <item name="colorOnSurface">@color/p17_on_surface</item>
@@ -1737,7 +1696,6 @@
         <item name="colorOnTertiary">@color/p18_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p18_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p18_on_tertiary_container</item>
-        <item name="colorBackground">@color/p18_background</item>
         <item name="colorOnBackground">@color/p18_on_background</item>
         <item name="colorSurface">@color/p18_surface</item>
         <item name="colorOnSurface">@color/p18_on_surface</item>
@@ -1779,7 +1737,6 @@
         <item name="colorOnTertiary">@color/p19_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p19_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p19_on_tertiary_container</item>
-        <item name="colorBackground">@color/p19_background</item>
         <item name="colorOnBackground">@color/p19_on_background</item>
         <item name="colorSurface">@color/p19_surface</item>
         <item name="colorOnSurface">@color/p19_on_surface</item>
@@ -1821,7 +1778,6 @@
         <item name="colorOnTertiary">@color/p20_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p20_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p20_on_tertiary_container</item>
-        <item name="colorBackground">@color/p20_background</item>
         <item name="colorOnBackground">@color/p20_on_background</item>
         <item name="colorSurface">@color/p20_surface</item>
         <item name="colorOnSurface">@color/p20_on_surface</item>
@@ -1863,7 +1819,6 @@
         <item name="colorOnTertiary">@color/p21_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p21_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p21_on_tertiary_container</item>
-        <item name="colorBackground">@color/p21_background</item>
         <item name="colorOnBackground">@color/p21_on_background</item>
         <item name="colorSurface">@color/p21_surface</item>
         <item name="colorOnSurface">@color/p21_on_surface</item>
@@ -1905,7 +1860,6 @@
         <item name="colorOnTertiary">@color/p22_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p22_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p22_on_tertiary_container</item>
-        <item name="colorBackground">@color/p22_background</item>
         <item name="colorOnBackground">@color/p22_on_background</item>
         <item name="colorSurface">@color/p22_surface</item>
         <item name="colorOnSurface">@color/p22_on_surface</item>
@@ -1947,7 +1901,6 @@
         <item name="colorOnTertiary">@color/p23_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p23_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p23_on_tertiary_container</item>
-        <item name="colorBackground">@color/p23_background</item>
         <item name="colorOnBackground">@color/p23_on_background</item>
         <item name="colorSurface">@color/p23_surface</item>
         <item name="colorOnSurface">@color/p23_on_surface</item>
@@ -1989,7 +1942,6 @@
         <item name="colorOnTertiary">@color/p24_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/p24_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/p24_on_tertiary_container</item>
-        <item name="colorBackground">@color/p24_background</item>
         <item name="colorOnBackground">@color/p24_on_background</item>
         <item name="colorSurface">@color/p24_surface</item>
         <item name="colorOnSurface">@color/p24_on_surface</item>
