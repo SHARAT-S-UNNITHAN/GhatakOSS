@@ -253,7 +253,7 @@
                 android:layout_weight="1"
                 android:backgroundTint="?attr/colorPrimary"
                 android:text="@string/arsenal_db_save_file"
-                android:textColor="@android:color/white"
+                android:textColor="?attr/colorOnPrimary"
                 app:cornerRadius="14dp"
                 app:icon="@drawable/save"
                 app:iconTint="@android:color/white" />

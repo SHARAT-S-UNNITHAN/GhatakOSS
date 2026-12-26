@@ -154,7 +154,7 @@
                 android:layout_weight="1"
                 android:backgroundTint="?attr/colorPrimary"
                 android:text="@string/arsenal_run_launch"
-                android:textColor="@android:color/white"
+                android:textColor="?attr/colorOnPrimary"
                 app:cornerRadius="14dp"
                 app:icon="@drawable/rocket_launch"
                 app:iconTint="@android:color/white" />

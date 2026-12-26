@@ -72,7 +72,7 @@
                 android:layout_height="wrap_content"
                 android:backgroundTint="?attr/colorPrimary"
                 android:text="@android:string/ok"
-                android:textColor="@color/light_contrast"
+                android:textColor="?attr/colorOnPrimary"
                 app:cornerRadius="14dp" />
         </LinearLayout>
     </LinearLayout>

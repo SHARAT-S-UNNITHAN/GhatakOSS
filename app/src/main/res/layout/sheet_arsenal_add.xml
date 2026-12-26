@@ -236,7 +236,7 @@
                 android:layout_height="wrap_content"
                 android:backgroundTint="?attr/colorPrimary"
                 android:text="@string/save"
-                android:textColor="@android:color/white"
+                android:textColor="?attr/colorOnPrimary"
                 app:cornerRadius="14dp"
                 app:icon="@drawable/save"
                 app:iconTint="@android:color/white" />

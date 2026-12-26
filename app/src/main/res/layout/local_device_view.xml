@@ -55,7 +55,7 @@
                         android:backgroundTint="?attr/colorPrimary"
                         android:gravity="center"
                         android:text="0"
-                        android:textColor="@color/light_contrast"
+                        android:textColor="?attr/colorOnPrimary"
                         android:textSize="11sp"
                         android:textStyle="bold" />
                 </FrameLayout>

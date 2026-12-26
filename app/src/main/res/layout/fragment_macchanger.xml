@@ -399,7 +399,7 @@
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:text="@string/mac_btn_change"
-            android:textColor="@color/light_contrast"
+            android:textColor="?attr/colorOnPrimary"
             android:textSize="14sp"
             app:cornerRadius="14dp"
             app:icon="@drawable/done"

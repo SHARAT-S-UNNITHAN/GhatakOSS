@@ -74,7 +74,7 @@
         android:layout_marginBottom="14dp"
         android:backgroundTint="?attr/colorPrimary"
         android:text="@string/cmd_add_device"
-        android:textColor="@color/light_contrast"
+        android:textColor="?attr/colorOnPrimary"
         android:textSize="14sp"
         app:cornerRadius="18dp"
         app:icon="@drawable/usb"

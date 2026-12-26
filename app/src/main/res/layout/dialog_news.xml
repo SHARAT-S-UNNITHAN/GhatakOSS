@@ -106,7 +106,7 @@
                         android:backgroundTint="?attr/colorPrimary"
                         android:gravity="center"
                         android:text="Button 1"
-                        android:textColor="@color/light_contrast"
+                        android:textColor="?attr/colorOnPrimary"
                         android:visibility="gone"
                         app:cornerRadius="14dp" />
                 </LinearLayout>

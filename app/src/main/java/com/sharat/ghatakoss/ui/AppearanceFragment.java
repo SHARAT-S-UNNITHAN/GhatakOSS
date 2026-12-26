@@ -114,7 +114,7 @@ public class AppearanceFragment extends Fragment {
         TextView sub = new TextView(ctx);
         sub.setText("Concept G · Claymorphism · " + GhatakThemeManager.PALETTES.length + " palettes");
         sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-        sub.setTextColor(themeColor(ctx, com.google.android.material.R.attr.colorPrimary));
+        sub.setTextColor(themeColor(ctx, androidx.appcompat.R.attr.colorPrimary));
         sub.setPadding(0, dp(ctx, 2), 0, 0);
         texts.addView(sub);
         return header;
@@ -128,7 +128,7 @@ public class AppearanceFragment extends Fragment {
         MaterialCardView card = new MaterialCardView(ctx);
         card.setRadius(dp(ctx, 26));
         card.setCardElevation(0f);
-        card.setCardBackgroundColor(themeColor(ctx, com.google.android.material.R.attr.colorPrimaryContainer));
+        card.setCardBackgroundColor(themeColor(ctx, androidx.appcompat.R.attr.colorPrimaryContainer));
         card.setStrokeWidth(0);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -150,7 +150,7 @@ public class AppearanceFragment extends Fragment {
                                               boolean selected, int index) {
         int onSurface = themeColor(ctx, com.google.android.material.R.attr.colorOnSurface);
         int onSurfaceVariant = themeColor(ctx, com.google.android.material.R.attr.colorOnSurfaceVariant);
-        int primary = themeColor(ctx, com.google.android.material.R.attr.colorPrimary);
+        int primary = themeColor(ctx, androidx.appcompat.R.attr.colorPrimary);
         int outlineVariant = themeColor(ctx, com.google.android.material.R.attr.colorOutlineVariant);
         int surfaceLow = themeColor(ctx, com.google.android.material.R.attr.colorSurfaceContainerLow);
 

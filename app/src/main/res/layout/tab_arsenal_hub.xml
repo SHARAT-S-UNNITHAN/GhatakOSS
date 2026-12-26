@@ -126,7 +126,7 @@
         android:backgroundTint="?attr/colorPrimary"
         android:contentDescription="@string/add"
         android:text="@string/arsenal_hub_add"
-        android:textColor="@android:color/white"
+        android:textColor="?attr/colorOnPrimary"
         app:icon="@drawable/add"
         app:iconTint="@android:color/white" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
