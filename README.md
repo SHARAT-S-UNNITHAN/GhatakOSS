@@ -6,7 +6,7 @@
   <a href="history/README.md"><img alt="Development history" src="https://img.shields.io/badge/development%20history-daily%20log-0f766e?style=for-the-badge&logo=gitbook&logoColor=white"></a>
   <a href="CHANGELOG.md"><img alt="Changelog" src="https://img.shields.io/badge/changelog-releases-0ea5e9?style=for-the-badge&logo=markdown&logoColor=white"></a>
   <a href="LICENSE"><img alt="License GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-8b5cf6?style=for-the-badge&logo=gnu&logoColor=white"></a>
-  <a href=".github/workflows/release-scheduled.yml"><img alt="Next release 15 Jan 2027 12:00 IST" src="https://img.shields.io/badge/latest%20release-15%20Jan%202027%2012%3A00%20IST-22c55e?style=for-the-badge&logo=githubactions&logoColor=white"></a>
+  <a href="docs/release-notes-6.5.1-ghatak.5.md"><img alt="Toolbox release notes" src="https://img.shields.io/badge/release%20notes-6.5.1--ghatak.5-0ea5e9?style=for-the-badge&logo=readme&logoColor=white"></a>
 </p>
 
 > A free and open-source mobile pentest suite for Android, based on **StrykerOSS**.
@@ -108,7 +108,7 @@ CI with no phone attached). Full gallery: [`docs/screenshots/`](docs/screenshots
 > **Authorised testing only.** These tools send real traffic to the targets you enter — only scan
 > systems you own or have explicit written permission to test.
 
-![Phase 1 release](https://img.shields.io/badge/Phase%201-15%20Jan%202027%2012%3A00%20IST-f59e0b?style=for-the-badge&logo=githubactions&logoColor=white)
+![Phase 1 released](https://img.shields.io/badge/Phase%201-released%201%20Jan%202027-22c55e?style=for-the-badge&logo=githubactions&logoColor=white)
 
 <!-- SCHEDULED_RELEASE_65_START -->
 > **Released:** `v6.5.1-ghatak.5` (**Toolbox — Phase 1: web app testing**) was built, signed and published on **1 January 2027, 20:54 IST** via a `workflow_dispatch` run of [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml) — ahead of its scheduled target of 15 January 2027, 12:00 IST — so the signed APK could be delivered immediately; the 15 Jan retry ticks stay armed and skip as already-published no-ops. OTA manifests now point at this release. SHA-256: `60e4fea42fb73c890b28b98de5d9165c523a5be63327e4a5398f0c0445124dec`.

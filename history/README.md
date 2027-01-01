@@ -3,7 +3,7 @@
 <p align="center">
   <img alt="Daily log" src="https://img.shields.io/badge/daily%20log-updated%20with%20every%20change-0f766e?style=for-the-badge&logo=gitbook&logoColor=white">
   <img alt="Latest release" src="https://img.shields.io/badge/latest-v6.5.1--ghatak.5-22c55e?style=for-the-badge&logo=android&logoColor=white">
-  <img alt="Latest release 15 Jan 2027 12:00 IST" src="https://img.shields.io/badge/latest--15%20Jan%202027%2012%3A00%20IST-22c55e?style=for-the-badge&logo=githubactions&logoColor=white">
+  <img alt="Latest release 1 Jan 2027" src="https://img.shields.io/badge/latest--1%20Jan%202027-22c55e?style=for-the-badge&logo=githubactions&logoColor=white">
   <img alt="Fork of StrykerOSS" src="https://img.shields.io/badge/fork%20of-StrykerOSS%206.5.1-8b5cf6?style=for-the-badge&logo=github&logoColor=white">
 </p>
 
