@@ -31,8 +31,8 @@ if not TOKEN:
     sys.exit("GH_TOKEN is required")
 
 
-def log(msg):
-    print(msg, flush=True)
+def log(*msg):
+    print(*msg, flush=True)
 
 
 def read(rel):
