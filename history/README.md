@@ -22,7 +22,7 @@
 | 🏷️ Latest release | **`v6.5.1-ghatak.5`** — 1 January 2027, 20:54 IST (Toolbox Phase 1, via `workflow_dispatch`) |
 | 📦 Releases shipped | **5** — `v6.5.1-ghatak.1` → `v6.5.1-ghatak.2` → `v6.5.1-ghatak.3` → `v6.5.1-ghatak.4` → `v6.5.1-ghatak.5` |
 | 🆕 Latest feature | **Toolbox — Phase 1 (web app testing)** — sqlmap, ffuf, Nikto, WhatWeb, WPScan with on-demand install, live output, findings and report export (`v6.5.1-ghatak.5`) |
-| 📈 Fork commits logged | **37** (23 Dec 2026 – 1 Jan 2027, up to `fb33682` / `v6.5.1-ghatak.5`) |
+| 📈 Fork commits logged | **37+** fork commits (23 Dec 2026 – 1 Jan 2027, ongoing; `v6.5.1-ghatak.5` at `c1755b9` + docs updates) |
 | 📱 App | `com.sharat.ghatakoss` · arm64-v8a · rooted **and** rootless |
 
 ---
