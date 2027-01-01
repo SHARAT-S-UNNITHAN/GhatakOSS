@@ -59,14 +59,16 @@ public final class ToolInstaller {
     public static AdvancedProcess install(Activity activity, Context context, ToolCatalog.Tool tool,
                                           InstallCallback callback) {
         final Core core = new Core(context);
-        return new AdvancedProcess(activity, context, tool.installCommand, true) {
+        final String binary = tool.binary;
+        final String installCommand = tool.installCommand;
+        return new AdvancedProcess(activity, context, installCommand, true) {
             @Override
             public void onFinished(java.util.ArrayList<String> outputList) {
                 final boolean[] ok = {false};
                 Thread check = new Thread(() -> {
                     boolean installed = false;
                     try {
-                        installed = core.hasBinary(tool.binary);
+                        installed = core.hasBinary(binary);
                     } catch (Exception ignored) {
                     }
                     ok[0] = installed;
