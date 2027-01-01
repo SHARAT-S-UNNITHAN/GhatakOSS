@@ -22,7 +22,7 @@
 | 🏷️ Latest release | **`v6.5.1-ghatak.5`** — 1 January 2027, 20:54 IST (Toolbox Phase 1, via `workflow_dispatch`) |
 | 📦 Releases shipped | **5** — `v6.5.1-ghatak.1` → `v6.5.1-ghatak.2` → `v6.5.1-ghatak.3` → `v6.5.1-ghatak.4` → `v6.5.1-ghatak.5` |
 | 🆕 Latest feature | **Toolbox — Phase 1 (web app testing)** — sqlmap, ffuf, Nikto, WhatWeb, WPScan with on-demand install, live output, findings and report export (`v6.5.1-ghatak.5`) |
-| 📈 Fork commits logged | **35** up to `v6.5.1-ghatak.5` (23 Dec 2026 – 1 Jan 2027) |
+| 📈 Fork commits logged | **37** (23 Dec 2026 – 1 Jan 2027, up to `fb33682` / `v6.5.1-ghatak.5`) |
 | 📱 App | `com.sharat.ghatakoss` · arm64-v8a · rooted **and** rootless |
 
 ---
@@ -31,7 +31,7 @@
 
 | Date | Log | Headline |
 | --- | --- | --- |
-| **1 Jan 2027** | [`2027-01-01.md`](2027-01-01.md) | **`v6.5.1-ghatak.4`** — Concept G Soft UI, 24 palettes, Neon emblem, creator credits, UI design archive (published via `workflow_dispatch` after GitHub dropped the cron); later that day **Toolbox Phase 1** built and **`v6.5.1-ghatak.5`** released at 20:54 IST via `workflow_dispatch` (`dry_run=false`, run `53157943482`), ahead of the 15 Jan 2027 scheduled target; docs/logs synced to actual publication at 21:03 IST (`2d57420`) |
+| **1 Jan 2027** | [`2027-01-01.md`](2027-01-01.md) | **`v6.5.1-ghatak.4`** — Concept G Soft UI, 24 palettes, Neon emblem, creator credits, UI design archive (published via `workflow_dispatch` after GitHub dropped the cron); later that day **Toolbox Phase 1** built and **`v6.5.1-ghatak.5`** released at 20:54 IST via `workflow_dispatch` (`dry_run=false`, run `53157943482`), ahead of the 15 Jan 2027 scheduled target; docs/logs synced to actual publication at 21:03 IST (`2d57420`, `fb33682`) |
 | **26 Dec 2026** | [`2026-12-26.md`](2026-12-26.md) | Automatic updates (`v6.5.1-ghatak.3`) published; UI design archive + **Concept G Soft UI with 24 palettes**, Neon emblem, creator credits, scheduled `.4` release automation |
 | **24 Dec 2026** | [`2026-12-24.md`](2026-12-24.md) | Full GhatakOSS rename of app + guest tooling, logo uploaded to README |
 | **23 Dec 2026** | [`2026-12-23.md`](2026-12-23.md) | Fork born: own package, CI artifacts, own release channel + manifest, brand logo/icon, docs, first release |
