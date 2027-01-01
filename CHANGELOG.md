@@ -21,7 +21,7 @@ the upstream version they are based on plus a fork suffix (`<upstream>-ghatak.<n
   manifest and update notifications; keeps the automatic-updates toggle and, when it is enabled,
   immediately queues a fresh update check. Added `AutoUpdater.clearUpdateData`,
   `ManifestService.clearCache`, `UpdateScheduler.cancelNow`, the `clear_update_button` layout
-  entry and EN + ZH strings.
+  entry and English string resources.
 
 ## [6.5.1-ghatak.5] — 2027-01-01
 
