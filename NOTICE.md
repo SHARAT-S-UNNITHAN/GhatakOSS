@@ -11,7 +11,7 @@
 
 ## What changed in this fork
 
-Included as of `6.5.1-ghatak.4` (scheduled for 2027-01-01), relative to upstream commit `7590566`:
+Included as of `6.5.1-ghatak.5` (released 2027-01-01), relative to upstream commit `7590566`:
 
 - Renamed the Android package / `applicationId` / namespace from `com.zalexdev.stryker` to
   `com.sharat.ghatakoss` (Java/Kotlin sources, resources, manifest, Gradle files, ProGuard rules,
@@ -24,8 +24,10 @@ Included as of `6.5.1-ghatak.4` (scheduled for 2027-01-01), relative to upstream
   to this fork's own GitHub repo/releases, and **mirrored the runtime assets** (Debian chroot,
   rootless QEMU/UML VM images) from the upstream releases into our own releases (`chroot-650`,
   `rootless-650`, `rootless-main`) with identical filenames and SHA-256 checksums.
-- Bumped the fork version to `6.5.1-ghatak.1` (`versionCode 6511`, 2026-12-23) and
-  `6.5.1-ghatak.2` (`versionCode 6512`), and added APK artifact upload to the CI workflow.
+- Bumped the fork version through `6.5.1-ghatak.1` (`versionCode 6511`, 2026-12-23),
+  `6.5.1-ghatak.2` (`versionCode 6512`), `6.5.1-ghatak.3` (`6513`, auto-update),
+  `6.5.1-ghatak.4` (`6514`, UI themes), and `6.5.1-ghatak.5` (`6515`, Toolbox Phase 1),
+  and added APK artifact upload to the CI workflow.
 - Rewrote `README.md` for the fork and added `NOTICE.md`, `CHANGELOG.md`, `docs/FORK_PLAN.md`,
   `docs/CONTRIBUTIONS.md` and `docs/FEATURE_IDEAS.md`.
 
@@ -33,9 +35,17 @@ Included as of `6.5.1-ghatak.4` (scheduled for 2027-01-01), relative to upstream
   dark tonal roles, selectable under *Settings → Appearance & Soft UI themes*, plus theme-attribute
   layouts/drawables), the **Neon GhatakOSS Cyber Emblem** icon/logo, creator credit cards for
   **Sharat S Unnithan** in the About screen, and the `ui-designs/` archive of all 10 reviewed UI
-  concepts (A–J). Scheduled release automation lives in `.github/workflows/release-scheduled.yml`
-  and `scripts/publish_scheduled_release.py` (publishes `6.5.1-ghatak.4` on 2027-01-01, 12:00 IST);
-  see `CHANGELOG.md`, `history/` and `docs/CONTRIBUTIONS.md`.
+  concepts (A–J).
+- Added **Toolbox — Phase 1** (`6.5.1-ghatak.5`, released 2027-01-01, 20:54 IST): a drawer hub and
+  five on-demand Kali web app testing tools (`sqlmap`, `ffuf`, `nikto`, `whatweb`, `wpscan`) inside
+  the Debian chroot / rootless VM, in the new `com.sharat.ghatakoss.toolbox` package, with inline
+  help, generated forms, wordlist picker, live output, parsed severity findings and report export;
+  design mockups in `docs/screenshots/`.
+- Release automation lives in `.github/workflows/release-scheduled.yml` and
+  `scripts/publish_scheduled_release.py`; it built, signed and published `6.5.1-ghatak.4` and
+  `6.5.1-ghatak.5` (the latter on 1 Jan 2027, 20:54 IST via `workflow_dispatch`, ahead of the
+  15 Jan 2027 12:00 IST scheduled target — the scheduled retry ticks now skip as already-published
+  no-ops). See `CHANGELOG.md`, `history/` and `docs/CONTRIBUTIONS.md`.
 
 Upstream code, the GPL-3.0 `LICENSE`, and `THIRD-PARTY-NOTICES.md` are kept. Host runtime
 paths moved to `/data/local/ghatakoss` and `/sdcard/GhatakOSS` with automatic migration from the

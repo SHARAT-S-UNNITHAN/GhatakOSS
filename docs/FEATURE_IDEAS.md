@@ -1,6 +1,6 @@
 # GhatakOSS — Feature Ideas & Backlog
 
-Ideas for features **we** can add on top of StrykerOSS. Nothing here is implemented yet.
+Ideas for features **we** can add on top of StrykerOSS. Phase 1 (Toolbox) is shipped; the rest is backlog.
 
 Sizes: **S** ≈ a day, **M** ≈ a few days, **L** ≈ 1–2 weeks (rough, for one developer).
 "Rootless" = works on a non-rooted phone using the QEMU / UML VM; "root" = needs a rooted device
@@ -10,7 +10,7 @@ and/or extra hardware (monitor-mode USB Wi-Fi adapter, gadget-capable USB kernel
 
 ## Phase plan for new Kali-style tools (agreed 2026-12-26)
 
-- **Phase 1 — Web app testing (implemented in `6.5.1-ghatak.5`, scheduled 15 Jan 2027):**
+- **Phase 1 — Web app testing (implemented and released in `6.5.1-ghatak.5` on 1 Jan 2027, 20:54 IST):**
   Toolbox hub with **SQL Injection (`sqlmap`)**, **Content Discovery (`ffuf`)**,
   **Web Server Scan (`nikto`)**, **Tech Fingerprint (`whatweb`)** and **WordPress Scan (`wpscan`)**.
   All five run inside the existing Debian chroot / rootless VM, installed on demand (apt, GitHub

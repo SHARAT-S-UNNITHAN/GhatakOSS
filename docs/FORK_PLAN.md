@@ -252,7 +252,7 @@ existing installs. Not worth doing until we host our own rootfs.
 
 ---
 
-## 6. Toolbox — Phase 1 (web app testing), implemented 2027-01-01 for `6.5.1-ghatak.5`
+## 6. Toolbox — Phase 1 (web app testing), implemented and released 2027-01-01 in `6.5.1-ghatak.5` (20:54 IST)
 
 New package `com.sharat.ghatakoss.toolbox` adds a drawer **Toolbox** entry and five Kali web tools
 installed on demand inside the Debian chroot / rootless VM (apt / GitHub arm64 release / RubyGems):

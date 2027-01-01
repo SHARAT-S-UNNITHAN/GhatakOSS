@@ -4,6 +4,9 @@ name: Scheduled release (15 Jan 2027, 12:00 IST)
 # GitHub's cron scheduler can silently drop a run (it happened on 1 Jan 2027), so this
 # workflow also registers retry ticks across 15 Jan 2027 IST. Every tick checks the IST
 # date and the OTA manifest, and becomes a no-op once v6.5.1-ghatak.5 is published.
+# NOTE: v6.5.1-ghatak.5 was already built, signed and published via workflow_dispatch
+# (dry_run=false, run 53157943482) on 1 Jan 2027 at 20:54 IST, ahead of the scheduled target.
+# The 15 Jan 2027 ticks remain armed but now skip as already-published no-ops (manifests are 6515).
 on:
   schedule:
     - cron: '30 6 15 1 *'      # 12:00 IST, 15 Jan 2027 (primary)
@@ -108,7 +111,7 @@ jobs:
           echo "APK_SIZE=${SIZE}" >> "$GITHUB_ENV"
           echo "APK_NAME=GhatakOSS-${VERSION_NAME}.apk" >> "$GITHUB_ENV"
           {
-            echo "## Scheduled release build"
+            echo "## Release build"
             echo ""
             echo "- Version: \`${VERSION_NAME}\` (versionCode \`${VERSION_CODE}\`)"
             echo "- APK: \`GhatakOSS-${VERSION_NAME}.apk\`"
@@ -137,6 +140,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No report changes to commit"
           else
-            git commit -m "release: publish ${TAG} (scheduled 15 Jan 2027 12:00 IST)"
+            git commit -m "release: publish ${TAG}"
             git push origin HEAD:main
           fi

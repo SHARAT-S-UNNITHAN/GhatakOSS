@@ -70,7 +70,7 @@
     "sha256": "60e4fea42fb73c890b28b98de5d9165c523a5be63327e4a5398f0c0445124dec",
     "size": 99495645,
     "mandatory": false,
-    "changelog": "GhatakOSS 6.5.1-ghatak.5 — Toolbox Phase 1: web app testing tools (based on StrykerOSS 6.5.1 by zalexdev).\n\n- New Toolbox hub with Kali web tools installed on demand inside the chroot\n- SQL Injection (sqlmap) with batch mode, live log and confirmed injection findings\n- Content Discovery (ffuf) with Wordlists picker, extensions and status parsing\n- Web Server Scan (Nikto), Tech Fingerprint (WhatWeb), WordPress Scan (WPScan)\n- Inline help, live output, parsed findings and one-tap report export\n- Reliable scheduled release with retry ticks\n\nWorks rooted and rootless (arm64-v8a). Authorized testing only."
+    "changelog": "GhatakOSS 6.5.1-ghatak.5 — Toolbox Phase 1: web app testing tools (based on StrykerOSS 6.5.1 by zalexdev).\n\n- New Toolbox hub with Kali web tools installed on demand inside the chroot\n- SQL Injection (sqlmap) with batch mode, live log and confirmed injection findings\n- Content Discovery (ffuf) with Wordlists picker, extensions and status parsing\n- Web Server Scan (Nikto), Tech Fingerprint (WhatWeb), WordPress Scan (WPScan)\n- Inline help, live output, parsed findings and one-tap report export\n- Release workflow with retry ticks (published 1 Jan 2027 20:54 IST ahead of the 15 Jan target)\n\nWorks rooted and rootless (arm64-v8a). Authorized testing only."
   },
   "news": [
     {

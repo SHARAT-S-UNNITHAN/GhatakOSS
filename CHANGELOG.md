@@ -49,10 +49,15 @@ the upstream version they are based on plus a fork suffix (`<upstream>-ghatak.<n
 - **Screenshot gallery (UI mockups)**: `docs/screenshots/` with seven clearly-labelled design
   mockups (Toolbox hub, five tool screens, first-time ffuf install) + `README.md` gallery; embedded
   in the main README and release notes. These are mockups, not device captures.
-- **Reliable scheduled release**: `.github/workflows/release-scheduled.yml` retargeted to **15 Jan
+- **Reliable release workflow**: `.github/workflows/release-scheduled.yml` retargeted to **15 Jan
   2027, 12:00 IST** with retry ticks (`*/30 * 15 1 *` UTC, `0 19 14 1 *` UTC), IST-date guard and
   "already published" no-op; `scripts/publish_scheduled_release.py` is environment-driven,
   retry-safe and idempotent; `docs/release-notes-6.5.1-ghatak.5.md`.
+  **Published early** on **1 January 2027, 20:54 IST** via `workflow_dispatch` (`dry_run=false`,
+  run `53157943482`) ahead of the 15 Jan target — release id `506605304`, APK
+  `GhatakOSS-6.5.1-ghatak.5.apk` (99,495,645 bytes, SHA-256
+  `60e4fea42fb73c890b28b98de5d9165c523a5be63327e4a5398f0c0445124dec`); the scheduled retry ticks
+  now skip as already-published no-ops.
 
 ### Changed
 - `MainActivity` drawer: one new `Toolbox` row (`toolbox_item`, teal `webscan` icon) opening
@@ -64,9 +69,11 @@ the upstream version they are based on plus a fork suffix (`<upstream>-ghatak.<n
   fixes (not by the cron).
 
 ### Verified
-- GitHub Actions **Android CI** build for the Toolbox commit (see `history/2027-01-01.md`); the
-  release itself is verified by the scheduled workflow (`assembleRelease`, `apksigner verify`,
-  APK SHA-256/Size in release notes).
+- GitHub Actions **Android CI** passed on `21f39d7` (run `53156503302`) and `e2e922f` (run
+  `53157100300`); the release workflow run `53157943482` built and signed the release APK
+  (`assembleRelease`, `apksigner verify`) and published `v6.5.1-ghatak.5` + updated both OTA
+  manifests on 1 Jan 2027, 20:54 IST. The APK's SHA-256/size above match the release asset and
+  both manifests. (No device/emulator run was available; Toolbox mockups are design images.)
 
 ## [6.5.1-ghatak.4] — 2027-01-01
 

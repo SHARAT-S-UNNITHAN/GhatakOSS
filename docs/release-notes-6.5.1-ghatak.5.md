@@ -28,10 +28,11 @@ A new **Toolbox** entry in the drawer opens a hub of Phase 1 web application tes
 
 Because this fork is built in CI without a physical device, the images in [`docs/screenshots/`](https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/tree/main/docs/screenshots) are **design-accurate UI mockups of the new screens**, not device captures. They show the Toolbox hub, all five tool screens in their installed/running state and the first-time ffuf install flow.
 
-## Reliable scheduled release
+## Release & delivery
 
-- The 1 Jan 2027 cron trigger was silently dropped by GitHub's scheduler (zero scheduled runs); the release was completed via `workflow_dispatch` after fixing the publisher script.
-- `.github/workflows/release-scheduled.yml` now targets **15 January 2027, 12:00 IST**: primary cron `30 6 15 1 *` UTC plus retry ticks (`*/30 * 15 1 *` UTC and `0 19 14 1 *` UTC) that check the IST date and skip once the manifest already reports `versionCode 6515`. A dropped trigger can no longer lose the release.
+- **Published 1 January 2027, 20:54 IST** via a `workflow_dispatch` run (`dry_run=false`, run `53157943482`) of `.github/workflows/release-scheduled.yml` on `e2e922f`, ahead of the workflow's scheduled target of **15 January 2027, 12:00 IST**, so the signed APK could be delivered immediately.
+- The 1 Jan 2027 cron trigger for `.4` was silently dropped by GitHub's scheduler (zero scheduled runs); that release was completed via `workflow_dispatch` after fixing the publisher script.
+- `.github/workflows/release-scheduled.yml` targets **15 January 2027, 12:00 IST** with primary cron `30 6 15 1 *` UTC plus retry ticks (`*/30 * 15 1 *` UTC and `0 19 14 1 *` UTC) that check the IST date and skip once the manifest already reports `versionCode 6515`. Because `v6.5.1-ghatak.5` is already published, the 15 Jan ticks stay armed and become no-ops.
 - `scripts/publish_scheduled_release.py` is fully environment-driven, retry-safe and idempotent (create-or-reuse release, replace APK asset, update both OTA manifests byte-identically, README/CHANGELOG/history/contributions).
 
 ## Under the hood
@@ -43,8 +44,10 @@ Because this fork is built in CI without a physical device, the images in [`docs
 ## Release facts
 
 - Version `6.5.1-ghatak.5` (`versionCode 6515`), arm64-v8a, Android 7.0+.
-- Rooted chroot and rootless VM both supported.
-- OTA manifests `ghatak_manifest.json` and `stryker_manifest.json` remain byte-identical.
+- Published **1 January 2027, 20:54 IST** (ahead of the 15 January 2027, 12:00 IST scheduled target) — GitHub release [`v6.5.1-ghatak.5`](https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/tag/v6.5.1-ghatak.5), release id `506605304`.
+- APK `GhatakOSS-6.5.1-ghatak.5.apk` — **99,495,645 bytes**, SHA-256 `60e4fea42fb73c890b28b98de5d9165c523a5be63327e4a5398f0c0445124dec`, built and signed by the release workflow and verified with `apksigner verify`.
+- Rooted chroot and rootless VM both supported; the on-demand tools install inside the guest on first use.
+- OTA manifests `ghatak_manifest.json` and `stryker_manifest.json` are byte-identical and point at this release (`6515`); the 15 Jan retry ticks skip as already-published no-ops.
 - Authorised testing only.
 
 *GhatakOSS is a GPL-3.0 fork of StrykerOSS by zalexdev. Upstream features and credits are preserved.*

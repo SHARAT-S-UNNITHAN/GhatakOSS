@@ -51,6 +51,8 @@ plus a release timeline and an at-a-glance dashboard.
 
 | Date (IST) | Milestone | What was implemented / changed | Daily log |
 | --- | --- | --- | --- |
+| **1 Jan 2027** · 20:54 | **`v6.5.1-ghatak.5`** | **Toolbox — Phase 1: web app testing** — new drawer hub + five on-demand Kali tools (sqlmap, ffuf, Nikto, WhatWeb, WPScan), inline help, live output, parsed findings, report export; 7 UI mockups in `docs/screenshots/`; built, signed and published via `workflow_dispatch` (`dry_run=false`, run `53157943482`) ahead of the 15 Jan 2027 scheduled target — the 15 Jan retry ticks now skip as already-published no-ops | [`2027-01-01.md`](history/2027-01-01.md) |
+| **1 Jan 2027** · 12:00 | **`v6.5.1-ghatak.4`** | **Concept G · Soft UI** with 24 palette themes, Neon GhatakOSS Cyber Emblem, creator credits, `ui-designs/` archive — released via manual `workflow_dispatch` (run `53152668800`) after GitHub dropped the `30 6 1 1 *` cron trigger | [`2027-01-01.md`](history/2027-01-01.md) |
 | **26 Dec 2026** · 22:49 | **`v6.5.1-ghatak.3`** | **Automatic updates** — 15-minute background checks + check on launch, automatic APK download with SHA-256 verification, **silent install with root** (`su` + `pm install -r`), automatic system-installer fallback on non-root/rootless, "Update ready to install" notification, **Settings → System → Automatic updates** toggle (EN + ZH) | [`2026-12-26.md`](history/2026-12-26.md) |
 | **26 Dec 2026** · evening | **UI concepts + Concept G Soft UI** | All 10 Material 3 concepts archived in **`ui-designs/`**; **Concept G · Soft UI / Claymorphism** implemented with **24 colour-palette themes** (`Settings → Appearance & Soft UI themes`), new **Neon GhatakOSS Cyber Emblem** icon/logo, **creator credits for Sharat S Unnithan** (GitHub, LinkedIn, YouTube, Instagram); `6.5.1-ghatak.4` scheduled for **1 Jan 2027, 12:00 IST** | [`2026-12-26.md`](history/2026-12-26.md) |
 | **26 Dec 2026** · 20:37 | **`v6.5.1-ghatak.2`** | **Full GhatakOSS rebrand release** — every Stryker label replaced in UI/code/resources/guest tools, host paths migrated to `/data/local/ghatakoss` + `/sdcard/GhatakOSS`, new guest-core bundle, OTA manifest → `ghatak_manifest.json` with legacy sync | [`2026-12-26.md`](history/2026-12-26.md) |
@@ -252,7 +254,7 @@ ui-designs/                               # All 10 Material 3 concepts (A-J) + R
 app/src/main/java/com/sharat/ghatakoss/toolbox/  # Phase 1 Toolbox (catalog, engine, installer, UI)
 docs/screenshots/                         # Toolbox UI mockups + gallery README
 scripts/publish_scheduled_release.py      # Scheduled release publisher (release + OTA manifests + docs)
-.github/workflows/release-scheduled.yml   # 15 Jan 2027 12:00 IST scheduled build/sign/release + retry ticks
+.github/workflows/release-scheduled.yml   # Release workflow (15 Jan 2027 12:00 IST schedule + retry ticks; v6.5.1-ghatak.5 already published 1 Jan 2027, so ticks no-op)
 history/README.md                         # Dated daily development log + release timeline
 history/YYYY-MM-DD.md                     # One file per day: time, features, changes, commits
 ```

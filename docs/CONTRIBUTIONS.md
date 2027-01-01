@@ -36,6 +36,7 @@ the proof. User-facing changes are also listed in [`CHANGELOG.md`](../CHANGELOG.
 | 14 | 2027-01-01 | Toolbox (Phase 1) | Added **Toolbox** hub + five web app testing tools installed on demand inside the chroot/rootless VM: SQL Injection (`sqlmap`), Content Discovery (`ffuf`, apt + GitHub arm64 fallback), Web Server Scan (`nikto`), Tech Fingerprint (`whatweb`), WordPress Scan (`wpscan`, RubyGems). New `toolbox` package (`ToolCatalog`, `ToolEngine`, `ToolInstaller`, `ToolboxFragment`, `CliToolFragment`), 8 layouts, strings; inline help, generated config forms, wordlist picker, live output, severity findings, report export; drawer `Toolbox` row | `app/src/main/java/com/sharat/ghatakoss/toolbox/*`, `MainActivity.java`, `res/layout/fragment_toolbox.xml`, `fragment_cli_tool.xml`, `item_tool_*.xml`, `item_finding.xml`, `drawer_content.xml`, `res/values/strings.xml` | `71fbac4` |
 | 15 | 2027-01-01 | Release tooling | Scheduled release retargeted to **15 Jan 2027 12:00 IST** with primary cron + retry ticks, IST-date guard and already-published no-op; `publish_scheduled_release.py` made env-driven, retry-safe and idempotent; version `6.5.1-ghatak.5` (`6515`); release notes `.5`; fixed `.4` record (GitHub dropped 1 Jan cron; released via manual dispatch run `53152668800` after fixes `7c4674d`, `e9d3069`) | `.github/workflows/release-scheduled.yml`, `scripts/publish_scheduled_release.py`, `app/build.gradle`, `docs/release-notes-6.5.1-ghatak.5.md`, `README.md`, `CHANGELOG.md`, `history/*`, `docs/*` | see `git log` |
 | 16 | 2027-01-01 | Docs & images | UI mockup gallery `docs/screenshots/` (7 PNGs + README), README Toolbox section with capabilities table and images, CHANGELOG `.5`, history rows, FEATURE_IDEAS/FORK_PLAN updated | `docs/screenshots/*`, `README.md`, `CHANGELOG.md`, `history/2027-01-01.md`, `history/README.md`, `docs/FEATURE_IDEAS.md`, `docs/FORK_PLAN.md` | see `git log` |
+| 17 | 2027-01-01 | Release | **`v6.5.1-ghatak.5` built, signed and published** via `workflow_dispatch` (`dry_run=false`, run `53157943482`) of `.github/workflows/release-scheduled.yml` on `e2e922f` at **20:54 IST**, ahead of the 15 Jan 2027 12:00 IST target; APK asset uploaded, both OTA manifests set to `6.5.1-ghatak.5` (`versionCode 6515`) byte-identically, README/CHANGELOG/history/release notes/contributions updated; later docs sweep made all logs and release bodies reflect the actual 1 Jan publication (scheduled retry ticks now no-op) | `ghatak_manifest.json`, `stryker_manifest.json`, `README.md`, `CHANGELOG.md`, `history/*`, `NOTICE.md`, `docs/*`, `docs/release-notes-6.5.1-ghatak.5.md` | `c1755b9`, `2be988f`, docs sweep |
 
 ### What is upstream's vs. ours
 
@@ -48,7 +49,7 @@ the proof. User-facing changes are also listed in [`CHANGELOG.md`](../CHANGELOG.
 ---
 
 
-## 2027-01-01 — Toolbox Phase 1 (preparing v6.5.1-ghatak.5)
+## 2027-01-01 — Toolbox Phase 1 + v6.5.1-ghatak.5 (published 1 Jan 2027, 20:54 IST)
 
 - `app/src/main/java/com/sharat/ghatakoss/toolbox/` — `ToolCatalog`, `ToolEngine`, `ToolInstaller`,
   `ToolboxFragment`, `CliToolFragment`; drawer `toolbox_item` wiring in `MainActivity.java`.
@@ -56,8 +57,14 @@ the proof. User-facing changes are also listed in [`CHANGELOG.md`](../CHANGELOG.
   `item_finding.xml`, `item_tool_field_text.xml`, `item_tool_field_spinner.xml`,
   `item_tool_field_switch.xml`, `item_spinner_text.xml`) and strings.
 - `docs/screenshots/` — 7 clearly-labelled UI mockups + gallery README (mockups, not device captures).
-- Scheduled release workflow + script retargeted to 15 Jan 2027 12:00 IST with retry ticks and
-  idempotent publishing; `.4` record corrected (manual dispatch after GitHub dropped cron).
+- Release workflow + script retargeted to 15 Jan 2027 12:00 IST with retry ticks and idempotent
+  publishing; `.4` record corrected (manual dispatch after GitHub dropped cron).
+- **`v6.5.1-ghatak.5` was then published early on 1 Jan 2027 at 20:54 IST** via `workflow_dispatch`
+  (`dry_run=false`, run `53157943482`) on `e2e922f`, ahead of the 15 Jan target: signed APK
+  `GhatakOSS-6.5.1-ghatak.5.apk` (99495645 bytes, SHA-256
+  `60e4fea42fb73c890b28b98de5d9165c523a5be63327e4a5398f0c0445124dec`), release id `506605304`,
+  asset id `984413150`; both OTA manifests now point at `6515`. The 15 Jan retry ticks remain armed
+  and skip as already-published no-ops. Logs and docs updated to record the real publication date.
 
 ---
 
@@ -91,13 +98,13 @@ and click through to the commits.
   *"new in this release: …"* (your changes).
 - Keep `LICENSE` and `NOTICE.md` intact — they protect both upstream's credit and yours.
 
-## 2027-01-01 — v6.5.1-ghatak.4 (scheduled release)
+## 2027-01-01 — v6.5.1-ghatak.4 (released via manual dispatch after GitHub dropped cron)
 
-- `.github/workflows/release-scheduled.yml`, `scripts/publish_scheduled_release.py` — automated 1 Jan 2027 12:00 IST build/sign/release/manifest update.
+- `.github/workflows/release-scheduled.yml`, `scripts/publish_scheduled_release.py` — 1 Jan 2027 12:00 IST build/sign/release/manifest automation; GitHub's scheduler dropped the `30 6 1 1 *` cron, so it was dispatched manually (run `53152668800` on `e9d3069`) after fixes `7c4674d` and `e9d3069`.
 - Published APK `GhatakOSS-6.5.1-ghatak.4.apk` (99466606 bytes, SHA-256 `7f6191bc8d9cea6b65c913cedf4bb082a3431064f35721b82204ccb0f8d4360b`).
 
-## 2027-01-01 — v6.5.1-ghatak.5 (release)
+## 2027-01-01 — v6.5.1-ghatak.5 (release, published 20:54 IST via workflow_dispatch)
 
-- Published signed APK `GhatakOSS-6.5.1-ghatak.5.apk` (99495645 bytes, SHA-256 `60e4fea42fb73c890b28b98de5d9165c523a5be63327e4a5398f0c0445124dec`).
+- Published signed APK `GhatakOSS-6.5.1-ghatak.5.apk` (99495645 bytes, SHA-256 `60e4fea42fb73c890b28b98de5d9165c523a5be63327e4a5398f0c0445124dec`); release id `506605304`, asset id `984413150`.
 - OTA manifests `ghatak_manifest.json` and `stryker_manifest.json` updated byte-identically to `6.5.1-ghatak.5` (`versionCode 6515`); README, CHANGELOG, history and release notes updated.
-- Release built, signed, uploaded and documented by `.github/workflows/release-scheduled.yml` and `scripts/publish_scheduled_release.py` (workflow_dispatch 1 Jan 2027 20:54 IST).
+- Built, signed, uploaded and documented by `.github/workflows/release-scheduled.yml` + `scripts/publish_scheduled_release.py` (`workflow_dispatch`, `dry_run=false`, run `53157943482` on `e2e922f`, 1 Jan 2027 20:54 IST), ahead of the workflow's 15 Jan 2027 12:00 IST scheduled target; the scheduled retry ticks stay armed and skip as already-published no-ops.

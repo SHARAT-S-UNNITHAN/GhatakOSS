@@ -26,5 +26,5 @@ Every palette follows the device light/dark mode with its own light and dark ton
 - `GhatakThemeManager` applies the saved Soft UI palette before `super.onCreate()` in every activity, including floating-dialog and immersive themes.
 - Layout/resource conversion: accent, surface and container colors now resolve through Material 3 theme attributes so palettes reach the whole UI.
 
-## Scheduled release
-- Built, signed, released and published automatically on **1 January 2027, 12:00 IST** by the scheduled GitHub Actions workflow `release-scheduled.yml`. OTA clients pick it up through `ghatak_manifest.json` (legacy `stryker_manifest.json` kept byte-identical) within 15 minutes.
+## Release
+- Built, signed, released and published on **1 January 2027** by the GitHub Actions workflow `release-scheduled.yml`. GitHub's scheduler dropped the `30 6 1 1 *` cron trigger, so the workflow was started manually with `workflow_dispatch` (run `53152668800` on `e9d3069`) after two publisher fixes (`7c4674d`, `e9d3069`). OTA clients pick it up through `ghatak_manifest.json` (legacy `stryker_manifest.json` kept byte-identical) within 15 minutes.

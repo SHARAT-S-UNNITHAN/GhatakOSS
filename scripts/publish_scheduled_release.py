@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Publish the scheduled GhatakOSS 6.5.1-ghatak.5 release (Toolbox — Phase 1).
 
-Runs inside GitHub Actions (release-scheduled.yml) on 15 Jan 2027 ~12:00 IST, either from
-the primary cron, from one of the retry ticks, or via workflow_dispatch (dry_run=false).
-Creates the GitHub release, uploads the signed APK, updates both OTA manifests
-(byte-identical) and updates README / CHANGELOG / history / contributions.
-All values come from environment variables and the built APK. Retry-safe and
-idempotent: if the OTA manifest on this commit already points at this version
-(or newer), the script exits without changing anything. If it is dispatched on a
-different IST date than the scheduled target (e.g. manually earlier), the docs
-record the real publication date/time instead of the scheduled one.
+This release was already published on 1 Jan 2027 at 20:54 IST via workflow_dispatch
+(dry_run=false, run 53157943482, on commit e2e922f), ahead of the 15 Jan 2027 12:00 IST
+scheduled target. It created the GitHub release, uploaded the signed APK, updated both
+OTA manifests byte-identically (versionCode 6515) and updated README / CHANGELOG /
+history / contributions. Because the manifests now report 6515, the scheduled retry ticks
+on 15 Jan 2027 exit early as already-published no-ops.
+
+The script remains the publisher for release-scheduled.yml (primary cron + retry ticks +
+workflow_dispatch dry_run=false). All values come from environment variables and the built
+APK. It is retry-safe and idempotent: if the OTA manifest on this commit already points at
+this version (or newer), it exits without changing anything. If dispatched on a different
+IST date than the scheduled target, the docs record the real publication date/time.
 """
 import datetime
 import hashlib
@@ -213,7 +216,7 @@ def main():
         "- Content Discovery (ffuf) with Wordlists picker, extensions and status parsing\n"
         "- Web Server Scan (Nikto), Tech Fingerprint (WhatWeb), WordPress Scan (WPScan)\n"
         "- Inline help, live output, parsed findings and one-tap report export\n"
-        "- Reliable scheduled release with retry ticks\n\n"
+        "- Release workflow with retry ticks (published 1 Jan 2027 20:54 IST ahead of the 15 Jan target)\n\n"
         "Works rooted and rootless (arm64-v8a). Authorized testing only."
     )
     manifest["app"] = {
