@@ -225,6 +225,13 @@ longer read.)
 3. Open the built-in terminal (drawer → **Terminal**) for a shell straight into the chroot.
 4. Plug in a supported USB Wi-Fi adapter for monitor-mode features.
 
+> **Package conflict when installing?** Android shows *"package conflicts with an existing
+> package"* when an app with the same package (`com.sharat.ghatakoss`) is already installed but
+> signed with a different key (for example an older sideloaded or debug build). Back up what you
+> need, uninstall the existing GhatakOSS, then install the release APK. Also check dual apps,
+> work profile or a second user. Release APKs from this repo (`.4`, `.5`, `.6`, …) share the same
+> release key, so installing one over another is a normal in-place update.
+
 > Runtime share folders use `/sdcard/GhatakOSS` (migrated from `/sdcard/Stryker`). Inside the
 > mirrored upstream rootfs/chroot, legacy guest-side names (`/sdcard/Stryker` mountpoint,
 > `strykershare` 9p tag, `/stryker-init`, `/usr/local/lib/stryker/systemctl`,
@@ -254,7 +261,7 @@ ui-designs/                               # All 10 Material 3 concepts (A-J) + R
 app/src/main/java/com/sharat/ghatakoss/toolbox/  # Phase 1 Toolbox (catalog, engine, installer, UI)
 docs/screenshots/                         # Toolbox UI mockups + gallery README
 scripts/publish_scheduled_release.py      # Scheduled release publisher (release + OTA manifests + docs)
-.github/workflows/release-scheduled.yml   # Release workflow (15 Jan 2027 12:00 IST schedule + retry ticks; v6.5.1-ghatak.5 already published 1 Jan 2027, so ticks no-op)
+.github/workflows/release-scheduled.yml   # Release workflow (15 Jan 2027 12:00 IST schedule + retry ticks; v6.5.1-ghatak.6 already published 1 Jan 2027, so ticks no-op)
 history/README.md                         # Dated daily development log + release timeline
 history/YYYY-MM-DD.md                     # One file per day: time, features, changes, commits
 ```

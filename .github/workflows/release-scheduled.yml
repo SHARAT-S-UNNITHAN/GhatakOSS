@@ -3,10 +3,11 @@ name: Scheduled release (15 Jan 2027, 12:00 IST)
 # Primary trigger: 06:30 UTC == 12:00 IST on 15 Jan 2027.
 # GitHub's cron scheduler can silently drop a run (it happened on 1 Jan 2027), so this
 # workflow also registers retry ticks across 15 Jan 2027 IST. Every tick checks the IST
-# date and the OTA manifest, and becomes a no-op once v6.5.1-ghatak.5 is published.
-# NOTE: v6.5.1-ghatak.5 was already built, signed and published via workflow_dispatch
-# (dry_run=false, run 53157943482) on 1 Jan 2027 at 20:54 IST, ahead of the scheduled target.
-# The 15 Jan 2027 ticks remain armed but now skip as already-published no-ops (manifests are 6515).
+# date and the OTA manifest, and becomes a no-op once v6.5.1-ghatak.6 is published.
+# NOTE: v6.5.1-ghatak.5 was built, signed and published via workflow_dispatch (dry_run=false,
+# run 53157943482) on 1 Jan 2027 at 20:54 IST. v6.5.1-ghatak.6 (Clear update data button) was
+# then built, signed and published via workflow_dispatch (dry_run=false) on 1 Jan 2027.
+# The 15 Jan 2027 ticks remain armed but now skip as already-published no-ops (manifests are 6516).
 on:
   schedule:
     - cron: '30 6 15 1 *'      # 12:00 IST, 15 Jan 2027 (primary)
@@ -23,16 +24,16 @@ permissions:
   contents: write
 
 concurrency:
-  group: scheduled-release-6515
+  group: scheduled-release-6516
   cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
     env:
-      VERSION_NAME: 6.5.1-ghatak.5
-      VERSION_CODE: '6515'
-      TAG: v6.5.1-ghatak.5
+      VERSION_NAME: 6.5.1-ghatak.6
+      VERSION_CODE: '6516'
+      TAG: v6.5.1-ghatak.6
       GHATAK_RELEASE_KEY_ALIAS: ${{ secrets.GHATAK_RELEASE_KEY_ALIAS }}
       GHATAK_RELEASE_STORE_PASSWORD: ${{ secrets.GHATAK_RELEASE_STORE_PASSWORD }}
       GHATAK_RELEASE_KEY_PASSWORD: ${{ secrets.GHATAK_RELEASE_KEY_PASSWORD }}
@@ -136,7 +137,7 @@ jobs:
           python3 scripts/publish_scheduled_release.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ghatak_manifest.json stryker_manifest.json README.md CHANGELOG.md history docs/CONTRIBUTIONS.md
+          git add ghatak_manifest.json stryker_manifest.json README.md CHANGELOG.md history docs/CONTRIBUTIONS.md "docs/release-notes-${VERSION_NAME}.md"
           if git diff --cached --quiet; then
             echo "No report changes to commit"
           else
