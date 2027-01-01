@@ -11,9 +11,9 @@ the upstream version they are based on plus a fork suffix (`<upstream>-ghatak.<n
 > added** on top. A per-change contribution log with commit references lives in
 > [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md).
 
-## [6.5.1-ghatak.6] — Unreleased
+## [6.5.1-ghatak.6] — 2027-01-01
 
-> Version bumped in `app/build.gradle` (`versionCode 6516`) with the **Clear update data** button. Not yet published: OTA manifests and the live release remain on `6.5.1-ghatak.5` (`6515`).
+> Version bumped in `app/build.gradle` (`versionCode 6516`), built, signed and published on **1 January 2027, 21:27 IST** via a `workflow_dispatch` run of `.github/workflows/release-scheduled.yml`, ahead of the scheduled target of 15 January 2027, 12:00 IST (retry ticks remain armed and no-op once published). OTA manifests now point at `6.5.1-ghatak.6`. Signed APK `GhatakOSS-6.5.1-ghatak.6.apk` — 99,498,381 bytes, SHA-256 `4a3e5614c9dabab04fdc438562854cb2509b3c014371477ed24567ac17917d51`; release id `506635588`, asset id `984561314`.
 
 ### Added
 - **Clear update data button** in `Settings → System → Automatic updates`: removes the downloaded

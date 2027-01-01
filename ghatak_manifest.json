@@ -64,15 +64,30 @@
     }
   },
   "app": {
-    "versionCode": 6515,
-    "versionName": "6.5.1-ghatak.5",
-    "url": "https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/download/v6.5.1-ghatak.5/GhatakOSS-6.5.1-ghatak.5.apk",
-    "sha256": "60e4fea42fb73c890b28b98de5d9165c523a5be63327e4a5398f0c0445124dec",
-    "size": 99495645,
+    "versionCode": 6516,
+    "versionName": "6.5.1-ghatak.6",
+    "url": "https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/download/v6.5.1-ghatak.6/GhatakOSS-6.5.1-ghatak.6.apk",
+    "sha256": "4a3e5614c9dabab04fdc438562854cb2509b3c014371477ed24567ac17917d51",
+    "size": 99498381,
     "mandatory": false,
-    "changelog": "GhatakOSS 6.5.1-ghatak.5 — Toolbox Phase 1: web app testing tools (based on StrykerOSS 6.5.1 by zalexdev).\n\n- New Toolbox hub with Kali web tools installed on demand inside the chroot\n- SQL Injection (sqlmap) with batch mode, live log and confirmed injection findings\n- Content Discovery (ffuf) with Wordlists picker, extensions and status parsing\n- Web Server Scan (Nikto), Tech Fingerprint (WhatWeb), WordPress Scan (WPScan)\n- Inline help, live output, parsed findings and one-tap report export\n- Release workflow with retry ticks (published 1 Jan 2027 20:54 IST ahead of the 15 Jan target)\n\nWorks rooted and rootless (arm64-v8a). Authorized testing only."
+    "changelog": "GhatakOSS 6.5.1-ghatak.6 — Clear update data button (based on StrykerOSS 6.5.1 by zalexdev).\n\n- Settings → System → Automatic updates: new Clear update data button\n- Removes the downloaded update APK/partial file, pending flags, cached manifest and update notifications\n- Keeps the automatic-updates toggle; when enabled, immediately re-checks for updates\n- Same release signing key as 6.5.1-ghatak.5; uninstall older sideload/debug builds if Android reports a package conflict\n- Published 1 January 2027, 21:27 IST (workflow_dispatch 1 Jan 2027 21:27 IST)\n\nWorks rooted and rootless (arm64-v8a). Authorized testing only."
   },
   "news": [
+    {
+      "id": 8,
+      "title": "GhatakOSS 6.5.1-ghatak.6 — Clear update data button",
+      "description": "Settings → System → Automatic updates now has a Clear update data button: it removes the downloaded update APK and partial download, pending-install/permission flags, the cached OTA manifest and update notifications, then immediately re-checks for updates when automatic updates are on. Toolbox Phase 1 (sqlmap, ffuf, Nikto, WhatWeb, WPScan) remains included. Based on StrykerOSS 6.5.1 by zalexdev. arm64-v8a.",
+      "newsDate": "2027-01-01",
+      "newsUrl": "https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/tag/v6.5.1-ghatak.6",
+      "imageUrl": "",
+      "pinned": true,
+      "actionbutton1": true,
+      "actionbutton1text": "Open release",
+      "actionbutton1url": "https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/tag/v6.5.1-ghatak.6",
+      "actionbutton2": false,
+      "actionbutton2text": "",
+      "actionbutton2url": ""
+    },
     {
       "id": 7,
       "title": "GhatakOSS 6.5.1-ghatak.5 — Toolbox Phase 1: sqlmap, ffuf, Nikto, WhatWeb, WPScan",

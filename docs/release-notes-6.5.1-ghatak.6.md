@@ -28,15 +28,15 @@ Toolbox — the drawer hub with five on-demand Kali web app testing tools (sqlma
 
 ## Release & delivery
 
-- Published **{{WHEN}}** via a `workflow_dispatch` run (`dry_run=false`, run `{{RUN_ID}}`) of `.github/workflows/release-scheduled.yml` on commit `{{COMMIT}}`.
+- Published **1 January 2027, 21:27 IST** via a `workflow_dispatch` run (`dry_run=false`, run `53161781232`) of `.github/workflows/release-scheduled.yml` on commit `6a1ac99675b8a47cbeefebe984446177a5595b1e`.
 - The scheduled retry ticks on 15 Jan 2027 remain armed and skip as already-published no-ops because both OTA manifests report `versionCode 6516`.
-- Built, signed and verified (`apksigner verify --print-certs`) by the release workflow; APK uploaded as `{{APK_NAME}}`.
+- Built, signed and verified (`apksigner verify --print-certs`) by the release workflow; APK uploaded as `GhatakOSS-6.5.1-ghatak.6.apk`.
 
 ## Release facts
 
 - Version `6.5.1-ghatak.6` (`versionCode 6516`), arm64-v8a, Android 7.0+.
-- GitHub release [`v6.5.1-ghatak.6`](https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/tag/v6.5.1-ghatak.6), release id `{{RELEASE_ID}}`, asset id `{{ASSET_ID}}`.
-- APK `{{APK_NAME}}` — **{{SIZE_HUMAN}} bytes**, SHA-256 `{{SHA256}}`.
+- GitHub release [`v6.5.1-ghatak.6`](https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/tag/v6.5.1-ghatak.6), release id `506635588`, asset id `984561314`.
+- APK `GhatakOSS-6.5.1-ghatak.6.apk` — **99,498,381 bytes**, SHA-256 `4a3e5614c9dabab04fdc438562854cb2509b3c014371477ed24567ac17917d51`.
 - OTA manifests `ghatak_manifest.json` and `stryker_manifest.json` are byte-identical and point at this release (`6516`).
 - Works rooted and rootless (arm64-v8a). Authorised testing only.
 

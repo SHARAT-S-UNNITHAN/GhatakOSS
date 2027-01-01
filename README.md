@@ -2,11 +2,11 @@
 ![GhatakOSS Logo](https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/blob/main/images/GhatakOSSlogo.png?raw=1)
 
 <p align="center">
-  <a href="https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/latest"><img alt="Latest release" src="https://img.shields.io/badge/release-v6.5.1--ghatak.5-22c55e?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/latest"><img alt="Latest release" src="https://img.shields.io/badge/release-6--5--1-ghatak--6-22c55e?style=for-the-badge&logo=android&logoColor=white"></a>
   <a href="history/README.md"><img alt="Development history" src="https://img.shields.io/badge/development%20history-daily%20log-0f766e?style=for-the-badge&logo=gitbook&logoColor=white"></a>
   <a href="CHANGELOG.md"><img alt="Changelog" src="https://img.shields.io/badge/changelog-releases-0ea5e9?style=for-the-badge&logo=markdown&logoColor=white"></a>
   <a href="LICENSE"><img alt="License GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-8b5cf6?style=for-the-badge&logo=gnu&logoColor=white"></a>
-  <a href="docs/release-notes-6.5.1-ghatak.5.md"><img alt="Toolbox release notes" src="https://img.shields.io/badge/release%20notes-6.5.1--ghatak.5-0ea5e9?style=for-the-badge&logo=readme&logoColor=white"></a>
+  <a href="docs/release-notes-6.5.1-ghatak.6.md"><img alt="Release notes" src="https://img.shields.io/badge/release%20notes-6--5--1-ghatak--6-0ea5e9?style=for-the-badge&logo=readme&logoColor=white"></a>
 </p>
 
 > A free and open-source mobile pentest suite for Android, based on **StrykerOSS**.
@@ -21,8 +21,8 @@ GhatakOSS Cyber Emblem and the new Toolbox (Phase 1 web app testing: sqlmap, ffu
 WPScan)**.
 
 - **Package / applicationId**: `com.sharat.ghatakoss`
-- **Version**: 6.5.1-ghatak.6 (`versionCode 6516`) in source — not yet published; latest release is 6.5.1-ghatak.5 (`6515`), fork of upstream StrykerOSS 6.5.1 (`7590566`)
-- **Latest release**: 6.5.1-ghatak.5 (`versionCode 6515`) — Toolbox Phase 1, released **1 January 2027, 20:54 IST** via a `workflow_dispatch` run of [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml) — ahead of its scheduled target of 15 January 2027, 12:00 IST — so the signed APK could be delivered immediately; the 15 Jan retry ticks stay armed and skip as already-published no-ops; OTA manifests now point at this release
+- **Version**: 6.5.1-ghatak.6 (`versionCode 6516`), fork of upstream StrykerOSS 6.5.1 (`7590566`)
+- **Latest release**: 6.5.1-ghatak.6 (`versionCode 6516`) — Clear update data button, released **1 January 2027, 21:27 IST** via a `workflow_dispatch` run of [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml) (`dry_run=false`, run `53161781232`) — ahead of the scheduled target of 15 January 2027, 12:00 IST — so the signed APK could be delivered immediately; the 15 Jan retry ticks stay armed and skip as already-published no-ops; OTA manifests now point at this release
 - **Min SDK**: 24 (Android 7.0) · **Target SDK**: 37 · **ABI**: arm64-v8a
 - **License**: [GNU GPL v3.0](LICENSE)
 - **Upstream**: [github.com/zalexdev/strykerapp](https://github.com/zalexdev/strykerapp)
@@ -51,6 +51,7 @@ plus a release timeline and an at-a-glance dashboard.
 
 | Date (IST) | Milestone | What was implemented / changed | Daily log |
 | --- | --- | --- | --- |
+| **1 Jan 2027** · 21:27 | **`v6.5.1-ghatak.6`** | **Clear update data** button in Settings → System → Automatic updates — clears downloaded update APK/partial file, pending flags, cached manifest and update notifications, then re-checks immediately when auto-update is on; built, signed and published via `workflow_dispatch` (`dry_run=false`, run `53161781232`) | [`2027-01-01.md`](history/2027-01-01.md) |
 | **1 Jan 2027** · 20:54 | **`v6.5.1-ghatak.5`** | **Toolbox — Phase 1: web app testing** — new drawer hub + five on-demand Kali tools (sqlmap, ffuf, Nikto, WhatWeb, WPScan), inline help, live output, parsed findings, report export; 7 UI mockups in `docs/screenshots/`; built, signed and published via `workflow_dispatch` (`dry_run=false`, run `53157943482`) ahead of the 15 Jan 2027 scheduled target — the 15 Jan retry ticks now skip as already-published no-ops | [`2027-01-01.md`](history/2027-01-01.md) |
 | **1 Jan 2027** · 12:00 | **`v6.5.1-ghatak.4`** | **Concept G · Soft UI** with 24 palette themes, Neon GhatakOSS Cyber Emblem, creator credits, `ui-designs/` archive — released via manual `workflow_dispatch` (run `53152668800`) after GitHub dropped the `30 6 1 1 *` cron trigger | [`2027-01-01.md`](history/2027-01-01.md) |
 | **26 Dec 2026** · 22:49 | **`v6.5.1-ghatak.3`** | **Automatic updates** — 15-minute background checks + check on launch, automatic APK download with SHA-256 verification, **silent install with root** (`su` + `pm install -r`), automatic system-installer fallback on non-root/rootless, "Update ready to install" notification, **Settings → System → Automatic updates** toggle (EN + ZH) | [`2026-12-26.md`](history/2026-12-26.md) |
@@ -115,6 +116,10 @@ CI with no phone attached). Full gallery: [`docs/screenshots/`](docs/screenshots
 <!-- SCHEDULED_RELEASE_65_START -->
 > **Released:** `v6.5.1-ghatak.5` (**Toolbox — Phase 1: web app testing**) was built, signed and published on **1 January 2027, 20:54 IST** via a `workflow_dispatch` run of [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml) — ahead of its scheduled target of 15 January 2027, 12:00 IST — so the signed APK could be delivered immediately; the 15 Jan retry ticks stay armed and skip as already-published no-ops. OTA manifests now point at this release. SHA-256: `60e4fea42fb73c890b28b98de5d9165c523a5be63327e4a5398f0c0445124dec`.
 <!-- SCHEDULED_RELEASE_65_END -->
+
+<!-- SCHEDULED_RELEASE_66_START -->
+> **Released:** `v6.5.1-ghatak.6` (**Clear update data button**) was built, signed and published on **1 January 2027, 21:27 IST** via a `workflow_dispatch` run of [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml) (`dry_run=false`, run `53161781232`) — ahead of the scheduled target of 15 January 2027, 12:00 IST — so the signed APK could be delivered immediately; the 15 Jan retry ticks stay armed and skip as already-published no-ops. Release notes: [`docs/release-notes-6.5.1-ghatak.6.md`](docs/release-notes-6.5.1-ghatak.6.md). SHA-256: `4a3e5614c9dabab04fdc438562854cb2509b3c014371477ed24567ac17917d51`.
+<!-- SCHEDULED_RELEASE_66_END -->
 
 ---
 
