@@ -237,7 +237,7 @@ def main():
         "> **Released:** `v6.5.1-ghatak.5` (**Toolbox — Phase 1: web app testing**) was built, signed and "
         "published on **15 January 2027, 12:00 IST** by "
         "[`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml) "
-        "(primary cron `30 6 15 1 *` UTC + retry ticks; no manual trigger needed). "
+        "(primary cron `30 6 15 1 *` UTC + retry ticks over 15 Jan 2027 IST). "
         "OTA manifests now point at this release. SHA-256: `" + sha256 + "`.\n"
         "<!-- SCHEDULED_RELEASE_65_END -->"
     )
@@ -261,6 +261,11 @@ def main():
                           "", changelog_md, count=1, flags=re.M)
     changelog_md = re.sub(r"^> `6\.5\.1-ghatak\.4` until the workflow publishes this version\..*$",
                           "", changelog_md, count=1, flags=re.M)
+    for preamble_pat in (
+            r"^> `\.github/workflows/release-scheduled\.yml` \(primary cron[^\n]*\n",
+            r"^> `\*/30 \* 15 1 \*`[^\n]*\n",
+            r"^> The live release and OTA manifests stay on `6\.5\.1-ghatak\.4`[^\n]*\n"):
+        changelog_md = re.sub(preamble_pat, "", changelog_md, count=1, flags=re.M)
     changelog_md = re.sub(r"\n{3,}", "\n\n", changelog_md)
     write("CHANGELOG.md", changelog_md)
 
@@ -298,6 +303,9 @@ def main():
     hist_readme = hist_readme.replace("Next release 1 Jan 2027 12:00 IST", "Latest release 15 Jan 2027 12:00 IST")
     hist_readme = hist_readme.replace("next--1%20Jan%202027%2012%3A00%20IST-f59e0b",
                                       "latest--15%20Jan%202027%2012%3A00%20IST-22c55e")
+    hist_readme = hist_readme.replace("Next release 15 Jan 2027 12:00 IST", "Latest release 15 Jan 2027 12:00 IST")
+    hist_readme = hist_readme.replace("next--15%20Jan%202027%2012%3A00%20IST-f59e0b",
+                                      "latest--15%20Jan%202027%2012%3A00%20IST-22c55e")
     hist_readme = re.sub(
         r"(\|[^\n]*Latest release \| )\*\*`v6\.5\.1-ghatak\.4`\*\*[^\n]*\|",
         r"\1**`v6.5.1-ghatak.5`** — 15 Jan 2027, 12:00 IST (Toolbox Phase 1, automated) |",
@@ -317,8 +325,8 @@ def main():
     hist_readme = re.sub(r"\|[^\n]*Releases shipped[^\n]*\n", _shipped, hist_readme, count=1)
     published_row = (
         "| **15 Jan 2027 · 12:00** | **`v6.5.1-ghatak.5`** | **Toolbox — Phase 1**: sqlmap, ffuf, Nikto, "
-        "WhatWeb, WPScan with on-demand install, parsed findings and report export — released by the "
-        f"scheduled workflow (with retry ticks) | [release](https://github.com/{REPO}/releases/tag/{TAG}) "
+        "WhatWeb, WPScan with on-demand install, parsed findings and report export — published by the "
+        f"scheduled release workflow (primary cron + retry ticks) | [release](https://github.com/{REPO}/releases/tag/{TAG}) "
         "· [`2027-01-15.md`](2027-01-15.md) |\n"
     )
     if "2027-01-15.md" not in hist_readme.split("Release timeline")[-1]:
