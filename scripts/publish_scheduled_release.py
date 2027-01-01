@@ -138,10 +138,12 @@ def main():
     asset = None
     for attempt in range(4):
         try:
-            asset = api("POST", upload_url, data=apk_bytes, raw=True, headers={
+            _status, payload = api("POST", upload_url, data=apk_bytes, raw=True, headers={
                 "Content-Type": "application/vnd.android.package-archive",
             })
-            break
+            asset = json.loads(payload.decode("utf-8")) if payload else None
+            if asset:
+                break
         except Exception as e:
             log(f"Upload attempt {attempt + 1} failed: {e}")
             time.sleep(5 * (attempt + 1))
