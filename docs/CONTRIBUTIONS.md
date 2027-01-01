@@ -95,3 +95,9 @@ and click through to the commits.
 
 - `.github/workflows/release-scheduled.yml`, `scripts/publish_scheduled_release.py` — automated 1 Jan 2027 12:00 IST build/sign/release/manifest update.
 - Published APK `GhatakOSS-6.5.1-ghatak.4.apk` (99466606 bytes, SHA-256 `7f6191bc8d9cea6b65c913cedf4bb082a3431064f35721b82204ccb0f8d4360b`).
+
+## 2027-01-01 — v6.5.1-ghatak.5 (release)
+
+- Published signed APK `GhatakOSS-6.5.1-ghatak.5.apk` (99495645 bytes, SHA-256 `60e4fea42fb73c890b28b98de5d9165c523a5be63327e4a5398f0c0445124dec`).
+- OTA manifests `ghatak_manifest.json` and `stryker_manifest.json` updated byte-identically to `6.5.1-ghatak.5` (`versionCode 6515`); README, CHANGELOG, history and release notes updated.
+- Release built, signed, uploaded and documented by `.github/workflows/release-scheduled.yml` and `scripts/publish_scheduled_release.py` (workflow_dispatch 1 Jan 2027 20:54 IST).

@@ -2,8 +2,8 @@
 
 <p align="center">
   <img alt="Daily log" src="https://img.shields.io/badge/daily%20log-updated%20with%20every%20change-0f766e?style=for-the-badge&logo=gitbook&logoColor=white">
-  <img alt="Latest release" src="https://img.shields.io/badge/latest-v6.5.1--ghatak.4-22c55e?style=for-the-badge&logo=android&logoColor=white">
-  <img alt="Next release 15 Jan 2027 12:00 IST" src="https://img.shields.io/badge/next--15%20Jan%202027%2012%3A00%20IST-f59e0b?style=for-the-badge&logo=githubactions&logoColor=white">
+  <img alt="Latest release" src="https://img.shields.io/badge/latest-v6.5.1--ghatak.5-22c55e?style=for-the-badge&logo=android&logoColor=white">
+  <img alt="Latest release 15 Jan 2027 12:00 IST" src="https://img.shields.io/badge/latest--15%20Jan%202027%2012%3A00%20IST-22c55e?style=for-the-badge&logo=githubactions&logoColor=white">
   <img alt="Fork of StrykerOSS" src="https://img.shields.io/badge/fork%20of-StrykerOSS%206.5.1-8b5cf6?style=for-the-badge&logo=github&logoColor=white">
 </p>
 
@@ -19,9 +19,9 @@
 | | |
 | --- | --- |
 | 🚀 Fork started | **23 Dec 2026**, 22:36 IST (`f6177cf`) |
-| 🏷️ Latest release | **`v6.5.1-ghatak.4`** — 1 Jan 2027, 12:00 IST (automated) |
-| 📦 Releases shipped | **4** — `v6.5.1-ghatak.1` → `v6.5.1-ghatak.2` → `v6.5.1-ghatak.3` → `v6.5.1-ghatak.4` |
-| 🆕 Latest feature | **Toolbox — Phase 1 (web app testing)** — sqlmap, ffuf, Nikto, WhatWeb and WPScan installed on demand inside the chroot, with inline help, parsed findings and report export (`6.5.1-ghatak.5`, scheduled 15 Jan 2027 12:00 IST with retry ticks) |
+| 🏷️ Latest release | **`v6.5.1-ghatak.5`** — 1 January 2027, 20:54 IST (Toolbox Phase 1, via `workflow_dispatch`) |
+| 📦 Releases shipped | **5** — `v6.5.1-ghatak.1` → `v6.5.1-ghatak.2` → `v6.5.1-ghatak.3` → `v6.5.1-ghatak.4` → `v6.5.1-ghatak.5` |
+| 🆕 Latest feature | **Toolbox — Phase 1 (web app testing)** — sqlmap, ffuf, Nikto, WhatWeb, WPScan with on-demand install, live output, findings and report export (`v6.5.1-ghatak.5`) |
 | 📈 Fork commits logged | **20** (23–26 Dec 2026) |
 | 📱 App | `com.sharat.ghatakoss` · arm64-v8a · rooted **and** rootless |
 
@@ -31,7 +31,7 @@
 
 | Date | Log | Headline |
 | --- | --- | --- |
-| **1 Jan 2027** | [`2027-01-01.md`](2027-01-01.md) | **`v6.5.1-ghatak.4`** — Concept G Soft UI, 24 palettes, Neon emblem, creator credits, UI design archive (published via `workflow_dispatch` after GitHub dropped the cron); later that day **Toolbox Phase 1** built for `.5` |
+| **1 Jan 2027** | [`2027-01-01.md`](2027-01-01.md) | **`v6.5.1-ghatak.4`** — Concept G Soft UI, 24 palettes, Neon emblem, creator credits, UI design archive (published via `workflow_dispatch` after GitHub dropped the cron); later that day **Toolbox Phase 1** built for `.5`; later: **`v6.5.1-ghatak.5`** released 20:54 IST via `workflow_dispatch` |
 | **26 Dec 2026** | [`2026-12-26.md`](2026-12-26.md) | Automatic updates (`v6.5.1-ghatak.3`) published; UI design archive + **Concept G Soft UI with 24 palettes**, Neon emblem, creator credits, scheduled `.4` release automation |
 | **24 Dec 2026** | [`2026-12-24.md`](2026-12-24.md) | Full GhatakOSS rename of app + guest tooling, logo uploaded to README |
 | **23 Dec 2026** | [`2026-12-23.md`](2026-12-23.md) | Fork born: own package, CI artifacts, own release channel + manifest, brand logo/icon, docs, first release |
@@ -42,6 +42,7 @@
 
 | Date & time (IST) | Version | Highlights | Evidence |
 | --- | --- | --- | --- |
+| **1 Jan 2027 · 20:54** | **`v6.5.1-ghatak.5`** | **Toolbox — Phase 1**: sqlmap, ffuf, Nikto, WhatWeb, WPScan with on-demand install, parsed findings and report export — published by the workflow_dispatch 1 Jan 2027 20:54 IST | [release](https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/tag/v6.5.1-ghatak.5) · [`2027-01-01.md`](2027-01-01.md) |
 | **1 Jan 2027 · 12:00** | **`v6.5.1-ghatak.4`** | Concept G Soft UI themes (24 palettes), Neon GhatakOSS Cyber Emblem, creator credits, `ui-designs/` archive — scheduled workflow dispatched manually (run `53152668800`) after GitHub dropped the cron trigger | [release](https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/tag/v6.5.1-ghatak.4) · [`2027-01-01.md`](2027-01-01.md) |
 | **26 Dec 2026 · 22:49** | **`v6.5.1-ghatak.3`** | Automatic self-update pipeline + Settings toggle; manifests point here | [release](https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/tag/v6.5.1-ghatak.3) · [`5d61b23`](https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/commit/5d61b23) |
 | **26 Dec 2026 · 20:37** | **`v6.5.1-ghatak.2`** | Release build of the full GhatakOSS rebrand (committed 24 Dec 00:08) + updated manifests | [release](https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/tag/v6.5.1-ghatak.2) · [`8ee460c`](https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/commit/8ee460c) |

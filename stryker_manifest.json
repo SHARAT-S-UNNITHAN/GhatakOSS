@@ -64,15 +64,30 @@
     }
   },
   "app": {
-    "versionCode": 6514,
-    "versionName": "6.5.1-ghatak.4",
-    "url": "https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/download/v6.5.1-ghatak.4/GhatakOSS-6.5.1-ghatak.4.apk",
-    "sha256": "7f6191bc8d9cea6b65c913cedf4bb082a3431064f35721b82204ccb0f8d4360b",
-    "size": 99466606,
+    "versionCode": 6515,
+    "versionName": "6.5.1-ghatak.5",
+    "url": "https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/download/v6.5.1-ghatak.5/GhatakOSS-6.5.1-ghatak.5.apk",
+    "sha256": "60e4fea42fb73c890b28b98de5d9165c523a5be63327e4a5398f0c0445124dec",
+    "size": 99495645,
     "mandatory": false,
-    "changelog": "GhatakOSS 6.5.1-ghatak.4 — Soft UI (Concept G), 24 themes, Neon emblem, credits & UI design archive (based on StrykerOSS 6.5.1 by zalexdev).\n\n- Concept G Soft UI / Claymorphism implemented in the app\n- Settings > Appearance & Soft UI themes: 24 palettes with light + dark tonal roles\n- New Neon GhatakOSS Cyber Emblem app icon and brand logo\n- Creator credits for Sharat S Unnithan (GitHub, LinkedIn, YouTube, Instagram)\n- ui-designs/ folder with all 10 Material 3 concepts (A-J)\n- Released automatically on 1 Jan 2027, 12:00 IST\n\nWorks rooted and rootless (arm64-v8a)."
+    "changelog": "GhatakOSS 6.5.1-ghatak.5 — Toolbox Phase 1: web app testing tools (based on StrykerOSS 6.5.1 by zalexdev).\n\n- New Toolbox hub with Kali web tools installed on demand inside the chroot\n- SQL Injection (sqlmap) with batch mode, live log and confirmed injection findings\n- Content Discovery (ffuf) with Wordlists picker, extensions and status parsing\n- Web Server Scan (Nikto), Tech Fingerprint (WhatWeb), WordPress Scan (WPScan)\n- Inline help, live output, parsed findings and one-tap report export\n- Reliable scheduled release with retry ticks\n\nWorks rooted and rootless (arm64-v8a). Authorized testing only."
   },
   "news": [
+    {
+      "id": 7,
+      "title": "GhatakOSS 6.5.1-ghatak.5 — Toolbox Phase 1: sqlmap, ffuf, Nikto, WhatWeb, WPScan",
+      "description": "The new Toolbox brings Kali web app testing tools to GhatakOSS: SQL Injection (sqlmap), Content Discovery (ffuf), Web Server Scan (Nikto), Tech Fingerprint (WhatWeb) and WordPress Scan (WPScan). Install on demand inside the chroot, run with inline help, watch live output, collect parsed findings and export the report. No root or USB adapter needed. Based on StrykerOSS 6.5.1 by zalexdev. arm64-v8a.",
+      "newsDate": "2027-01-01",
+      "newsUrl": "https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/tag/v6.5.1-ghatak.5",
+      "imageUrl": "",
+      "pinned": true,
+      "actionbutton1": true,
+      "actionbutton1text": "Open release",
+      "actionbutton1url": "https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/tag/v6.5.1-ghatak.5",
+      "actionbutton2": false,
+      "actionbutton2text": "",
+      "actionbutton2url": ""
+    },
     {
       "id": 6,
       "title": "GhatakOSS 6.5.1-ghatak.4 — Soft UI themes & 24 palettes",

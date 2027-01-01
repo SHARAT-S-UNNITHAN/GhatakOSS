@@ -2,11 +2,11 @@
 ![GhatakOSS Logo](https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/blob/main/images/GhatakOSSlogo.png?raw=1)
 
 <p align="center">
-  <a href="https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/latest"><img alt="Latest release" src="https://img.shields.io/badge/release-v6.5.1--ghatak.4-22c55e?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/latest"><img alt="Latest release" src="https://img.shields.io/badge/release-v6.5.1--ghatak.5-22c55e?style=for-the-badge&logo=android&logoColor=white"></a>
   <a href="history/README.md"><img alt="Development history" src="https://img.shields.io/badge/development%20history-daily%20log-0f766e?style=for-the-badge&logo=gitbook&logoColor=white"></a>
   <a href="CHANGELOG.md"><img alt="Changelog" src="https://img.shields.io/badge/changelog-releases-0ea5e9?style=for-the-badge&logo=markdown&logoColor=white"></a>
   <a href="LICENSE"><img alt="License GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-8b5cf6?style=for-the-badge&logo=gnu&logoColor=white"></a>
-  <a href=".github/workflows/release-scheduled.yml"><img alt="Next release 15 Jan 2027 12:00 IST" src="https://img.shields.io/badge/next%20release-15%20Jan%202027%2012%3A00%20IST-f59e0b?style=for-the-badge&logo=githubactions&logoColor=white"></a>
+  <a href=".github/workflows/release-scheduled.yml"><img alt="Next release 15 Jan 2027 12:00 IST" src="https://img.shields.io/badge/latest%20release-15%20Jan%202027%2012%3A00%20IST-22c55e?style=for-the-badge&logo=githubactions&logoColor=white"></a>
 </p>
 
 > A free and open-source mobile pentest suite for Android, based on **StrykerOSS**.
@@ -21,8 +21,8 @@ GhatakOSS Cyber Emblem and the new Toolbox (Phase 1 web app testing: sqlmap, ffu
 WPScan)**.
 
 - **Package / applicationId**: `com.sharat.ghatakoss`
-- **Version**: 6.5.1-ghatak.4 (`versionCode 6514`), fork of upstream StrykerOSS 6.5.1 (`7590566`)
-- **Next release**: 6.5.1-ghatak.5 (`versionCode 6515`) — **Toolbox Phase 1** (sqlmap, ffuf, Nikto, WhatWeb, WPScan), scheduled for **15 January 2027, 12:00 IST** and built, signed and published by [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml) (primary cron `30 6 15 1 *` UTC + retry ticks so a dropped trigger is picked up automatically); the live release and OTA manifests stay on `6.5.1-ghatak.4` until then
+- **Version**: 6.5.1-ghatak.5 (`versionCode 6515`), fork of upstream StrykerOSS 6.5.1 (`7590566`)
+- **Latest release**: 6.5.1-ghatak.5 (`versionCode 6515`) — Toolbox Phase 1, released **1 January 2027, 20:54 IST** via a `workflow_dispatch` run of [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml) — ahead of its scheduled target of 15 January 2027, 12:00 IST — so the signed APK could be delivered immediately; the 15 Jan retry ticks stay armed and skip as already-published no-ops; OTA manifests now point at this release
 - **Min SDK**: 24 (Android 7.0) · **Target SDK**: 37 · **ABI**: arm64-v8a
 - **License**: [GNU GPL v3.0](LICENSE)
 - **Upstream**: [github.com/zalexdev/strykerapp](https://github.com/zalexdev/strykerapp)
@@ -111,11 +111,7 @@ CI with no phone attached). Full gallery: [`docs/screenshots/`](docs/screenshots
 ![Phase 1 release](https://img.shields.io/badge/Phase%201-15%20Jan%202027%2012%3A00%20IST-f59e0b?style=for-the-badge&logo=githubactions&logoColor=white)
 
 <!-- SCHEDULED_RELEASE_65_START -->
-> **Scheduled:** `v6.5.1-ghatak.5` (**Toolbox — Phase 1: web app testing**) is scheduled for
-> **15 January 2027, 12:00 IST**. [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml)
-> builds, signs and publishes it from primary cron `30 6 15 1 *` UTC plus retry ticks (a dropped
-> trigger is retried automatically until the release exists; already-published ticks are no-ops).
-> OTA manifests stay on `6.5.1-ghatak.4` until this release publishes.
+> **Released:** `v6.5.1-ghatak.5` (**Toolbox — Phase 1: web app testing**) was built, signed and published on **1 January 2027, 20:54 IST** via a `workflow_dispatch` run of [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml) — ahead of its scheduled target of 15 January 2027, 12:00 IST — so the signed APK could be delivered immediately; the 15 Jan retry ticks stay armed and skip as already-published no-ops. OTA manifests now point at this release. SHA-256: `60e4fea42fb73c890b28b98de5d9165c523a5be63327e4a5398f0c0445124dec`.
 <!-- SCHEDULED_RELEASE_65_END -->
 
 ---

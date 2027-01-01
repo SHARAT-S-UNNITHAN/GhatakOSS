@@ -11,13 +11,9 @@ the upstream version they are based on plus a fork suffix (`<upstream>-ghatak.<n
 > added** on top. A per-change contribution log with commit references lives in
 > [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md).
 
-## [6.5.1-ghatak.5] — 2027-01-15 (scheduled)
+## [6.5.1-ghatak.5] — 2027-01-01
 
-> Version bumped in `app/build.gradle` (`versionCode 6515`) and scheduled to be built, signed
-> and published automatically on **15 January 2027, 12:00 IST** by
-> `.github/workflows/release-scheduled.yml` (primary cron `30 6 15 1 *` UTC + retry ticks
-> `*/30 * 15 1 *` and `0 19 14 1 *` UTC; IST date guard; idempotent).
-> The live release and OTA manifests stay on `6.5.1-ghatak.4` until the workflow publishes `.5`.
+> Version bumped in `app/build.gradle` (`versionCode 6515`), built, signed and published on **1 January 2027, 20:54 IST** via a `workflow_dispatch` run of `.github/workflows/release-scheduled.yml`, ahead of the scheduled target of 15 January 2027, 12:00 IST (retry ticks remain armed and no-op once published). OTA manifests now point at `6.5.1-ghatak.5`.
 
 ### Added
 - **Toolbox hub (Phase 1 — web app testing)** — new drawer entry `Toolbox` opening a hub of five
