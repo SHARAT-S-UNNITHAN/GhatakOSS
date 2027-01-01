@@ -11,7 +11,7 @@ the upstream version they are based on plus a fork suffix (`<upstream>-ghatak.<n
 > added** on top. A per-change contribution log with commit references lives in
 > [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md).
 
-## [6.5.1-ghatak.4] — scheduled for 2027-01-01 (1 Jan 2027, 12:00 IST)
+## [6.5.1-ghatak.4] — 2027-01-01
 
 > Version bumped in `app/build.gradle` (`versionCode 6514`) and scheduled to be built, signed
 > and published automatically on **1 January 2027, 12:00 IST** by

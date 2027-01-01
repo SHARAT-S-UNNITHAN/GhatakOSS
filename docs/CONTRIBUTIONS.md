@@ -73,3 +73,8 @@ and click through to the commits.
 - Release notes for every version should mention both: *"based on StrykerOSS by zalexdev"* and
   *"new in this release: …"* (your changes).
 - Keep `LICENSE` and `NOTICE.md` intact — they protect both upstream's credit and yours.
+
+## 2027-01-01 — v6.5.1-ghatak.4 (scheduled release)
+
+- `.github/workflows/release-scheduled.yml`, `scripts/publish_scheduled_release.py` — automated 1 Jan 2027 12:00 IST build/sign/release/manifest update.
+- Published APK `GhatakOSS-6.5.1-ghatak.4.apk` (99466606 bytes, SHA-256 `7f6191bc8d9cea6b65c913cedf4bb082a3431064f35721b82204ccb0f8d4360b`).

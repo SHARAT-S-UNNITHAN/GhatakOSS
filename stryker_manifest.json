@@ -64,15 +64,30 @@
     }
   },
   "app": {
-    "versionCode": 6513,
-    "versionName": "6.5.1-ghatak.3",
-    "url": "https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/download/v6.5.1-ghatak.3/GhatakOSS-6.5.1-ghatak.3.apk",
-    "sha256": "d265c5c7ffd3800873387e150c10223d8f850e1037c9d95355835b34893dbfab",
-    "size": 98991761,
+    "versionCode": 6514,
+    "versionName": "6.5.1-ghatak.4",
+    "url": "https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/download/v6.5.1-ghatak.4/GhatakOSS-6.5.1-ghatak.4.apk",
+    "sha256": "7f6191bc8d9cea6b65c913cedf4bb082a3431064f35721b82204ccb0f8d4360b",
+    "size": 99466606,
     "mandatory": false,
-    "changelog": "GhatakOSS 6.5.1-ghatak.3 — automatic updates (based on StrykerOSS 6.5.1 by zalexdev).\n\n- Checks for a new release every 15 minutes and on every app start\n- Downloads the new APK automatically in the background and verifies its SHA-256\n- Rooted devices: installs silently via su + pm install -r, no dialog\n- Non-root / rootless: one-time \"Install unknown apps\" permission, then Android system installer opens automatically (or tap the \"Update ready to install\" notification)\n- Settings > System > Automatic updates toggle (on by default); off restores the manual update dialog\n\nWorks rooted and rootless (arm64-v8a)."
+    "changelog": "GhatakOSS 6.5.1-ghatak.4 — Soft UI (Concept G), 24 themes, Neon emblem, credits & UI design archive (based on StrykerOSS 6.5.1 by zalexdev).\n\n- Concept G Soft UI / Claymorphism implemented in the app\n- Settings > Appearance & Soft UI themes: 24 palettes with light + dark tonal roles\n- New Neon GhatakOSS Cyber Emblem app icon and brand logo\n- Creator credits for Sharat S Unnithan (GitHub, LinkedIn, YouTube, Instagram)\n- ui-designs/ folder with all 10 Material 3 concepts (A-J)\n- Released automatically on 1 Jan 2027, 12:00 IST\n\nWorks rooted and rootless (arm64-v8a)."
   },
   "news": [
+    {
+      "id": 6,
+      "title": "GhatakOSS 6.5.1-ghatak.4 — Soft UI themes & 24 palettes",
+      "description": "Concept G Soft UI / Claymorphism is here: puffy clay cards, 24 Material 3 palettes (light + dark) under Settings > Appearance & Soft UI themes, the new Neon GhatakOSS Cyber Emblem icon and creator credits for Sharat S Unnithan. Based on StrykerOSS 6.5.1 by zalexdev. arm64-v8a.",
+      "newsDate": "2027-01-01",
+      "newsUrl": "https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/tag/v6.5.1-ghatak.4",
+      "imageUrl": "",
+      "pinned": true,
+      "actionbutton1": true,
+      "actionbutton1text": "Open release",
+      "actionbutton1url": "https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/tag/v6.5.1-ghatak.4",
+      "actionbutton2": false,
+      "actionbutton2text": "",
+      "actionbutton2url": ""
+    },
     {
       "id": 5,
       "title": "GhatakOSS 6.5.1-ghatak.3 — Automatic updates",

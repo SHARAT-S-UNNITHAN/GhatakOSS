@@ -2,7 +2,7 @@
 ![GhatakOSS Logo](https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/blob/main/images/GhatakOSSlogo.png?raw=1)
 
 <p align="center">
-  <a href="https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/latest"><img alt="Latest release" src="https://img.shields.io/badge/release-v6.5.1--ghatak.3-22c55e?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/latest"><img alt="Latest release" src="https://img.shields.io/badge/release-v6.5.1--ghatak.4-22c55e?style=for-the-badge&logo=android&logoColor=white"></a>
   <a href="history/README.md"><img alt="Development history" src="https://img.shields.io/badge/development%20history-daily%20log-0f766e?style=for-the-badge&logo=gitbook&logoColor=white"></a>
   <a href="CHANGELOG.md"><img alt="Changelog" src="https://img.shields.io/badge/changelog-releases-0ea5e9?style=for-the-badge&logo=markdown&logoColor=white"></a>
   <a href="LICENSE"><img alt="License GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-8b5cf6?style=for-the-badge&logo=gnu&logoColor=white"></a>
@@ -19,7 +19,7 @@ cracking, WiFi attacks, BLE WhisperPair, HID / DuckyScript injection, USB Arsena
 and adds our own branding, UI changes and features on top.
 
 - **Package / applicationId**: `com.sharat.ghatakoss`
-- **Version**: 6.5.1-ghatak.3 (`versionCode 6513`), fork of upstream StrykerOSS 6.5.1 (`7590566`)
+- **Version**: 6.5.1-ghatak.4 (`versionCode 6514`), fork of upstream StrykerOSS 6.5.1 (`7590566`)
 - **Next release**: 6.5.1-ghatak.4 (`versionCode 6514`) — scheduled for **1 January 2027, 12:00 IST**, built, signed and published automatically by [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml); the live release and OTA manifests stay on `6.5.1-ghatak.3` until then
 - **Min SDK**: 24 (Android 7.0) · **Target SDK**: 37 · **ABI**: arm64-v8a
 - **License**: [GNU GPL v3.0](LICENSE)
@@ -62,15 +62,7 @@ plus a release timeline and an at-a-glance dashboard.
 ## Soft UI themes, Neon emblem & scheduled release
 
 <!-- SCHEDULED_RELEASE_START -->
-> **Scheduled:** `v6.5.1-ghatak.4` is set to be built, signed and published automatically on
-> **1 January 2027, 12:00 IST** by
-> [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml)
-> (`cron: '30 6 1 1 *'` UTC = 12:00 IST, with an IST date guard). Until then, the live release
-> and both OTA manifests stay on [`v6.5.1-ghatak.3`](https://github.com/SHARAT-S-UNNITHAN/GhatakOSS/releases/tag/v6.5.1-ghatak.3).
-
-> **Pre-flight verified:** a manual dry-run (`workflow_dispatch`) on 26 Dec 2026 built, signed and
-> signature-verified the `6.5.1-ghatak.4` release APK successfully (run `51989606071`) without
-> publishing; OTA manifests were not changed.
+> **Released:** `v6.5.1-ghatak.4` was built, signed and published automatically on **1 January 2027, 12:00 IST** by [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml) (Workflow run triggered by the `30 6 1 1 *` UTC cron). OTA manifests now point at this release. SHA-256: `7f6191bc8d9cea6b65c913cedf4bb082a3431064f35721b82204ccb0f8d4360b`.
 <!-- SCHEDULED_RELEASE_END -->
 
 **Concept G · Soft UI / Claymorphism** is the selected Material 3 direction, now built into the app:
