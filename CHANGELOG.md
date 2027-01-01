@@ -11,6 +11,18 @@ the upstream version they are based on plus a fork suffix (`<upstream>-ghatak.<n
 > added** on top. A per-change contribution log with commit references lives in
 > [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md).
 
+## [6.5.1-ghatak.6] — Unreleased
+
+> Version bumped in `app/build.gradle` (`versionCode 6516`) with the **Clear update data** button. Not yet published: OTA manifests and the live release remain on `6.5.1-ghatak.5` (`6515`).
+
+### Added
+- **Clear update data button** in `Settings → System → Automatic updates`: removes the downloaded
+  update APK and any `.part` file, pending/permission/install-notified flags, the cached OTA
+  manifest and update notifications; keeps the automatic-updates toggle and, when it is enabled,
+  immediately queues a fresh update check. Added `AutoUpdater.clearUpdateData`,
+  `ManifestService.clearCache`, `UpdateScheduler.cancelNow`, the `clear_update_button` layout
+  entry and EN + ZH strings.
+
 ## [6.5.1-ghatak.5] — 2027-01-01
 
 > Version bumped in `app/build.gradle` (`versionCode 6515`), built, signed and published on **1 January 2027, 20:54 IST** via a `workflow_dispatch` run of `.github/workflows/release-scheduled.yml`, ahead of the scheduled target of 15 January 2027, 12:00 IST (retry ticks remain armed and no-op once published). OTA manifests now point at `6.5.1-ghatak.5`.

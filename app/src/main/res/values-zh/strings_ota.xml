@@ -21,4 +21,8 @@
     <string name="ota_install_launch_failed">无法打开软件包安装程序</string>
     <string name="settings_autoupdate_title">自动更新</string>
     <string name="settings_autoupdate_subtitle">每 15 分钟检查一次，自动下载并安装新版本（有 root 时静默安装，否则由系统确认）</string>
+    <string name="settings_update_clear_button">清除更新数据</string>
+    <string name="settings_update_clear_done">更新数据已清除</string>
+    <string name="settings_update_clear_nothing">更新缓存已是空的</string>
+    <string name="settings_update_clear_recheck">正在检查更新…</string>
 </resources>

@@ -1243,6 +1243,22 @@
                         android:focusable="false" />
                 </LinearLayout>
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/clear_update_button"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="14dp"
+                    android:layout_marginBottom="10dp"
+                    android:minHeight="46dp"
+                    android:text="@string/settings_update_clear_button"
+                    android:textAllCaps="false"
+                    app:icon="@drawable/delete"
+                    app:iconGravity="textStart"
+                    app:iconSize="18dp"
+                    app:iconTint="?attr/colorPrimary" />
+
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"

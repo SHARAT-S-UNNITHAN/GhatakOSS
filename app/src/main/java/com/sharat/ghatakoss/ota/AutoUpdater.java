@@ -68,6 +68,56 @@ public final class AutoUpdater {
         }
     }
 
+    /**
+     * Clears every cached piece of update state: the downloaded APK and any partial download,
+     * pending/permission/notification flags, the cached OTA manifest and update notifications.
+     * The automatic-updates toggle itself is kept; when it is enabled a fresh check is queued
+     * immediately. Safe to call from a background thread.
+     *
+     * @return true when a downloaded file or stored update flag was present and cleared.
+     */
+    public static boolean clearUpdateData(Context context) {
+        final Context app = context.getApplicationContext();
+        UpdateScheduler.cancelNow(app);
+        NotificationCenter.cancelUpdate(app);
+        boolean cleared = false;
+        synchronized (APPLY_LOCK) {
+            synchronized (DOWNLOAD_LOCK) {
+                File apk = apkFile(app);
+                File part = new File(apk.getAbsolutePath() + ".part");
+                if (apk.exists()) {
+                    cleared = true;
+                    //noinspection ResultOfMethodCallIgnored
+                    apk.delete();
+                }
+                if (part.exists()) {
+                    cleared = true;
+                    //noinspection ResultOfMethodCallIgnored
+                    part.delete();
+                }
+                SharedPreferences prefs = ManifestService.prefs(app);
+                if (prefs.contains(KEY_PENDING_VERSION)
+                        || prefs.contains(KEY_PERMISSION_PROMPTED)
+                        || prefs.contains(KEY_INSTALL_NOTIFIED)) {
+                    cleared = true;
+                }
+                // Commit so the cleared state is visible before a fresh check starts.
+                prefs.edit()
+                        .remove(KEY_PENDING_VERSION)
+                        .remove(KEY_PERMISSION_PROMPTED)
+                        .remove(KEY_INSTALL_NOTIFIED)
+                        .commit();
+                ManifestService.clearCache(app);
+            }
+        }
+        // Dismiss anything a just-finished download may have posted.
+        NotificationCenter.cancelUpdate(app);
+        if (isEnabled(app)) {
+            UpdateScheduler.runNow(app);
+        }
+        return cleared;
+    }
+
     public static File apkFile(Context context) {
         return new File(context.getApplicationContext().getFilesDir(), APK_NAME);
     }

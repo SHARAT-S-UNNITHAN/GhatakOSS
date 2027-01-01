@@ -139,6 +139,31 @@ public class SettingsHomeFragment extends Fragment {
                 com.sharat.ghatakoss.ota.AutoUpdater.setEnabled(context, b));
         bindRowToSwitch(autoUpdateRow, autoUpdate);
 
+        com.google.android.material.button.MaterialButton clearUpdate =
+                view.findViewById(R.id.clear_update_button);
+        if (clearUpdate != null) {
+            clearUpdate.setOnClickListener(v -> {
+                clearUpdate.setEnabled(false);
+                final Context appContext = context.getApplicationContext();
+                new Thread(() -> {
+                    boolean cleared = com.sharat.ghatakoss.ota.AutoUpdater.clearUpdateData(appContext);
+                    final boolean recheck = com.sharat.ghatakoss.ota.AutoUpdater.isEnabled(appContext);
+                    ui(() -> {
+                        if (activity == null || !isAdded()) return;
+                        clearUpdate.setEnabled(true);
+                        String msg = getString(cleared
+                                ? R.string.settings_update_clear_done
+                                : R.string.settings_update_clear_nothing);
+                        if (recheck) {
+                            msg = msg + " " + getString(R.string.settings_update_clear_recheck);
+                        }
+                        android.widget.Toast.makeText(context, msg,
+                                android.widget.Toast.LENGTH_SHORT).show();
+                    });
+                }, "ghatak-update-clear").start();
+            });
+        }
+
         LinearLayout msfAutostartRow = view.findViewById(R.id.msf_autostart_row);
         LinearLayout msfStopRow = view.findViewById(R.id.msf_stop_row);
         SwitchMaterial msfAutostart = view.findViewById(R.id.msf_autostart_switch);

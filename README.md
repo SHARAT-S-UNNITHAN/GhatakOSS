@@ -21,7 +21,7 @@ GhatakOSS Cyber Emblem and the new Toolbox (Phase 1 web app testing: sqlmap, ffu
 WPScan)**.
 
 - **Package / applicationId**: `com.sharat.ghatakoss`
-- **Version**: 6.5.1-ghatak.5 (`versionCode 6515`), fork of upstream StrykerOSS 6.5.1 (`7590566`)
+- **Version**: 6.5.1-ghatak.6 (`versionCode 6516`) in source — not yet published; latest release is 6.5.1-ghatak.5 (`6515`), fork of upstream StrykerOSS 6.5.1 (`7590566`)
 - **Latest release**: 6.5.1-ghatak.5 (`versionCode 6515`) — Toolbox Phase 1, released **1 January 2027, 20:54 IST** via a `workflow_dispatch` run of [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml) — ahead of its scheduled target of 15 January 2027, 12:00 IST — so the signed APK could be delivered immediately; the 15 Jan retry ticks stay armed and skip as already-published no-ops; OTA manifests now point at this release
 - **Min SDK**: 24 (Android 7.0) · **Target SDK**: 37 · **ABI**: arm64-v8a
 - **License**: [GNU GPL v3.0](LICENSE)

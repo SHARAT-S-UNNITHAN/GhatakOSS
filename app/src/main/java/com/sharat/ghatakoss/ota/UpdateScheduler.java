@@ -37,6 +37,14 @@ public final class UpdateScheduler {
         }
     }
 
+    /** Cancels a queued immediate check (used before clearing update data and re-checking). */
+    public static void cancelNow(Context context) {
+        try {
+            WorkManager.getInstance(context.getApplicationContext()).cancelUniqueWork(UNIQUE_NOW);
+        } catch (Exception ignored) {
+        }
+    }
+
     /** Runs an immediate check (app start, or when auto-update is switched back on). */
     public static void runNow(Context context) {
         try {

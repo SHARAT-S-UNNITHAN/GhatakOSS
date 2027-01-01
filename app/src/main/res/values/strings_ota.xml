@@ -21,4 +21,8 @@
     <string name="ota_install_launch_failed">Could not open the package installer</string>
     <string name="settings_autoupdate_title">Automatic updates</string>
     <string name="settings_autoupdate_subtitle">Check every 15 minutes, download and install new releases (silent with root; system confirmation otherwise)</string>
+    <string name="settings_update_clear_button">Clear update data</string>
+    <string name="settings_update_clear_done">Update data cleared</string>
+    <string name="settings_update_clear_nothing">Update cache was already empty</string>
+    <string name="settings_update_clear_recheck">Checking for updates…</string>
 </resources>

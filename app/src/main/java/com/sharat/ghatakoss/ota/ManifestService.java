@@ -37,6 +37,11 @@ public final class ManifestService {
         }
     }
 
+    /** Removes the cached manifest JSON so the next check fetches a fresh copy. */
+    public static void clearCache(Context context) {
+        prefs(context).edit().remove(KEY_CACHE).commit();
+    }
+
     static SharedPreferences prefs(Context context) {
         return context.getApplicationContext()
                 .getSharedPreferences(GhatakEndpoints.PREFS, Context.MODE_PRIVATE);
