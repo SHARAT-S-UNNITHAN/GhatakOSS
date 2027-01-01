@@ -1578,4 +1578,24 @@ manager</string>
     <string name="about_youtube_url" translatable="false">youtube.com/@gamersharat</string>
     <string name="about_instagram_label">Instagram</string>
     <string name="about_instagram_url" translatable="false">instagram.com/gamer_sharat_</string>
+
+    <!-- Phase 1 Toolbox: web app testing tools -->
+    <string name="toolbox_title">Toolbox</string>
+    <string name="toolbox_subtitle">Phase 1 · Web app testing · Kali tools on demand</string>
+    <string name="toolbox_locked_rootless">Toolbox needs the VM — start it from the dashboard first</string>
+    <string name="toolbox_install">Install tool</string>
+    <string name="toolbox_installing">Installing…</string>
+    <string name="toolbox_installed">Installed</string>
+    <string name="toolbox_not_installed">Install needed</string>
+    <string name="toolbox_checking">Checking…</string>
+    <string name="toolbox_run">Run scan</string>
+    <string name="toolbox_running">Running…</string>
+    <string name="toolbox_stop">Stop</string>
+    <string name="toolbox_share">Export / share report</string>
+    <string name="toolbox_clear">Clear output</string>
+    <string name="toolbox_choose_wordlist">Choose wordlist</string>
+    <string name="toolbox_no_wordlists">No wordlists yet — open Wordlists first to download or generate one.</string>
+    <string name="toolbox_required">Required: %1$s</string>
+    <string name="toolbox_finished">Finished · %1$d finding(s)</string>
+    <string name="toolbox_stopped">Stopped · %1$d finding(s)</string>
 </resources>

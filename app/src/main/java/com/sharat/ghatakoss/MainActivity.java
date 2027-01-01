@@ -50,6 +50,7 @@ import com.sharat.ghatakoss.nmap.NmapScanner;
 import com.sharat.ghatakoss.nuclei.InstallNuclei;
 import com.sharat.ghatakoss.ota.UpdateManager;
 import com.sharat.ghatakoss.settings.SettingsNew;
+import com.sharat.ghatakoss.toolbox.ToolboxFragment;
 import com.sharat.ghatakoss.utils.Core;
 import com.sharat.ghatakoss.utils.PromoDialogs;
 import com.sharat.ghatakoss.hid.ui.HidFragment;
@@ -850,6 +851,7 @@ public class MainActivity extends AppCompatActivity {
             if (itemId == R.id.dasboard_item) return new Dashboard();
             if (itemId == R.id.arsenal_item) return new ArsenalFragment();
             if (itemId == R.id.manager_item) return new CoreManager();
+            if (itemId == R.id.toolbox_item) return new ToolboxFragment();
             if (itemId == R.id.nuclei_item) return new InstallNuclei();
             if (itemId == R.id.hs_item) return new HandshakeStorage();
             if (itemId == R.id.metasploit_item) return new InstallMetasploit();
@@ -907,6 +909,7 @@ public class MainActivity extends AppCompatActivity {
         m.put(R.id.wpair_item,        new DrawerSpec("WhisperPair (BLE)", R.drawable.wpair,      0xFF3949AB));
         m.put(R.id.lan_item,          new DrawerSpec("Local network",    R.drawable.lan,         0xFFAB47BC));
         m.put(R.id.nmap_item,         new DrawerSpec("Nmap",             R.drawable.scanner,     0xFFAB47BC));
+        m.put(R.id.toolbox_item,      new DrawerSpec("Toolbox",          R.drawable.webscan,     0xFF00897B));
         m.put(R.id.nuclei_item,       new DrawerSpec("Web scanner",      R.drawable.webscan,     0xFF3949AB));
         m.put(R.id.arsenal_item,      new DrawerSpec("Arsenal",          R.drawable.motion_blur, 0xFFEF6C00));
         m.put(R.id.hid_item,          new DrawerSpec("HID Attacks",      R.drawable.keyboard,    0xFFC62828));
