@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Publish the scheduled GhatakOSS 6.5.1-ghatak.4 release.
+"""Publish the scheduled GhatakOSS 6.5.1-ghatak.5 release (Toolbox — Phase 1).
 
-Runs inside GitHub Actions (release-scheduled.yml) on 1 Jan 2027 ~12:00 IST.
+Runs inside GitHub Actions (release-scheduled.yml) on 15 Jan 2027 ~12:00 IST.
 Creates the GitHub release, uploads the signed APK, updates both OTA manifests
 (byte-identical) and updates README / CHANGELOG / history / contributions.
-All values come from environment variables and the built APK.
+All values come from environment variables and the built APK. Retry-safe and
+idempotent: if the OTA manifest on this commit already points at this version
+(or newer), the script exits without changing anything.
 """
 import datetime
 import hashlib
@@ -25,7 +27,9 @@ TAG = os.environ["TAG"]
 APK_PATH = os.environ["APK_PATH"]
 APK_NAME = os.path.basename(APK_PATH)
 API = "https://api.github.com"
-RELEASE_DATE = "2027-01-01"
+RELEASE_DATE = "2027-01-15"
+RELEASE_DATE_HUMAN = "15 January 2027, 12:00 IST"
+RELEASE_NOTES = "docs/release-notes-6.5.1-ghatak.5.md"
 
 if not TOKEN:
     sys.exit("GH_TOKEN is required")
@@ -100,8 +104,15 @@ def main():
     size = os.path.getsize(APK_PATH)
     log(f"APK {APK_NAME}: {size} bytes, sha256 {sha256}")
 
+    # Already published on this commit? Retry ticks become no-ops.
+    current_manifest = json.loads(read("ghatak_manifest.json"))
+    current_code = int(current_manifest.get("app", {}).get("versionCode", 0))
+    if current_code >= VERSION_CODE:
+        log(f"Manifest already at versionCode {current_code} (>= {VERSION_CODE}) — already published, nothing to do.")
+        return
+
     download_url = f"https://github.com/{REPO}/releases/download/{TAG}/{APK_NAME}"
-    notes = read("docs/release-notes-6.5.1-ghatak.4.md")
+    notes = read(RELEASE_NOTES)
 
     # 1. Create (or fetch) the GitHub release
     release = None
@@ -109,7 +120,7 @@ def main():
         release = api("POST", f"/repos/{REPO}/releases", {
             "tag_name": TAG,
             "target_commitish": "main",
-            "name": f"GhatakOSS {VERSION_NAME} — Soft UI themes & 24 palettes",
+            "name": f"GhatakOSS {VERSION_NAME} — Toolbox Phase 1: web app testing tools",
             "body": notes,
             "draft": False,
             "prerelease": False,
@@ -158,17 +169,17 @@ def main():
         time.sleep(3)
 
     # 3. Update both OTA manifests byte-identically
-    manifest = json.loads(read("ghatak_manifest.json"))
+    manifest = current_manifest
     changelog = (
-        f"GhatakOSS {VERSION_NAME} — Soft UI (Concept G), 24 themes, Neon emblem, credits & UI design archive "
+        f"GhatakOSS {VERSION_NAME} — Toolbox Phase 1: web app testing tools "
         f"(based on StrykerOSS 6.5.1 by zalexdev).\n\n"
-        "- Concept G Soft UI / Claymorphism implemented in the app\n"
-        "- Settings > Appearance & Soft UI themes: 24 palettes with light + dark tonal roles\n"
-        "- New Neon GhatakOSS Cyber Emblem app icon and brand logo\n"
-        "- Creator credits for Sharat S Unnithan (GitHub, LinkedIn, YouTube, Instagram)\n"
-        "- ui-designs/ folder with all 10 Material 3 concepts (A-J)\n"
-        "- Released automatically on 1 Jan 2027, 12:00 IST\n\n"
-        "Works rooted and rootless (arm64-v8a)."
+        "- New Toolbox hub with Kali web tools installed on demand inside the chroot\n"
+        "- SQL Injection (sqlmap) with batch mode, live log and confirmed injection findings\n"
+        "- Content Discovery (ffuf) with Wordlists picker, extensions and status parsing\n"
+        "- Web Server Scan (Nikto), Tech Fingerprint (WhatWeb), WordPress Scan (WPScan)\n"
+        "- Inline help, live output, parsed findings and one-tap report export\n"
+        "- Reliable scheduled release with retry ticks (15 Jan 2027, 12:00 IST)\n\n"
+        "Works rooted and rootless (arm64-v8a). Authorized testing only."
     )
     manifest["app"] = {
         "versionCode": VERSION_CODE,
@@ -180,13 +191,14 @@ def main():
         "changelog": changelog,
     }
     news = {
-        "id": 6,
-        "title": f"GhatakOSS {VERSION_NAME} — Soft UI themes & 24 palettes",
+        "id": 7,
+        "title": f"GhatakOSS {VERSION_NAME} — Toolbox Phase 1: sqlmap, ffuf, Nikto, WhatWeb, WPScan",
         "description": (
-            "Concept G Soft UI / Claymorphism is here: puffy clay cards, 24 Material 3 palettes "
-            "(light + dark) under Settings > Appearance & Soft UI themes, the new Neon GhatakOSS "
-            "Cyber Emblem icon and creator credits for Sharat S Unnithan. Based on StrykerOSS 6.5.1 "
-            "by zalexdev. arm64-v8a."
+            "The new Toolbox brings Kali web app testing tools to GhatakOSS: SQL Injection (sqlmap), "
+            "Content Discovery (ffuf), Web Server Scan (Nikto), Tech Fingerprint (WhatWeb) and "
+            "WordPress Scan (WPScan). Install on demand inside the chroot, run with inline help, "
+            "watch live output, collect parsed findings and export the report. No root or USB adapter "
+            "needed. Based on StrykerOSS 6.5.1 by zalexdev. arm64-v8a."
         ),
         "newsDate": RELEASE_DATE,
         "newsUrl": f"https://github.com/{REPO}/releases/tag/{TAG}",
@@ -199,95 +211,133 @@ def main():
         "actionbutton2text": "",
         "actionbutton2url": "",
     }
-    manifest["news"] = [news] + [n for n in manifest.get("news", []) if n.get("id") != 6]
+    manifest["news"] = [news] + [n for n in manifest.get("news", []) if n.get("id") != 7]
     manifest_text = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
     write("ghatak_manifest.json", manifest_text)
     write("stryker_manifest.json", manifest_text)
     log("Manifests updated at versionCode", VERSION_CODE)
 
-    # 4. README: latest version, badge, scheduled block
+    # 4. README: latest version, badges, scheduled block
     readme = read("README.md")
-    readme = readme.replace("release-v6.5.1--ghatak.3-22c55e", "release-v6.5.1--ghatak.4-22c55e")
-    readme = readme.replace("- **Version**: 6.5.1-ghatak.3 (`versionCode 6513`)",
-                            "- **Version**: 6.5.1-ghatak.4 (`versionCode 6514`)")
+    readme = readme.replace("release-v6.5.1--ghatak.4-22c55e", "release-v6.5.1--ghatak.5-22c55e")
+    readme = readme.replace("next%20release-15%20Jan%202027%2012%3A00%20IST-f59e0b",
+                            "latest%20release-15%20Jan%202027%2012%3A00%20IST-22c55e")
+    readme = readme.replace("next release 15 Jan 2027 12:00 IST",
+                            "latest release 15 Jan 2027 12:00 IST")
+    readme = readme.replace("- **Version**: 6.5.1-ghatak.4 (`versionCode 6514`)",
+                            "- **Version**: 6.5.1-ghatak.5 (`versionCode 6515`)")
+    readme = re.sub(
+        r"^- \*\*Next release\*\*:[^\n]*$",
+        ("- **Latest release**: 6.5.1-ghatak.5 (`versionCode 6515`) — Toolbox Phase 1, published "
+         "**15 January 2027, 12:00 IST** by [`.github/workflows/release-scheduled.yml`]"
+         "(.github/workflows/release-scheduled.yml); OTA manifests now point at this release"),
+        readme, count=1, flags=re.M)
     released_note = (
-        "<!-- SCHEDULED_RELEASE_START -->\n"
-        "> **Released:** `v6.5.1-ghatak.4` was built, signed and published automatically on "
-        "**1 January 2027, 12:00 IST** by "
+        "<!-- SCHEDULED_RELEASE_65_START -->\n"
+        "> **Released:** `v6.5.1-ghatak.5` (**Toolbox — Phase 1: web app testing**) was built, signed and "
+        "published on **15 January 2027, 12:00 IST** by "
         "[`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml) "
-        f"(Workflow run triggered by the `30 6 1 1 *` UTC cron). OTA manifests now point at this release. "
-        "SHA-256: `" + sha256 + "`.\n"
-        "<!-- SCHEDULED_RELEASE_END -->"
+        "(primary cron `30 6 15 1 *` UTC + retry ticks; no manual trigger needed). "
+        "OTA manifests now point at this release. SHA-256: `" + sha256 + "`.\n"
+        "<!-- SCHEDULED_RELEASE_65_END -->"
     )
-    readme, n = re.subn(r"<!-- SCHEDULED_RELEASE_START -->.*?<!-- SCHEDULED_RELEASE_END -->",
+    readme, n = re.subn(r"<!-- SCHEDULED_RELEASE_65_START -->.*?<!-- SCHEDULED_RELEASE_65_END -->",
                         released_note, readme, flags=re.S)
     if n == 0:
-        log("WARNING: scheduled release markers not found in README.md")
+        log("WARNING: scheduled release 65 markers not found in README.md")
     write("README.md", readme)
 
     # 5. CHANGELOG heading
     changelog_md = read("CHANGELOG.md")
-    changelog_md = re.sub(r"^## \[6\.5\.1-ghatak\.4\][^\n]*$",
-                          "## [6.5.1-ghatak.4] — 2027-01-01", changelog_md, count=1, flags=re.M)
+    changelog_md = re.sub(r"^## \[6\.5\.1-ghatak\.5\][^\n]*$",
+                          "## [6.5.1-ghatak.5] — 2027-01-15", changelog_md, count=1, flags=re.M)
+    changelog_md = re.sub(
+        r"^> Version bumped in `app/build\.gradle` \(`versionCode 6515`\).*$",
+        ("> Version bumped in `app/build.gradle` (`versionCode 6515`), built, signed and published on "
+         "**15 January 2027, 12:00 IST** by `.github/workflows/release-scheduled.yml` (primary cron + "
+         "retry ticks). OTA manifests now point at `6.5.1-ghatak.5`."),
+        changelog_md, count=1, flags=re.M)
+    changelog_md = re.sub(r"^> and published automatically on \*\*15 January 2027, 12:00 IST\*\*.*$",
+                          "", changelog_md, count=1, flags=re.M)
+    changelog_md = re.sub(r"^> `6\.5\.1-ghatak\.4` until the workflow publishes this version\..*$",
+                          "", changelog_md, count=1, flags=re.M)
+    changelog_md = re.sub(r"\n{3,}", "\n\n", changelog_md)
     write("CHANGELOG.md", changelog_md)
 
     # 6. History daily log
     history = (
-        f"# 2027-01-01 — `v6.5.1-ghatak.4` scheduled release\n\n"
-        f"- **Time (IST):** 12:00 (scheduled workflow `30 6 1 1 *` UTC)\n"
+        f"# 2027-01-15 — `v6.5.1-ghatak.5` scheduled release (Toolbox — Phase 1)\n\n"
+        f"- **Time (IST):** 12:00 (scheduled workflow `30 6 15 1 *` UTC + retry ticks)\n"
         f"- **Type:** Release\n"
         f"- **Commit:** `{os.environ.get('GITHUB_SHA', 'scheduled')}` (commit built by the scheduled workflow)\n\n"
         f"## What shipped\n\n"
-        f"- Concept G (Soft UI / Claymorphism) redesign, 24 Material 3 palettes, Neon GhatakOSS Cyber Emblem, "
-        f"creator credits for Sharat S Unnithan, `ui-designs/` archive (A–J).\n\n"
+        f"- **Toolbox hub** with Phase 1 Kali web app testing tools: SQL Injection (sqlmap), "
+        f"Content Discovery (ffuf), Web Server Scan (Nikto), Tech Fingerprint (WhatWeb), "
+        f"WordPress Scan (WPScan).\n"
+        f"- On-demand tool installation inside the Debian chroot / rootless VM (apt, GitHub arm64 "
+        f"release, RubyGems), live output, parsed findings, inline help and report export.\n"
+        f"- Scheduled release workflow now uses retry ticks so a dropped GitHub cron trigger is "
+        f"picked up automatically.\n\n"
         f"## Release facts\n\n"
         f"| | |\n| --- | --- |\n"
         f"| Tag | `{TAG}` |\n| Version | `{VERSION_NAME}` (`versionCode {VERSION_CODE}`) |\n"
         f"| APK | `{APK_NAME}` |\n| Size | {size} bytes |\n| SHA-256 | `{sha256}` |\n"
         f"| Release URL | https://github.com/{REPO}/releases/tag/{TAG} |\n\n"
-        f"Published automatically by `.github/workflows/release-scheduled.yml`; both OTA manifests "
+        f"Published by `.github/workflows/release-scheduled.yml`; both OTA manifests "
         f"(`ghatak_manifest.json`, `stryker_manifest.json`) updated byte-identically.\n"
     )
-    write("history/2027-01-01.md", history)
+    write("history/2027-01-15.md", history)
     hist_readme = read("history/README.md") if os.path.exists(os.path.join(ROOT, "history/README.md")) else ""
-    if "2027-01-01.md" not in hist_readme:
-        new_row = ("| **1 Jan 2027** | [`2027-01-01.md`](2027-01-01.md) | "
-                   "**`v6.5.1-ghatak.4`** — Concept G Soft UI, 24 palettes, Neon emblem, creator credits, UI design archive (automated release) |")
-        marker = "| **26 Dec 2026** |"
+    if "2027-01-15.md" not in hist_readme:
+        new_row = ("| **15 Jan 2027** | [`2027-01-15.md`](2027-01-15.md) | "
+                   "**`v6.5.1-ghatak.5`** — Toolbox Phase 1 (sqlmap, ffuf, Nikto, WhatWeb, WPScan), on-demand installs, findings export, retry-safe scheduled release |")
+        marker = "| **1 Jan 2027** |"
         if marker in hist_readme:
             hist_readme = hist_readme.replace(marker, new_row + "\n" + marker, 1)
-        hist_readme = hist_readme.replace("latest-v6.5.1--ghatak.3-22c55e", "latest-v6.5.1--ghatak.4-22c55e")
-        hist_readme = re.sub(r"\|[^\n]*Next scheduled release[^\n]*\n", "", hist_readme, count=1)
-        hist_readme = re.sub(r"(Latest release \| )\*\*`v6\.5\.1-ghatak\.3`\*\*[^\n]*\|",
-                             r"\1**`v6.5.1-ghatak.4`** — 1 Jan 2027, 12:00 IST (automated) |", hist_readme, count=1)
+    hist_readme = hist_readme.replace("latest-v6.5.1--ghatak.4-22c55e", "latest-v6.5.1--ghatak.5-22c55e")
+    hist_readme = hist_readme.replace("Next release 1 Jan 2027 12:00 IST", "Latest release 15 Jan 2027 12:00 IST")
+    hist_readme = hist_readme.replace("next--1%20Jan%202027%2012%3A00%20IST-f59e0b",
+                                      "latest--15%20Jan%202027%2012%3A00%20IST-22c55e")
+    hist_readme = re.sub(
+        r"(\|[^\n]*Latest release \| )\*\*`v6\.5\.1-ghatak\.4`\*\*[^\n]*\|",
+        r"\1**`v6.5.1-ghatak.5`** — 15 Jan 2027, 12:00 IST (Toolbox Phase 1, automated) |",
+        hist_readme, count=1)
+    hist_readme = re.sub(r"(\|[^\n]*Latest feature \| )[^\n]*\|",
+                         r"\1**Toolbox — Phase 1 (web app testing)** — sqlmap, ffuf, Nikto, WhatWeb, "
+                         r"WPScan with on-demand install, live output, findings and report export "
+                         r"(`v6.5.1-ghatak.5`) |", hist_readme, count=1)
 
-        def _shipped(m):
-            line = m.group(0).replace("**3**", "**4**", 1)
-            return line.replace(" |\n", " → `v6.5.1-ghatak.4` |\n")
+    def _shipped(m):
+        line = m.group(0)
+        if "v6.5.1-ghatak.5" in line:
+            return line
+        line = re.sub(r"\*\*(\d+)\*\*", lambda mm: "**" + str(int(mm.group(1)) + 1) + "**", line, count=1)
+        return line.replace(" |\n", " → `v6.5.1-ghatak.5` |\n")
 
-        hist_readme = re.sub(r"\|[^\n]*Releases shipped[^\n]*\n", _shipped, hist_readme, count=1)
-        published_row = (
-            "| **1 Jan 2027 · 12:00** | **`v6.5.1-ghatak.4`** | Concept G Soft UI themes (24 palettes), "
-            "Neon GhatakOSS Cyber Emblem, creator credits, `ui-designs/` archive — released by the scheduled workflow | "
-            f"[release](https://github.com/{REPO}/releases/tag/{TAG}) · [`2027-01-01.md`](2027-01-01.md) |\n"
-        )
-        hist_readme, n_planned = re.subn(r"\|[^\n]*v6\.5\.1-ghatak\.4[^\n]*\(planned\)[^\n]*\n",
-                                         published_row, hist_readme, count=1)
-        if n_planned == 0:
-            m3 = re.search(r"\| \*\*26 Dec 2026[^\n]*v6\.5\.1-ghatak\.3[^\n]*\n", hist_readme)
-            if m3:
-                hist_readme = hist_readme[:m3.start()] + published_row + hist_readme[m3.start():]
-        write("history/README.md", hist_readme)
+    hist_readme = re.sub(r"\|[^\n]*Releases shipped[^\n]*\n", _shipped, hist_readme, count=1)
+    published_row = (
+        "| **15 Jan 2027 · 12:00** | **`v6.5.1-ghatak.5`** | **Toolbox — Phase 1**: sqlmap, ffuf, Nikto, "
+        "WhatWeb, WPScan with on-demand install, parsed findings and report export — released by the "
+        f"scheduled workflow (with retry ticks) | [release](https://github.com/{REPO}/releases/tag/{TAG}) "
+        "· [`2027-01-15.md`](2027-01-15.md) |\n"
+    )
+    if "2027-01-15.md" not in hist_readme.split("Release timeline")[-1]:
+        m3 = re.search(r"\| \*\*1 Jan 2027[^\n]*\n", hist_readme)
+        if m3:
+            hist_readme = hist_readme[:m3.start()] + published_row + hist_readme[m3.start():]
+    write("history/README.md", hist_readme)
 
     # 7. Contributions log
     contrib_path = os.path.join(ROOT, "docs/CONTRIBUTIONS.md")
     contrib = read("docs/CONTRIBUTIONS.md") if os.path.exists(contrib_path) else "# Contributions\n"
-    marker = "## 2027-01-01 — v6.5.1-ghatak.4"
+    marker = "## 2027-01-15 — v6.5.1-ghatak.5 (scheduled release)"
     if marker not in contrib:
-        contrib = contrib.rstrip() + "\n\n" + marker + " (scheduled release)\n\n"
-        contrib += ("- `.github/workflows/release-scheduled.yml`, `scripts/publish_scheduled_release.py` — "
-                    "automated 1 Jan 2027 12:00 IST build/sign/release/manifest update.\n")
-        contrib += f"- Published APK `{APK_NAME}` ({size} bytes, SHA-256 `{sha256}`).\n"
+        contrib = contrib.rstrip() + "\n\n" + marker + "\n\n"
+        contrib += ("- Published signed APK `" + APK_NAME + "` (" + str(size) + " bytes, SHA-256 `" + sha256 + "`).\n")
+        contrib += ("- OTA manifests `ghatak_manifest.json` and `stryker_manifest.json` updated byte-identically "
+                    "to `6.5.1-ghatak.5` (`versionCode 6515`); README, CHANGELOG, history and release notes updated.\n")
+        contrib += ("- Release built, signed, uploaded and documented by `.github/workflows/release-scheduled.yml` "
+                    "and `scripts/publish_scheduled_release.py` (primary cron + retry ticks).\n")
         write("docs/CONTRIBUTIONS.md", contrib)
 
     log("Publish complete.")

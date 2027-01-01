@@ -33,6 +33,9 @@ the proof. User-facing changes are also listed in [`CHANGELOG.md`](../CHANGELOG.
 | 11 | 2026-12-26 | Branding / credits | New **Neon GhatakOSS Cyber Emblem** icon set (adaptive foreground + dark adaptive background, round/legacy mipmaps, Play icon, About hero, Welcome slide, drawer header, toolbar mark); About **Creator & maintainer** section with **Sharat S Unnithan** GitHub/LinkedIn/YouTube/Instagram cards (`Links.AUTHOR_*`, new vector icons); README/NOTICE/history credits | `res/mipmap-*`, `res/drawable-*`, `res/drawable-nodpi/ghatak_logo.png`, `images/*`, `about/AboutFragment.java`, `res/layout/fragment_about.xml`, `res/layout/view_creator_link_card.xml`, `utils/Links.java`, `res/values/strings.xml` | `82142f2` |
 | 12 | 2026-12-26 | Scheduled release | Version `6.5.1-ghatak.4` (`versionCode 6514`); `.github/workflows/release-scheduled.yml` (cron `30 6 1 1 *` UTC = 1 Jan 2027 12:00 IST, IST date guard, dry-run dispatch, keystore from secrets, build + `apksigner verify` + publish), `scripts/publish_scheduled_release.py` (GitHub release, APK upload, byte-identical OTA manifests, README/CHANGELOG/history/contributions updates), `docs/release-notes-6.5.1-ghatak.4.md`; docs/reports updated | `.github/workflows/release-scheduled.yml`, `scripts/publish_scheduled_release.py`, `app/build.gradle`, `docs/release-notes-6.5.1-ghatak.4.md`, `README.md`, `CHANGELOG.md`, `NOTICE.md`, `history/*` | `82142f2` |
 | 13 | 2026-12-26 | Fix / CI | Follow-up fixes found by GitHub Actions cloud builds: `android:colorBackground` in palette overlay styles, `colorPrimary_contrast` → `colorPrimary`, `colorOnPrimary` for text/tints on primary buttons, AppCompat/Material `R.attr` split in `AppearanceFragment` (`224c272`; intermediate `9247549`, `4ddc788`, `4ceb391`) | `res/values/themes_palettes.xml`, `res/layout/*`, `ui/AppearanceFragment.java` | `224c272` |
+| 14 | 2027-01-01 | Toolbox (Phase 1) | Added **Toolbox** hub + five web app testing tools installed on demand inside the chroot/rootless VM: SQL Injection (`sqlmap`), Content Discovery (`ffuf`, apt + GitHub arm64 fallback), Web Server Scan (`nikto`), Tech Fingerprint (`whatweb`), WordPress Scan (`wpscan`, RubyGems). New `toolbox` package (`ToolCatalog`, `ToolEngine`, `ToolInstaller`, `ToolboxFragment`, `CliToolFragment`), 8 layouts, strings; inline help, generated config forms, wordlist picker, live output, severity findings, report export; drawer `Toolbox` row | `app/src/main/java/com/sharat/ghatakoss/toolbox/*`, `MainActivity.java`, `res/layout/fragment_toolbox.xml`, `fragment_cli_tool.xml`, `item_tool_*.xml`, `item_finding.xml`, `drawer_content.xml`, `res/values/strings.xml` | `71fbac4` |
+| 15 | 2027-01-01 | Release tooling | Scheduled release retargeted to **15 Jan 2027 12:00 IST** with primary cron + retry ticks, IST-date guard and already-published no-op; `publish_scheduled_release.py` made env-driven, retry-safe and idempotent; version `6.5.1-ghatak.5` (`6515`); release notes `.5`; fixed `.4` record (GitHub dropped 1 Jan cron; released via manual dispatch run `53152668800` after fixes `7c4674d`, `e9d3069`) | `.github/workflows/release-scheduled.yml`, `scripts/publish_scheduled_release.py`, `app/build.gradle`, `docs/release-notes-6.5.1-ghatak.5.md`, `README.md`, `CHANGELOG.md`, `history/*`, `docs/*` | see `git log` |
+| 16 | 2027-01-01 | Docs & images | UI mockup gallery `docs/screenshots/` (7 PNGs + README), README Toolbox section with capabilities table and images, CHANGELOG `.5`, history rows, FEATURE_IDEAS/FORK_PLAN updated | `docs/screenshots/*`, `README.md`, `CHANGELOG.md`, `history/2027-01-01.md`, `history/README.md`, `docs/FEATURE_IDEAS.md`, `docs/FORK_PLAN.md` | see `git log` |
 
 ### What is upstream's vs. ours
 
@@ -41,6 +44,20 @@ the proof. User-facing changes are also listed in [`CHANGELOG.md`](../CHANGELOG.
 | Original app, feature modules, rootless QEMU/UML engine, chroot setup, UI design, all inherited features | **Upstream — zalexdev & StrykerOSS contributors** (GPL-3.0) |
 | Package/name rebrand, own update/release channel, CI artifacts, docs, versioning | **GhatakOSS fork** (this log) |
 | Any new feature, UI restyle, bug fix, translation added later | **Recorded per-entry in this log + `CHANGELOG.md`** |
+
+---
+
+
+## 2027-01-01 — Toolbox Phase 1 (preparing v6.5.1-ghatak.5)
+
+- `app/src/main/java/com/sharat/ghatakoss/toolbox/` — `ToolCatalog`, `ToolEngine`, `ToolInstaller`,
+  `ToolboxFragment`, `CliToolFragment`; drawer `toolbox_item` wiring in `MainActivity.java`.
+- New layouts (`fragment_toolbox.xml`, `fragment_cli_tool.xml`, `item_tool_card.xml`,
+  `item_finding.xml`, `item_tool_field_text.xml`, `item_tool_field_spinner.xml`,
+  `item_tool_field_switch.xml`, `item_spinner_text.xml`) and strings.
+- `docs/screenshots/` — 7 clearly-labelled UI mockups + gallery README (mockups, not device captures).
+- Scheduled release workflow + script retargeted to 15 Jan 2027 12:00 IST with retry ticks and
+  idempotent publishing; `.4` record corrected (manual dispatch after GitHub dropped cron).
 
 ---
 

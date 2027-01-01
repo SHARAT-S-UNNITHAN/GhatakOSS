@@ -8,6 +8,24 @@ and/or extra hardware (monitor-mode USB Wi-Fi adapter, gadget-capable USB kernel
 
 ---
 
+## Phase plan for new Kali-style tools (agreed 2026-12-26)
+
+- **Phase 1 — Web app testing (implemented in `6.5.1-ghatak.5`, scheduled 15 Jan 2027):**
+  Toolbox hub with **SQL Injection (`sqlmap`)**, **Content Discovery (`ffuf`)**,
+  **Web Server Scan (`nikto`)**, **Tech Fingerprint (`whatweb`)** and **WordPress Scan (`wpscan`)**.
+  All five run inside the existing Debian chroot / rootless VM, installed on demand (apt, GitHub
+  arm64 release, RubyGems); no root or extra hardware needed. See `docs/release-notes-6.5.1-ghatak.5.md`.
+- **Phase 2 — Recon, capture, cracking & forensics (planned):** subdomain/OSINT recon, packet
+  capture and analysis, password/hash cracking tools beyond the existing Hashcat flow, and basic
+  mobile/forensics helpers — subject to device/rootless feasibility checks.
+- **Phase 3 — Advanced network attacks (planned):** additional network attack tooling that needs
+  monitor-mode adapters or root; only where the hardware and legal constraints are clear.
+
+> User direction: these are **hands-on tool modules** like the existing app modules (real engines,
+> real screens, help, findings, export), not generic app-idea list items.
+
+---
+
 ## Already in upstream (not a gap — do NOT rebuild)
 
 Verified by reading the code. StrykerOSS 6.5.1 already has:

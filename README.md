@@ -6,7 +6,7 @@
   <a href="history/README.md"><img alt="Development history" src="https://img.shields.io/badge/development%20history-daily%20log-0f766e?style=for-the-badge&logo=gitbook&logoColor=white"></a>
   <a href="CHANGELOG.md"><img alt="Changelog" src="https://img.shields.io/badge/changelog-releases-0ea5e9?style=for-the-badge&logo=markdown&logoColor=white"></a>
   <a href="LICENSE"><img alt="License GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-8b5cf6?style=for-the-badge&logo=gnu&logoColor=white"></a>
-  <a href=".github/workflows/release-scheduled.yml"><img alt="Next release 1 Jan 2027 12:00 IST" src="https://img.shields.io/badge/next%20release-1%20Jan%202027%2012%3A00%20IST-f59e0b?style=for-the-badge&logo=githubactions&logoColor=white"></a>
+  <a href=".github/workflows/release-scheduled.yml"><img alt="Next release 15 Jan 2027 12:00 IST" src="https://img.shields.io/badge/next%20release-15%20Jan%202027%2012%3A00%20IST-f59e0b?style=for-the-badge&logo=githubactions&logoColor=white"></a>
 </p>
 
 > A free and open-source mobile pentest suite for Android, based on **StrykerOSS**.
@@ -16,11 +16,13 @@ GhatakOSS is a **fork of [StrykerOSS](https://github.com/zalexdev/strykerapp)** 
 [zalexdev](https://github.com/zalexdev). It keeps the complete upstream feature set — a Debian
 trixie (arm64) chroot / rootless QEMU VM, Nmap, Metasploit, Nuclei, Hydra, SearchSploit, Hashcat
 cracking, WiFi attacks, BLE WhisperPair, HID / DuckyScript injection, USB Arsenal, GeoMac and more —
-and adds our own branding, UI changes and features on top.
+and adds our own branding, UI changes and features on top: **Soft UI clay themes, the Neon
+GhatakOSS Cyber Emblem and the new Toolbox (Phase 1 web app testing: sqlmap, ffuf, Nikto, WhatWeb,
+WPScan)**.
 
 - **Package / applicationId**: `com.sharat.ghatakoss`
 - **Version**: 6.5.1-ghatak.4 (`versionCode 6514`), fork of upstream StrykerOSS 6.5.1 (`7590566`)
-- **Next release**: 6.5.1-ghatak.4 (`versionCode 6514`) — scheduled for **1 January 2027, 12:00 IST**, built, signed and published automatically by [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml); the live release and OTA manifests stay on `6.5.1-ghatak.3` until then
+- **Next release**: 6.5.1-ghatak.5 (`versionCode 6515`) — **Toolbox Phase 1** (sqlmap, ffuf, Nikto, WhatWeb, WPScan), scheduled for **15 January 2027, 12:00 IST** and built, signed and published by [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml) (primary cron `30 6 15 1 *` UTC + retry ticks so a dropped trigger is picked up automatically); the live release and OTA manifests stay on `6.5.1-ghatak.4` until then
 - **Min SDK**: 24 (Android 7.0) · **Target SDK**: 37 · **ABI**: arm64-v8a
 - **License**: [GNU GPL v3.0](LICENSE)
 - **Upstream**: [github.com/zalexdev/strykerapp](https://github.com/zalexdev/strykerapp)
@@ -59,10 +61,69 @@ plus a release timeline and an at-a-glance dashboard.
 
 ---
 
+## Toolbox — Phase 1: web app testing (sqlmap, ffuf, Nikto, WhatWeb, WPScan)
+
+![Toolbox hub (UI mockup)](docs/screenshots/01_toolbox_hub.png)
+
+**Toolbox** is a new drawer entry that brings Kali-style web application testing tools to
+GhatakOSS. Tools are installed **on demand inside the Debian chroot / rootless VM** — nothing is
+bundled in the APK, no root or USB adapter is needed, and the APK size is unchanged.
+
+| Tool | What it does | Install source |
+| --- | --- | --- |
+| **SQL Injection** (`sqlmap`) | Detects and exploits SQL injection in GET/POST/cookie parameters; batch mode, level 1–5, risk 1–3, random User-Agent, confirmed parameter findings. | Debian apt |
+| **Content Discovery** (`ffuf`) | Directory, file, extension and vhost fuzzing around `FUZZ`; picks wordlists from GhatakOSS **Wordlists**; every hit listed with its HTTP status. | Debian apt with automatic GitHub arm64 release fallback |
+| **Web Server Scan** (`nikto`) | Dangerous files, misconfigurations, outdated software and tuning codes; optional forced TLS. | Debian apt |
+| **Tech Fingerprint** (`whatweb`) | CMS, frameworks, servers and versions with selectable aggression level. | Debian apt |
+| **WordPress Scan** (`wpscan`) | Enumerates WordPress versions, plugins, themes and users; optional WPScan API token for vulnerability data. | RubyGems (Ruby toolchain installed on demand) |
+
+Every tool screen has:
+
+- **Install once** — card shows whether the binary exists in the guest; the live install log streams
+  apt / GitHub / gem output and turns green when ready.
+- **Guided form** — typed fields, dropdowns and switches with defaults, inline hints, required-field
+  validation and remembered inputs.
+- **Live output** — the exact command and all output stream in real time with auto-scroll; **Stop**
+  kills the run cleanly.
+- **Parsed findings** — results are extracted and colour-coded by severity (sqlmap injectable
+  parameters/DBMS, ffuf hits + status codes, Nikto findings, WhatWeb technology lines, WPScan
+  `[+]` / `[!]` findings) with a running count.
+- **Export / share report** — one tap creates a timestamped text report (findings + full transcript)
+  and shares it through any app.
+- **Inline advanced help** — what the tool does and how to use it, right on the screen.
+
+### Screenshots (UI mockups)
+
+These images are **design mockups of the new screens**, not device captures (GhatakOSS is built in
+CI with no phone attached). Full gallery: [`docs/screenshots/`](docs/screenshots/README.md).
+
+| SQL Injection (sqlmap) | Content Discovery (ffuf) | Web Server Scan (Nikto) |
+| --- | --- | --- |
+| ![SQL Injection](docs/screenshots/02_sql_injection.png) | ![Content Discovery](docs/screenshots/03_content_discovery.png) | ![Web Server Scan](docs/screenshots/04_web_server_scan.png) |
+
+| Tech Fingerprint (WhatWeb) | WordPress Scan (WPScan) | First-time ffuf install |
+| --- | --- | --- |
+| ![Tech Fingerprint](docs/screenshots/05_tech_fingerprint.png) | ![WordPress Scan](docs/screenshots/06_wordpress_scan.png) | ![ffuf installation](docs/screenshots/07_ffuf_installation.png) |
+
+> **Authorised testing only.** These tools send real traffic to the targets you enter — only scan
+> systems you own or have explicit written permission to test.
+
+![Phase 1 release](https://img.shields.io/badge/Phase%201-15%20Jan%202027%2012%3A00%20IST-f59e0b?style=for-the-badge&logo=githubactions&logoColor=white)
+
+<!-- SCHEDULED_RELEASE_65_START -->
+> **Scheduled:** `v6.5.1-ghatak.5` (**Toolbox — Phase 1: web app testing**) is scheduled for
+> **15 January 2027, 12:00 IST**. [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml)
+> builds, signs and publishes it from primary cron `30 6 15 1 *` UTC plus retry ticks (a dropped
+> trigger is retried automatically until the release exists; already-published ticks are no-ops).
+> OTA manifests stay on `6.5.1-ghatak.4` until this release publishes.
+<!-- SCHEDULED_RELEASE_65_END -->
+
+---
+
 ## Soft UI themes, Neon emblem & scheduled release
 
 <!-- SCHEDULED_RELEASE_START -->
-> **Released:** `v6.5.1-ghatak.4` was built, signed and published automatically on **1 January 2027, 12:00 IST** by [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml) (Workflow run triggered by the `30 6 1 1 *` UTC cron). OTA manifests now point at this release. SHA-256: `7f6191bc8d9cea6b65c913cedf4bb082a3431064f35721b82204ccb0f8d4360b`.
+> **Released:** `v6.5.1-ghatak.4` was built, signed and published on **1 January 2027** (scheduled 12:00 IST) by [`.github/workflows/release-scheduled.yml`](.github/workflows/release-scheduled.yml). GitHub's scheduler silently dropped the `30 6 1 1 *` cron trigger, so the scheduled workflow was started manually with `workflow_dispatch` (run `53152668800` on `e9d3069`) after two publisher bugs were fixed (`7c4674d`, `e9d3069`). OTA manifests point at this release. SHA-256: `7f6191bc8d9cea6b65c913cedf4bb082a3431064f35721b82204ccb0f8d4360b`.
 <!-- SCHEDULED_RELEASE_END -->
 
 **Concept G · Soft UI / Claymorphism** is the selected Material 3 direction, now built into the app:
@@ -192,8 +253,10 @@ app/
 terminal/  chrome-tabs/  NeoLang/  Xorg/  NeoTermBridge/   # Gradle subprojects
 docs/FORK_PLAN.md                         # Fork roadmap and rebrand checklist
 ui-designs/                               # All 10 Material 3 concepts (A-J) + README + gallery
+app/src/main/java/com/sharat/ghatakoss/toolbox/  # Phase 1 Toolbox (catalog, engine, installer, UI)
+docs/screenshots/                         # Toolbox UI mockups + gallery README
 scripts/publish_scheduled_release.py      # Scheduled release publisher (release + OTA manifests + docs)
-.github/workflows/release-scheduled.yml   # 1 Jan 2027 12:00 IST scheduled build/sign/release
+.github/workflows/release-scheduled.yml   # 15 Jan 2027 12:00 IST scheduled build/sign/release + retry ticks
 history/README.md                         # Dated daily development log + release timeline
 history/YYYY-MM-DD.md                     # One file per day: time, features, changes, commits
 ```

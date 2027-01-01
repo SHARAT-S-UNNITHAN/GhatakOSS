@@ -1,6 +1,6 @@
 # GhatakOSS — Fork Plan & Architecture
 
-_Last updated: 2026-12-23_
+_Last updated: 2027-01-01_
 
 GhatakOSS is a rebranded, independently maintained fork of
 [StrykerOSS](https://github.com/zalexdev/strykerapp) (GPL-3.0).
@@ -249,3 +249,36 @@ existing installs. Not worth doing until we host our own rootfs.
   people without consent. GPL-3.0 requires source availability for binaries you distribute.
 - **Security**: the app runs as root and downloads code/assets over the network — keep the SHA-256
   verification paths in the downloader intact when repointing endpoints.
+
+---
+
+## 6. Toolbox — Phase 1 (web app testing), implemented 2027-01-01 for `6.5.1-ghatak.5`
+
+New package `com.sharat.ghatakoss.toolbox` adds a drawer **Toolbox** entry and five Kali web tools
+installed on demand inside the Debian chroot / rootless VM (apt / GitHub arm64 release / RubyGems):
+
+| File | Role |
+| --- | --- |
+| `ToolCatalog.java` | Declarative catalog: ids, names, taglines, descriptions, inline help, install commands, accent colours, typed fields (text, wordlist, spinner, toggle) with defaults |
+| `ToolEngine.java` | Builds the exact CLI command (`shellQuote`), runs it via `AdvancedProcess(..., true)`, strips ANSI, streams lines, parses per-tool findings, writes timestamped text transcript |
+| `ToolInstaller.java` | Probes all tool binaries in the guest (`customChrootCommand`), installs one tool and re-checks `Core.hasBinary` |
+| `ToolboxFragment.java` | Dependency-free hub: inflates `item_tool_card` per tool, shows installed/install-needed status, opens the tool screen in the fragment back stack |
+| `CliToolFragment.java` | Generic runner: help card, install card + log, generated CONFIGURE form (remembered in `ghatak_toolbox_inputs` prefs), Run/Stop, live output, findings card, Export / share report via FileProvider |
+
+Tools and install paths:
+
+| Tool | Binary | Install source |
+| --- | --- | --- |
+| SQL Injection | `sqlmap` | Debian apt (`sqlmap`) |
+| Content Discovery | `ffuf` | Debian apt (`ffuf`), automatic fallback to latest GitHub arm64 release tarball |
+| Web Server Scan | `nikto` | Debian apt (`nikto`) |
+| Tech Fingerprint | `whatweb` | Debian apt (`whatweb`) |
+| WordPress Scan | `wpscan` | apt Ruby toolchain + `gem install wpscan` |
+
+Screens are theme-aware Material 3 (all 24 palettes + dark mode), layouts:
+`fragment_toolbox.xml`, `fragment_cli_tool.xml`, `item_tool_card.xml`, `item_finding.xml`,
+`item_tool_field_text.xml`, `item_tool_field_spinner.xml`, `item_tool_field_switch.xml`,
+`item_spinner_text.xml`. UI mockups + gallery: `docs/screenshots/`.
+
+**Phases 2 (recon/capture/cracking/forensics) and 3 (advanced network attacks)** remain planned —
+see `docs/FEATURE_IDEAS.md`.

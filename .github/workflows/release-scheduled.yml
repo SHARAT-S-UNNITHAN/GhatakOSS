@@ -1,9 +1,14 @@
-name: Scheduled release (1 Jan 2027, 12:00 IST)
+name: Scheduled release (15 Jan 2027, 12:00 IST)
 
-# 06:30 UTC == 12:00 IST. GitHub Actions cron runs on the default branch.
+# Primary trigger: 06:30 UTC == 12:00 IST on 15 Jan 2027.
+# GitHub's cron scheduler can silently drop a run (it happened on 1 Jan 2027), so this
+# workflow also registers retry ticks across 15 Jan 2027 IST. Every tick checks the IST
+# date and the OTA manifest, and becomes a no-op once v6.5.1-ghatak.5 is published.
 on:
   schedule:
-    - cron: '30 6 1 1 *'
+    - cron: '30 6 15 1 *'      # 12:00 IST, 15 Jan 2027 (primary)
+    - cron: '*/30 * 15 1 *'    # retry every 30 min through 15 Jan 2027 UTC
+    - cron: '0 19 14 1 *'      # 00:30 IST, 15 Jan 2027 (covers early IST morning)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -15,16 +20,16 @@ permissions:
   contents: write
 
 concurrency:
-  group: scheduled-release-6514
+  group: scheduled-release-6515
   cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
     env:
-      VERSION_NAME: 6.5.1-ghatak.4
-      VERSION_CODE: '6514'
-      TAG: v6.5.1-ghatak.4
+      VERSION_NAME: 6.5.1-ghatak.5
+      VERSION_CODE: '6515'
+      TAG: v6.5.1-ghatak.5
       GHATAK_RELEASE_KEY_ALIAS: ${{ secrets.GHATAK_RELEASE_KEY_ALIAS }}
       GHATAK_RELEASE_STORE_PASSWORD: ${{ secrets.GHATAK_RELEASE_STORE_PASSWORD }}
       GHATAK_RELEASE_KEY_PASSWORD: ${{ secrets.GHATAK_RELEASE_KEY_PASSWORD }}
@@ -39,17 +44,24 @@ jobs:
           fetch-depth: 0
           persist-credentials: true
 
-      - name: Guard schedule (run only on 1 Jan 2027 IST)
+      - name: Guard schedule (run only on 15 Jan 2027 IST, once)
         id: guard
         run: |
           NOW_IST="$(TZ=Asia/Kolkata date +%Y-%m-%d)"
           echo "Dates: UTC $(date -u +%Y-%m-%dT%H:%M:%SZ) / IST ${NOW_IST}"
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "${NOW_IST}" != "2027-01-01" ]; then
-            echo "Scheduled run outside 1 Jan 2027 IST (${NOW_IST}) - skipping."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
+          SKIP=false
+          NEED_PUBLISH=${{ github.event_name == 'schedule' || inputs.dry_run == false }}
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${NOW_IST}" != "2027-01-15" ]; then
+            echo "Scheduled run outside 15 Jan 2027 IST (${NOW_IST}) - skipping."
+            SKIP=true
           fi
+          CUR=$(python3 -c "import json;print(json.load(open('ghatak_manifest.json'))['app']['versionCode'])" 2>/dev/null || echo 0)
+          echo "Manifest versionCode on this commit: ${CUR}; publish=${NEED_PUBLISH}"
+          if [ "${NEED_PUBLISH}" = "true" ] && [ "${CUR}" -ge "${VERSION_CODE}" ]; then
+            echo "v${VERSION_NAME} is already published on main (${CUR}) - skipping retry tick."
+            SKIP=true
+          fi
+          echo "skip=${SKIP}" >> "$GITHUB_OUTPUT"
 
       - name: Set up JDK 17
         if: steps.guard.outputs.skip != 'true'
@@ -125,6 +137,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No report changes to commit"
           else
-            git commit -m "release: publish ${TAG} (scheduled 1 Jan 2027 12:00 IST)"
+            git commit -m "release: publish ${TAG} (scheduled 15 Jan 2027 12:00 IST)"
             git push origin HEAD:main
           fi

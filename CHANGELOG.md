@@ -11,12 +11,74 @@ the upstream version they are based on plus a fork suffix (`<upstream>-ghatak.<n
 > added** on top. A per-change contribution log with commit references lives in
 > [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md).
 
+## [6.5.1-ghatak.5] — 2027-01-15 (scheduled)
+
+> Version bumped in `app/build.gradle` (`versionCode 6515`) and scheduled to be built, signed
+> and published automatically on **15 January 2027, 12:00 IST** by
+> `.github/workflows/release-scheduled.yml` (primary cron `30 6 15 1 *` UTC + retry ticks
+> `*/30 * 15 1 *` and `0 19 14 1 *` UTC; IST date guard; idempotent).
+> The live release and OTA manifests stay on `6.5.1-ghatak.4` until the workflow publishes `.5`.
+
+### Added
+- **Toolbox hub (Phase 1 — web app testing)** — new drawer entry `Toolbox` opening a hub of five
+  Kali web tools, each installed **on demand inside the Debian chroot / rootless VM** (apt, GitHub
+  arm64 release or RubyGems). Nothing is bundled in the APK; works rooted and rootless; no USB
+  adapter needed.
+  - **SQL Injection (`sqlmap`)** — batch mode, level 1–5, risk 1–3, random User-Agent, optional
+    POST data / cookie / extra options; confirmed injectable parameters and DBMS appear as
+    high/medium findings.
+  - **Content Discovery (`ffuf`)** — `FUZZ`-based path/file/vhost fuzzing, wordlist picker backed
+    by the built-in **Wordlists** module, extensions, match HTTP codes, threads, follow redirects,
+    recursion; hits listed with HTTP status. apt install with automatic GitHub arm64 binary
+    fallback.
+  - **Web Server Scan (`nikto`)** — host/URL, port, forced TLS, tuning codes and extra options;
+    informational header lines filtered out, real findings collected.
+  - **Tech Fingerprint (`whatweb`)** — target URL, aggression level (Stealthy / Aggressive /
+    Heavy), extra options; technology lines parsed as findings.
+  - **WordPress Scan (`wpscan`)** — enumeration presets (`vp,vt,u`, `vp`, `vt`, `u`, `vp,vt,u,cb,dbe`),
+    random User-Agent, optional WPScan API token; `[+]` / `[!]` findings parsed. Installed via
+    RubyGems with the Ruby toolchain on demand.
+- **Generic CLI tool runner UI** (`CliToolFragment`): inline description + step-by-step help,
+  install card with live install log and installed/not-installed status, form generated from
+  `ToolCatalog` (text, wordlist picker, dropdowns, switches) with validation and remembered inputs,
+  Run / Stop controls, LIVE OUTPUT with auto-scroll, severity-coloured FINDINGS with count,
+  **Export / share report** (timestamped text report with findings + full transcript through the
+  app FileProvider) and Clear output.
+- **New toolbox package**: `ToolCatalog` (tools, fields, help, install commands), `ToolEngine`
+  (command builders, `AdvancedProcess` runner, per-tool parsers, transcript writer),
+  `ToolInstaller` (guest binary probe + install), `ToolboxFragment`, `CliToolFragment`.
+- **New layouts/strings**: `fragment_toolbox`, `fragment_cli_tool`, `item_tool_card`,
+  `item_finding`, `item_tool_field_text`, `item_tool_field_spinner`, `item_tool_field_switch`,
+  `item_spinner_text`; all theme-aware Material 3 attributes so all 24 palettes and dark mode work.
+- **Screenshot gallery (UI mockups)**: `docs/screenshots/` with seven clearly-labelled design
+  mockups (Toolbox hub, five tool screens, first-time ffuf install) + `README.md` gallery; embedded
+  in the main README and release notes. These are mockups, not device captures.
+- **Reliable scheduled release**: `.github/workflows/release-scheduled.yml` retargeted to **15 Jan
+  2027, 12:00 IST** with retry ticks (`*/30 * 15 1 *` UTC, `0 19 14 1 *` UTC), IST-date guard and
+  "already published" no-op; `scripts/publish_scheduled_release.py` is environment-driven,
+  retry-safe and idempotent; `docs/release-notes-6.5.1-ghatak.5.md`.
+
+### Changed
+- `MainActivity` drawer: one new `Toolbox` row (`toolbox_item`, teal `webscan` icon) opening
+  `ToolboxFragment`; drawer spec and fragment mapping updated.
+- `app/build.gradle`: `versionName 6.5.1-ghatak.5`, `versionCode 6515`.
+- README, CHANGELOG, history, contributions, feature ideas and fork plan updated for Phase 1.
+- Corrected the `6.5.1-ghatak.4` record: the 1 Jan cron trigger was dropped by GitHub, and the
+  release was completed by a manual `workflow_dispatch` of the scheduled workflow after publisher
+  fixes (not by the cron).
+
+### Verified
+- GitHub Actions **Android CI** build for the Toolbox commit (see `history/2027-01-01.md`); the
+  release itself is verified by the scheduled workflow (`assembleRelease`, `apksigner verify`,
+  APK SHA-256/Size in release notes).
+
 ## [6.5.1-ghatak.4] — 2027-01-01
 
-> Version bumped in `app/build.gradle` (`versionCode 6514`) and scheduled to be built, signed
-> and published automatically on **1 January 2027, 12:00 IST** by
-> `.github/workflows/release-scheduled.yml`. The live release and OTA manifests remain on
-> `6.5.1-ghatak.3` until the workflow publishes this version.
+> Version bumped in `app/build.gradle` (`versionCode 6514`) and scheduled for **1 January 2027,
+> 12:00 IST** in `.github/workflows/release-scheduled.yml`. GitHub silently dropped the scheduled
+> cron trigger, so the workflow was started with `workflow_dispatch` (run `53152668800`) after two
+> publisher fixes (`7c4674d` decode raw upload response; `e9d3069` multi-argument logger); it built,
+> signed and published `v6.5.1-ghatak.4` and updated both OTA manifests on 1 January 2027.
 
 ### Added
 - **24 colour-palette themes (Concept G · Soft UI / Claymorphism)**: `Settings → Appearance & Soft UI
